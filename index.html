@@ -2412,6 +2412,319 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 }
 
 </style>
+  <style>
+/* ── inlined: assets/css/typography.css ── */
+/* 法研 · 字号增强层（最后加载，统一放大正文/列表/元信息，改善阅读）
+ * 目标：正文 15–16px；说明与元信息 12–13.5px；表格 13px；不再出现 9–10px 的可读内容。
+ */
+body { font-size: 16px; }
+
+/* 通用元信息、说明、标签最小字号 */
+[class*="-meta"],
+[class*="-note"],
+[class*="-hint"],
+[class*="-tip"],
+[class*="-label"],
+[class*="-eyebrow"],
+[class*="-kicker"],
+[class*="-code"],
+[class*="-count"],
+[class*="-badge"],
+[class*="-pct"],
+[class*="-foot"],
+[class*="-elig"],
+[class*="-style"],
+[class*="-output"],
+[class*="-month"],
+[class*="-idx"] { font-size: 12.5px !important; line-height: 1.65 !important; }
+[class*="-desc"],
+[class*="-sub"] { font-size: 13.5px !important; line-height: 1.8 !important; }
+.tag,
+.freq-tag { font-size: 12px !important; }
+
+/* 外壳 */
+.brand-sub { font-size: 11.5px !important; }
+.nav-label { font-size: 11.5px !important; }
+.nav-link { font-size: 15px !important; }
+.nav-count { font-size: 12.5px !important; }
+.side-target-top .eyebrow { font-size: 11px !important; }
+.side-target-edit, .side-target-track, .side-target-count { font-size: 12.5px !important; }
+.side-target-school { font-size: 12px !important; }
+.side-foot-note, .side-license { font-size: 12px !important; }
+.topbar-context { font-size: 13.5px !important; }
+.search-trigger { font-size: 14px !important; }
+.search-trigger kbd { font-size: 11px !important; }
+.bottom-link { font-size: 11.5px !important; }
+.trial-bar-inner { font-size: 13px !important; }
+.trial-text { font-size: 12.5px !important; }
+.trial-tag { font-size: 11.5px !important; }
+.trial-actions .btn { font-size: 12.5px !important; }
+
+/* 通用控件 */
+.btn { font-size: 14px; }
+.btn-sm { font-size: 13px !important; }
+.btn-lg { font-size: 15px !important; }
+.input, .textarea, select.input { font-size: 14px !important; }
+.field-label { font-size: 12.5px !important; }
+.field-hint { font-size: 12px !important; }
+.eyebrow, .page-eyebrow, .section-label { font-size: 12px !important; }
+.card-title { font-size: 21px; }
+.card-sub { font-size: 14px !important; line-height: 1.75 !important; }
+.page-desc { font-size: 15.5px !important; line-height: 1.85 !important; }
+.empty-state p { font-size: 14px !important; line-height: 1.8 !important; }
+.notice { font-size: 13px !important; line-height: 1.8 !important; }
+.toast { font-size: 14px !important; }
+.modal-head p { font-size: 13.5px !important; line-height: 1.75 !important; }
+.confirm-body p { font-size: 14px !important; }
+.data-note { font-size: 12.5px !important; }
+.link-btn { font-size: 13px !important; }
+.home-foot { font-size: 12px !important; }
+
+/* 首页 */
+.hero-lead { font-size: 16.5px !important; line-height: 1.9 !important; }
+.hero-chip { font-size: 12.5px !important; }
+.hero-phase { font-size: 12px !important; }
+.hero-meta, .hero-edit { font-size: 12.5px !important; }
+.hero-panel-eyebrow { font-size: 11.5px !important; }
+.hero-panel-count { font-size: 12.5px !important; }
+.task-title { font-size: 15px !important; }
+.task-desc { font-size: 12.5px !important; line-height: 1.6 !important; }
+.task-go { font-size: 12.5px !important; }
+.hero-panel-foot { font-size: 12.5px !important; }
+.metric-label { font-size: 12.5px !important; }
+.metric-sub { font-size: 12.5px !important; line-height: 1.65 !important; }
+.subject-line { font-size: 15.5px !important; }
+.subject-count { font-size: 12px !important; }
+.subject-pct { font-size: 13px !important; }
+.mini-title { font-size: 15px !important; }
+.mini-meta { font-size: 12px !important; }
+.phase-copy b { font-size: 14px !important; }
+.phase-copy small { font-size: 12px !important; }
+.phase-now { font-size: 11.5px !important; }
+.home-foot { font-size: 12px !important; }
+
+/* 考点列表与详情 */
+.subject-pill-btn { font-size: 12.5px !important; }
+.subject-pill-btn i { font-size: 11px !important; }
+.tab { font-size: 14.5px !important; }
+.tab-badge { font-size: 11.5px !important; }
+.chip-toggle { font-size: 12px !important; }
+.chip-toggle i { font-size: 11px !important; }
+.list-summary { font-size: 12px !important; }
+.filter-label { font-size: 11.5px !important; }
+.filter-chip { font-size: 12px !important; }
+.topic-group-head { font-size: 16px !important; }
+.tg-count { font-size: 12px !important; }
+.topic-row { padding-top: 9px !important; padding-bottom: 9px !important; }
+.tr-title { font-size: 15px !important; line-height: 1.5 !important; }
+.tr-meta { font-size: 12px !important; line-height: 1.6 !important; }
+.tr-char { width: 28px !important; height: 28px !important; font-size: 12.5px !important; }
+.tr-lock-tag { font-size: 10.5px !important; }
+.detail-title { font-size: 34px !important; }
+.detail-summary { font-size: 16px !important; line-height: 1.9 !important; }
+.detail-metas { font-size: 12.5px !important; line-height: 1.7 !important; }
+.ds-title { font-size: 19px !important; }
+.key-points li { font-size: 16px !important; line-height: 1.95 !important; }
+.pitfall-head b { font-size: 14.5px !important; }
+.pitfall p, .example-box p { font-size: 14.5px !important; line-height: 1.85 !important; }
+.framework-list li { font-size: 16px !important; line-height: 1.9 !important; }
+.exam-tips { font-size: 15px !important; line-height: 1.9 !important; }
+.basis-line { font-size: 14.5px !important; line-height: 1.85 !important; }
+.basis-note { font-size: 13px !important; line-height: 1.8 !important; }
+.mnemonic-text { font-size: 18px !important; }
+.related-chip { font-size: 13px !important; }
+.inline-ref { font-size: 13px !important; }
+.detail-nav-btn b { font-size: 14px !important; }
+.detail-nav-btn .dn-label { font-size: 12px !important; }
+.paywall-title { font-size: 24px !important; }
+.paywall-desc { font-size: 14.5px !important; line-height: 1.85 !important; }
+.paywall-points li { font-size: 14px !important; line-height: 1.75 !important; }
+.paywall-note { font-size: 12px !important; }
+.locked-points li { font-size: 14px !important; }
+.locked-free-links .inline-ref { font-size: 13px !important; }
+
+/* 知识图谱侧栏与大纲 */
+.graph-crumb, .graph-crumb-back, .graph-crumb-link { font-size: 13px !important; }
+.graph-side-title { font-size: 23px !important; }
+.graph-side-desc { font-size: 14.5px !important; line-height: 1.85 !important; }
+.graph-guide span { font-size: 12px !important; }
+.graph-side-tip, .graph-legend, .graph-side-stats { font-size: 12px !important; }
+.gsr-line b { font-size: 14px !important; }
+.gsr-line span, .gsr-count { font-size: 12px !important; }
+.side-chapter-main b, .side-topic-main b { font-size: 14px !important; }
+.side-chapter-main small, .side-topic-main small { font-size: 12px !important; }
+.side-label { font-size: 12px !important; }
+.side-keypoints li { font-size: 13.5px !important; line-height: 1.8 !important; }
+.sri-title { font-size: 13.5px !important; }
+.outline-desc, .outline-intro { font-size: 13px !important; line-height: 1.8 !important; }
+.outline-topic-main b { font-size: 13.5px !important; }
+.outline-topic-main small, .outline-chapter-desc { font-size: 12px !important; }
+.outline-chapter-name { font-size: 14px !important; }
+.outline-chapter-count, .outline-subject-copy small { font-size: 12px !important; }
+
+/* 刷题 / 模考 / 错题 */
+.quiz-index { font-size: 12.5px !important; }
+.quiz-index b { font-size: 15px !important; }
+.quiz-config { font-size: 12px !important; }
+.quiz-timer { font-size: 13px !important; }
+.q-type-tag, .q-diff, .q-topic { font-size: 11.5px !important; }
+.q-stem { font-size: clamp(19px, 2.2vw, 23px) !important; line-height: 1.65 !important; }
+.q-material-label { font-size: 11px !important; }
+.q-material p { font-size: 15px !important; line-height: 1.95 !important; }
+.opt-text { font-size: 15.5px !important; line-height: 1.8 !important; }
+.opt-letter { font-size: 14px !important; }
+.feedback-head b { font-size: 15px !important; }
+.feedback-head small { font-size: 12.5px !important; }
+.feedback-label { font-size: 11.5px !important; }
+.feedback-row p { font-size: 14px !important; line-height: 1.85 !important; }
+.quiz-hint, .subjective-hint, .subjective-note { font-size: 12px !important; }
+.reference-block > p { font-size: 14px !important; line-height: 1.9 !important; }
+.points-block li { font-size: 14px !important; line-height: 1.85 !important; }
+.reference-basis { font-size: 12px !important; }
+.self-rate-copy b { font-size: 14.5px !important; }
+.self-rate-copy span { font-size: 12px !important; }
+.wrong-stem { font-size: 16px !important; line-height: 1.75 !important; }
+.wrong-opt { font-size: 14.5px !important; }
+.wrong-opt em { font-size: 11px !important; }
+.wrong-topic-link { font-size: 12px !important; }
+.wrong-toggle { font-size: 12.5px !important; }
+.wrong-answer-row { font-size: 12.5px !important; }
+.wrong-answer-row b { font-size: 13px !important; }
+.wrong-explain p, .wrong-reference p, .wrong-points li { font-size: 14px !important; line-height: 1.85 !important; }
+.wrong-basis { font-size: 12px !important; }
+.result-kicker { font-size: 11.5px !important; }
+.result-desc { font-size: 14px !important; line-height: 1.8 !important; max-width: 620px !important; }
+.rm-label, .rm-sub { font-size: 11.5px !important; }
+.result-section-title { font-size: 19px !important; }
+.result-section-title span { font-size: 11.5px !important; }
+.result-mastery-row, .result-wrong-item { font-size: 13.5px !important; }
+.mock-desc, .builder-desc, .practice-tips, .mastery-legend { font-size: 13px !important; line-height: 1.8 !important; }
+.mock-last { font-size: 12.5px !important; }
+.mock-comp { font-size: 12.5px !important; }
+.mock-sub { font-size: 12.5px !important; }
+.mastery-row { font-size: 13.5px !important; }
+.mastery-sub { font-size: 12px !important; }
+
+/* 背诵 */
+.review-toolbar-note { font-size: 12.5px !important; }
+.review-toolbar-note b { font-size: 14px !important; }
+.fc-kicker, .fc-eyebrow { font-size: 12px !important; }
+.fc-prompt { font-size: 15.5px !important; line-height: 1.9 !important; max-width: 560px !important; }
+.fc-summary { font-size: 15px !important; line-height: 1.9 !important; }
+.fc-points li { font-size: 16px !important; line-height: 1.9 !important; }
+.fc-hint, .fc-tip, .fc-rate-note, .rs-note { font-size: 12.5px !important; line-height: 1.7 !important; }
+.fc-rate-head b { font-size: 14.5px !important; }
+.fc-rate-head span { font-size: 12px !important; }
+.rate-btn b { font-size: 15px !important; }
+.rate-btn span { font-size: 12px !important; }
+.rs-progress-title { font-size: 13.5px !important; }
+.due-subject { font-size: 13px !important; }
+.mnemonic-card { font-size: 15.5px !important; line-height: 1.85 !important; }
+.review-side .side-label { font-size: 12px !important; }
+
+/* 备考规划 */
+.track-card-top b { font-size: 15px !important; }
+.track-code, .track-elig, .track-style { font-size: 12px !important; }
+.paper-code, .paper-meta, .paper-part { font-size: 12px !important; }
+.paper-part i { font-size: 11px !important; }
+.paper-name { font-size: 17px !important; }
+.paper-note { font-size: 12.5px !important; line-height: 1.7 !important; }
+.score-table th { font-size: 12px !important; padding: 8px 7px !important; }
+.score-table td { font-size: 13px !important; padding: 8px 7px !important; line-height: 1.65 !important; }
+.score-table td small { font-size: 11.5px !important; }
+.timeline-month { font-size: 13px !important; }
+.timeline-idx { font-size: 11px !important; }
+.timeline-card h3 { font-size: 14.5px !important; }
+.timeline-card p { font-size: 13px !important; line-height: 1.8 !important; }
+.timeline-tips li { font-size: 12px !important; line-height: 1.7 !important; }
+.phase-auto-note { font-size: 12px !important; }
+.phase-badge { font-size: 12px !important; }
+.phase-kicker { font-size: 11.5px !important; }
+.phase-goal { font-size: 13.5px !important; line-height: 1.8 !important; }
+.phase-prog-text { font-size: 12px !important; }
+.phase-desc { font-size: 13px !important; line-height: 1.8 !important; }
+.plan-task-text { font-size: 14px !important; line-height: 1.8 !important; }
+.phase-output { font-size: 12.5px !important; line-height: 1.75 !important; }
+.week-day { font-size: 12px !important; }
+.week-row b { font-size: 14px !important; }
+.week-row p { font-size: 12.5px !important; line-height: 1.7 !important; }
+.plan-note b { font-size: 13.5px !important; }
+.plan-note p { font-size: 13px !important; line-height: 1.8 !important; }
+.criteria-num { font-size: 11.5px !important; }
+.criteria-card h3 { font-size: 14.5px !important; }
+.criteria-q { font-size: 13px !important; line-height: 1.7 !important; }
+.criteria-d { font-size: 12.5px !important; line-height: 1.8 !important; }
+.school-city, .school-tags .tag { font-size: 12px !important; }
+.school-strengths { font-size: 13px !important; line-height: 1.8 !important; min-height: 42px !important; }
+.school-note { font-size: 12px !important; line-height: 1.6 !important; }
+.target-btn { font-size: 12.5px !important; }
+
+/* 弹层 / 设置 / 同步码 / 授权 */
+.onb-quote-sub { font-size: 13.5px !important; }
+.onb-point, .onb-head p { font-size: 13.5px !important; }
+.onb-group-label { font-size: 12.5px !important; }
+.onb-group-label small { font-size: 12px !important; }
+.option-card b { font-size: 14px !important; }
+.option-card span { font-size: 12px !important; }
+.preset-chip { font-size: 13px !important; }
+.preset-chip small { font-size: 11px !important; }
+.onb-palette-name { font-size: 13px !important; }
+.onb-palette-desc { font-size: 11.5px !important; }
+.onb-foot-note { font-size: 12px !important; }
+.palette-pop-note, .palette-desc { font-size: 12px !important; }
+.settings-section-title { font-size: 13.5px !important; }
+.settings-license-row, .sync-box-copy b { font-size: 13px !important; }
+.sync-box-copy span { font-size: 12px !important; }
+.license-tab { font-size: 13px !important; }
+.license-input, .sync-code { font-size: 12px !important; }
+.license-error { font-size: 12.5px !important; }
+.license-hint, .buy-note { font-size: 12px !important; line-height: 1.75 !important; }
+.license-ok { font-size: 13px !important; }
+.license-grid span { font-size: 11.5px !important; }
+.license-grid b { font-size: 13.5px !important; }
+.buy-product { font-size: 20px !important; }
+.buy-price span { font-size: 12.5px !important; }
+.buy-steps div { font-size: 13px !important; }
+.buy-steps b { font-size: 11.5px !important; }
+.buy-row { font-size: 13px !important; }
+.buy-row span { font-size: 11.5px !important; }
+.sync-steps div { font-size: 13px !important; }
+.sync-steps b { font-size: 11.5px !important; }
+.paywall-eyebrow { font-size: 11.5px !important; }
+.paywall-panel.is-compact .paywall-title { font-size: 18px !important; }
+.paywall-panel.is-compact .paywall-desc { font-size: 13px !important; }
+
+/* 手机：略小一档，避免挤压与溢出 */
+@media (max-width: 680px) {
+  body { font-size: 15.5px; }
+  .hero-lead { font-size: 15.5px !important; }
+  .page-desc { font-size: 14.5px !important; }
+  .detail-title { font-size: 30px !important; }
+  .detail-summary, .key-points li, .framework-list li { font-size: 15.5px !important; }
+  .tr-title { font-size: 14.5px !important; }
+  .tr-meta { font-size: 11.5px !important; }
+  .q-stem { font-size: 19px !important; }
+  .opt-text { font-size: 15px !important; }
+  .fc-prompt { font-size: 15px !important; }
+  .fc-points li { font-size: 15.5px !important; }
+  .card-title { font-size: 20px !important; }
+  .card-sub { font-size: 13.5px !important; }
+  .paywall-title { font-size: 20px !important; }
+  .paywall-desc { font-size: 13.5px !important; }
+  .track-card-top b { font-size: 14px !important; }
+  .phase-goal, .phase-desc { font-size: 13px !important; }
+  .plan-task-text { font-size: 13.5px !important; }
+  .week-row b { font-size: 13.5px !important; }
+  .week-row p { font-size: 12.5px !important; }
+  .school-strengths { font-size: 12.5px !important; }
+  .school-note { font-size: 11.5px !important; }
+  .score-table th, .score-table td { font-size: 12px !important; }
+  .trial-bar-inner { font-size: 12px !important; }
+  .trial-text { font-size: 12px !important; }
+  .license-grid b { font-size: 13px !important; }
+}
+
+</style>
   <script>
     /* 首屏前应用配色，避免闪烁 */
     (function () {
