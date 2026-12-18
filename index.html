@@ -2766,6 +2766,86 @@ mark.hl-pink { background: #F6D0DB; }
   .hl-dot { width: 20px; height: 20px; }
 }
 
+/* ── v2.1 行内笔记：选中文字高亮 + 右上角小标记 + 查看/编辑弹层 ── */
+.anno-text { background: color-mix(in srgb, var(--gold) 24%, transparent); border-bottom: 2px dotted var(--gold); border-radius: 3px; padding: 0 1px; color: inherit; }
+mark.anno-text.hl-yellow { background: #F8E6A0; }
+mark.anno-text.hl-green { background: #D6ECCB; }
+mark.anno-text.hl-blue { background: #D2E4F7; }
+mark.anno-text.hl-pink { background: #F6D0DB; }
+mark.anno-text.hl-ul { background: transparent; }
+.anno-mark { display: inline-flex; align-items: center; justify-content: center; vertical-align: super; position: relative; top: -0.34em; width: 20px; height: 20px; margin-left: 2px; padding: 0; border: 0; border-radius: 50%; background: var(--gold); color: #FFFDF7; font-family: var(--font-num); font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(60, 40, 10, .22); transition: transform .15s, background .15s; }
+.anno-mark::before { content: attr(data-n); }
+.anno-mark:hover, .anno-mark:focus-visible { background: var(--accent); transform: scale(1.1); outline: none; }
+.hl-bar .hl-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, .22); margin: 0 2px; flex: none; }
+.hl-note-btn { width: auto !important; padding: 0 10px !important; gap: 4px; color: #fff; font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; background: rgba(255, 255, 255, .16) !important; white-space: nowrap; }
+.hl-note-btn:hover { background: rgba(255, 255, 255, .28) !important; }
+.hl-note-btn .icon { width: 15px; height: 15px; }
+.anno-quote { display: flex; align-items: flex-start; gap: 9px; padding: 11px 13px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 9%, var(--card-2)); border: 1px solid color-mix(in srgb, var(--gold) 24%, var(--line-soft)); margin-bottom: 14px; }
+.anno-quote-label { flex: none; padding: 2px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--line-soft); color: var(--ink-3); font-size: 13px; line-height: 1.6; }
+.anno-quote-text { color: var(--ink); font-size: 16px; line-height: 1.8; word-break: break-word; }
+.anno-label { display: block; margin: 0 0 7px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.anno-textarea { width: 100%; min-height: 132px; font-size: 16.5px; line-height: 1.9; }
+.anno-hint { display: flex; align-items: flex-start; gap: 5px; margin-top: 9px; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
+.anno-hint .icon { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--gold); }
+.anno-view-label { margin: 2px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--ink-3); }
+.anno-view-text { margin: 0; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line-soft); background: var(--card-2); color: var(--ink); font-size: 17px; line-height: 1.95; white-space: pre-wrap; word-break: break-word; }
+.modal-anno-edit, .modal-anno-view { width: min(640px, 100%); }
+.modal-anno-view .modal-head h2 { display: flex; align-items: center; gap: 7px; }
+.modal-anno-view .modal-head h2 .icon { width: 20px; height: 20px; color: var(--gold); }
+.btn-danger-ghost { color: #B23A2D !important; }
+.btn-danger-ghost:hover { background: color-mix(in srgb, #B23A2D 8%, transparent) !important; }
+@media (max-width: 680px) {
+  .anno-mark { width: 24px; height: 24px; font-size: 13px; top: -0.42em; margin-left: 2px; }
+  .hl-bar { gap: 3px; padding: 7px 8px; }
+  .hl-bar button { width: 36px; height: 36px; }
+  .hl-note-btn { padding: 0 10px !important; font-size: 14px; }
+  .hl-note-btn .icon { width: 16px; height: 16px; }
+  .hl-bar .hl-sep { height: 22px; margin: 0 1px; }
+  .anno-quote { padding: 10px 11px; gap: 7px; }
+  .anno-quote-text { font-size: 15.5px; }
+  .anno-quote-label { font-size: 12.5px; }
+  .anno-view-text { font-size: 17px; padding: 13px 14px; }
+  .anno-label { font-size: 15px; }
+  .anno-textarea { font-size: 17px; min-height: 150px; }
+  .anno-hint { font-size: 13.5px; }
+  .modal-anno-edit .modal-foot, .modal-anno-view .modal-foot { position: sticky; bottom: 0; background: var(--card); }
+}
+
+/* ── v2.2 手机批注模式：轻点句子/短语（不依赖系统选字） ── */
+.topic-detail.is-annotating [data-hl], .topic-detail.is-annotating [data-hl] * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.topic-detail.is-annotating [data-hl] { cursor: default; }
+.anno-chunk { cursor: pointer; border-bottom: 1px dashed color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 3px; transition: background .12s; -webkit-tap-highlight-color: transparent; }
+.anno-chunk:hover { background: color-mix(in srgb, var(--gold) 13%, transparent); }
+.anno-chunk:active { background: color-mix(in srgb, var(--gold) 26%, transparent); }
+.anno-chunk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.annotate-banner { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 13px; background: color-mix(in srgb, var(--gold) 11%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--line)); color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+.annotate-banner > .icon { width: 17px; height: 17px; color: var(--gold); flex: none; }
+.annotate-banner > span { flex: 1; min-width: 0; }
+.annotate-banner b { color: var(--ink); }
+.annotate-banner .btn { flex: none; }
+.modal-chunk-action { width: min(560px, 100%); }
+.modal-chunk-action .modal-head h2 { display: flex; align-items: center; gap: 7px; }
+.modal-chunk-action .modal-head h2 .icon { width: 20px; height: 20px; color: var(--gold); }
+.chunk-label { margin: 4px 0 8px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); }
+.chunk-colors { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.chunk-color { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 5px 10px 5px 7px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink-2); font-size: 13.5px; font-family: inherit; cursor: pointer; }
+.chunk-color:hover { border-color: var(--accent); color: var(--accent); }
+.chunk-color .hl-dot { width: 24px; height: 24px; font-size: 12px; }
+.chunk-note-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chunk-note-row .btn { min-height: 42px; }
+.modal-chunk-action .anno-hint { margin-top: 2px; }
+@media (max-width: 680px) {
+  .annotate-banner { font-size: 13.5px; padding: 9px 10px; flex-wrap: wrap; }
+  .annotate-banner > span { flex: 1 1 calc(100% - 30px); }
+  .annotate-banner .btn { margin-left: 25px; }
+  .chunk-color { flex: 1 1 calc(33.333% - 6px); justify-content: center; min-height: 46px; padding: 6px 6px; font-size: 13.5px; gap: 5px; }
+  .chunk-note-row { flex-direction: column; }
+  .chunk-note-row .btn { width: 100%; justify-content: center; min-height: 46px; }
+  .modal-chunk-action .modal-foot { position: sticky; bottom: 0; background: var(--card); }
+  .anno-chunk { border-bottom-width: 1px; }
+  .topic-detail.is-annotating .detail-hint { display: none; }
+}
+
 </style>
   <style>
 /* ── inlined: assets/css/typography.css ── */
@@ -3105,6 +3185,83 @@ body { font-size: 17px; }
 .side-target .side-target-date, #sideTarget .side-target-date, .side-target-date { font-size: 13px !important; }
 .subject-pill .subject-char, .subject-char { font-size: 13px !important; }
 
+
+/* ── v2.1 知识库正文接近小节标题；小字再放大一档（大标题/模块标题保持） ── */
+.detail-summary { font-size: 18.5px !important; line-height: 1.95 !important; }
+.key-points li p, .key-points li { font-size: 19px !important; line-height: 1.95 !important; }
+.key-points li p { font-weight: 400; }
+.pitfall p, .example-box p { font-size: 18px !important; line-height: 1.9 !important; }
+.pitfall-head b { font-size: 18px !important; }
+.pitfall-idx { font-size: 14px !important; }
+.framework-list li p, .framework-list li { font-size: 18px !important; line-height: 1.9 !important; }
+.fw-num { font-size: 14px !important; }
+.basis-line { font-size: 18px !important; line-height: 1.9 !important; }
+.basis-note { font-size: 16.5px !important; line-height: 1.85 !important; }
+.basis-label, .example-label, .mnemonic-label { font-size: 14.5px !important; }
+.exam-tips { font-size: 18px !important; line-height: 1.9 !important; }
+.mnemonic-text { font-size: 20px !important; }
+.detail-hint { font-size: 15px !important; line-height: 1.75 !important; }
+.detail-hint .icon { width: 16px; height: 16px; }
+.detail-progress, .detail-chapter { font-size: 15px !important; }
+.subject-pill, .freq-tag, .subject-pill-btn, .chip-toggle { font-size: 15px !important; }
+.subject-char, .tg-char, .rc-char { font-size: 14.5px !important; }
+.tg-title, .related-chip, .related-chip b, .related-chip span, .inline-ref, .inline-ref b, .inline-ref span { font-size: 15px !important; }
+.tg-count, .ls-main, .ls-count { font-size: 14.5px !important; }
+.ds-num { font-size: 14px !important; }
+.detail-meta, .dm-label, .dn-label { font-size: 14.5px !important; }
+.mini-label { font-size: 14.5px !important; }
+.tr-title { font-size: 17px !important; }
+.tr-meta { font-size: 15px !important; }
+.tr-freq { font-size: 14.5px !important; }
+.tr-char { font-size: 14.5px !important; }
+.my-note-input { font-size: 17px !important; line-height: 1.9 !important; }
+.my-note-head { font-size: 14.5px !important; }
+.note-status { font-size: 14px !important; }
+.note-tip { font-size: 14.5px !important; }
+.note-clear { font-size: 14.5px !important; }
+/* 知识库大卡片：标题不动，说明/元信息/角标放大 */
+.hub-tile-desc { font-size: 16px !important; line-height: 1.75 !important; }
+.hub-tile-meta { font-size: 15px !important; }
+.hub-tile-badge { font-size: 14px !important; }
+.hub-tip { font-size: 15px !important; line-height: 1.8 !important; }
+.page-eyebrow { font-size: 14.5px !important; }
+/* 收藏夹 / 笔记与划线 / 资料库 */
+.fav-summary { font-size: 16px !important; line-height: 1.85 !important; }
+.fav-meta, .fav-meta span, .fav-flag { font-size: 15px !important; }
+.note-date, .note-open { font-size: 14.5px !important; }
+.note-text { font-size: 16px !important; line-height: 1.9 !important; }
+.notes-summary, .notes-summary-tip { font-size: 15px !important; }
+.mark-chip { font-size: 15px !important; }
+.notes-section > .section-label, .section-label { font-size: 14.5px !important; }
+.text-link.small { font-size: 14.5px !important; }
+.fav-actions .btn-sm, .note-actions .btn-sm { font-size: 14.5px !important; }
+@media (max-width: 680px) {
+  .detail-summary { font-size: 17.5px !important; line-height: 1.9 !important; }
+  .key-points li p, .key-points li { font-size: 18px !important; line-height: 1.9 !important; }
+  .pitfall p, .example-box p, .pitfall-head b, .framework-list li p, .framework-list li, .basis-line, .exam-tips { font-size: 17.5px !important; }
+  .basis-note { font-size: 16px !important; }
+  .mnemonic-text { font-size: 19px !important; }
+  .detail-hint { font-size: 14.5px !important; }
+  .tr-title { font-size: 16.5px !important; }
+  .tr-meta { font-size: 14.5px !important; }
+  .tr-freq, .tr-char { font-size: 14px !important; }
+  .subject-pill, .freq-tag, .subject-pill-btn, .chip-toggle, .tg-title, .related-chip, .inline-ref { font-size: 14.5px !important; }
+  .detail-progress, .detail-chapter, .detail-meta, .dm-label, .dn-label { font-size: 14px !important; }
+  .my-note-input { font-size: 16.5px !important; }
+  .hub-tile-desc { font-size: 14.5px !important; line-height: 1.6 !important; }
+  .hub-tile-meta { font-size: 14px !important; }
+  .hub-tile-badge { font-size: 13px !important; }
+  .hub-tip { font-size: 14px !important; }
+  .fav-summary { font-size: 15px !important; }
+  .fav-meta, .fav-meta span, .fav-flag { font-size: 14px !important; }
+  .note-date, .note-open { font-size: 14px !important; }
+  .note-text { font-size: 15.5px !important; }
+  .notes-summary, .notes-summary-tip { font-size: 14px !important; }
+  .mark-chip { font-size: 14.5px !important; }
+  .section-label { font-size: 14px !important; }
+  .tr-title { letter-spacing: 0; }
+  .page-eyebrow { font-size: 14px !important; }
+}
 
 </style>
   <script>
@@ -10524,6 +10681,7 @@ body { font-size: 17px; }
     mockRecords: [],
     notes: {},
     highlights: {},
+    annotations: {},
     tutorialSeen: false
   };
 
@@ -10739,6 +10897,34 @@ body { font-size: 17px; }
           return { scope: String(h.scope), start, end, color: h.color };
         }).filter(Boolean).sort((a, b) => a.start - b.start || a.end - b.end);
         if (arr.length) s.highlights[id] = arr;
+      });
+    }
+    // 行内笔记（选中文字 → 批注）：记录字符区间、批注正文与标记编号顺序
+    s.annotations = {};
+    if (isObj(r.annotations)) {
+      Object.keys(r.annotations).forEach((id) => {
+        if (!knownTopic(id) || !Array.isArray(r.annotations[id])) return;
+        const seen = new Set();
+        const arr = r.annotations[id].slice(0, 200).map((a, i) => {
+          if (!isObj(a) || !HL_SCOPES.test(String(a.scope || ''))) return null;
+          const start = Math.max(0, Math.round(Number(a.start) || 0));
+          const end = Math.max(0, Math.round(Number(a.end) || 0));
+          const note = clampText(a.note, 3000);
+          if (!note || end <= start || end > 4000) return null;
+          let aid = typeof a.id === 'string' && /^a-[a-z0-9-]{4,40}$/i.test(a.id) ? a.id : `a-${Date.now().toString(36)}-${i}`;
+          if (seen.has(aid)) aid = `${aid}-${i}`;
+          seen.add(aid);
+          return {
+            id: aid,
+            scope: String(a.scope),
+            start,
+            end,
+            note,
+            createdAt: Number(a.createdAt) || Date.now(),
+            updatedAt: Number(a.updatedAt) || Number(a.createdAt) || Date.now()
+          };
+        }).filter(Boolean).sort((a, b) => a.start - b.start || a.end - b.end);
+        if (arr.length) s.annotations[id] = arr;
       });
     }
     s.tutorialSeen = !!r.tutorialSeen;
@@ -11305,6 +11491,7 @@ body { font-size: 17px; }
       // 笔记、划线与教程标记属于用户内容，清空学习进度时保留
       notes: JSON.parse(JSON.stringify(state.notes || {})),
       highlights: JSON.parse(JSON.stringify(state.highlights || {})),
+      annotations: JSON.parse(JSON.stringify(state.annotations || {})),
       tutorialSeen: !!state.tutorialSeen
     };
     Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)), keep);
@@ -11389,6 +11576,68 @@ body { font-size: 17px; }
     return Array.isArray(arr) ? arr.length : 0;
   }
 
+  /* ────────── 行内笔记：选中文字后的批注与右上角小标记 ────────── */
+  function annotationById(topicId, aid) {
+    const arr = state.annotations && state.annotations[topicId];
+    return Array.isArray(arr) ? arr.find((a) => a.id === aid) || null : null;
+  }
+  function annotationsFor(topicId, scope) {
+    const arr = state.annotations && state.annotations[topicId];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((a) => !scope || a.scope === scope).slice().sort((a, b) => a.start - b.start || a.end - b.end);
+  }
+  function addAnnotation(topicId, scope, start, end, note) {
+    if (!topicsById[topicId]) return null;
+    const clean = clampText(note, 3000);
+    if (!clean || !/^(summary|basis|basisNote|examTips|example|mnemonic|keyPoints:\d{1,2}|pitfalls:\d|framework:\d)$/.test(String(scope || ''))) return null;
+    const a = Math.max(0, Math.round(Number(start) || 0));
+    const b = Math.max(0, Math.round(Number(end) || 0));
+    if (b <= a || b > 4000) return null;
+    if (!isObj(state.annotations)) state.annotations = {};
+    const arr = Array.isArray(state.annotations[topicId]) ? state.annotations[topicId] : [];
+    // 同一区域已有行内笔记时覆盖（与荧光笔一致），避免同一段文字叠多个标记
+    const kept = arr.filter((x) => !(x.scope === scope && x.start < b && x.end > a));
+    const now = Date.now();
+    const item = { id: `a-${now.toString(36)}-${Math.random().toString(36).slice(2, 6)}`, scope, start: a, end: b, note: clean, createdAt: now, updatedAt: now };
+    kept.push(item);
+    kept.sort((x, y) => x.start - y.start || x.end - y.end);
+    state.annotations[topicId] = kept.slice(0, 200);
+    save();
+    return item;
+  }
+  function updateAnnotation(topicId, aid, note) {
+    const arr = state.annotations && state.annotations[topicId];
+    if (!Array.isArray(arr)) return false;
+    const item = arr.find((x) => x.id === aid);
+    if (!item) return false;
+    const clean = clampText(note, 3000);
+    if (!clean) return false;
+    item.note = clean;
+    item.updatedAt = Date.now();
+    save();
+    return true;
+  }
+  function deleteAnnotation(topicId, aid) {
+    const arr = state.annotations && state.annotations[topicId];
+    if (!Array.isArray(arr)) return false;
+    const kept = arr.filter((x) => x.id !== aid);
+    if (kept.length === arr.length) return false;
+    if (kept.length) state.annotations[topicId] = kept; else delete state.annotations[topicId];
+    save();
+    return true;
+  }
+  function annotationsList() {
+    if (!isObj(state.annotations)) return [];
+    return Object.keys(state.annotations).map((id) => {
+      const items = (Array.isArray(state.annotations[id]) ? state.annotations[id] : []).slice().sort((a, b) => a.start - b.start || a.end - b.end);
+      return { id, items, topic: topicsById[id] || null };
+    }).filter((x) => x.topic && x.items.length).sort((a, b) => (b.items[b.items.length - 1]?.updatedAt || 0) - (a.items[a.items.length - 1]?.updatedAt || 0));
+  }
+  function annotationCount(id) {
+    const arr = state.annotations && state.annotations[id];
+    return Array.isArray(arr) ? arr.length : 0;
+  }
+
   F.store = {
     KEY: STORAGE_KEY,
     state,
@@ -11417,6 +11666,7 @@ body { font-size: 17px; }
     addCustomTopic, updateCustomTopic, deleteCustomTopic, getCustomTopic,
     // 笔记 / 划线 / 教程
     noteFor, setNote, deleteNote, notesList, highlightsFor, addHighlight, removeHighlightRange, highlightsList, highlightCount, setTutorialSeen,
+    annotationById, annotationsFor, addAnnotation, updateAnnotation, deleteAnnotation, annotationsList, annotationCount,
     // 关联
     lawsForTopic, casesForTopic, topicLabel,
     // 数据管理
@@ -12376,6 +12626,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const notes = S.notesList();
     const marks = S.highlightsList();
     const markCount = marks.reduce((n, m) => n + m.items.length, 0);
+    const inlineCount = S.annotationsList().reduce((n, m) => n + m.items.length, 0);
     const customCount = S.state.customTopics.length;
     return `<div class="page hub-page">
       ${U.pageHead({ eyebrow: '学习', title: '知识库', desc: '点大卡片进入；这里只放功能入口，不铺正文。' })}
@@ -12383,7 +12634,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         ${tile({ icon: '讲', tone: 'accent', title: '考点精讲', desc: '要点 · 口诀 · 易混 · 框架', meta: `${D.topics.length} 个考点`, href: '#/topics' })}
         ${tile({ icon: '图', tone: 'blue', title: '知识图谱', desc: '五科结构 · 章节关联', meta: '5 科 · 21 章', href: '#/graph' })}
         ${tile({ icon: '藏', tone: 'gold', title: '收藏夹', desc: '按学科筛选，直接打开', meta: `${favCount} 个已收藏`, href: '#/favorites' })}
-        ${tile({ icon: '笔', tone: 'plum', title: '笔记与划线', desc: '荧光笔 · 下划线 · 批注', meta: `${notes.length} 笔记 · ${markCount} 划线`, href: '#/notes' })}
+        ${tile({ icon: '笔', tone: 'plum', title: '笔记与划线', desc: '整段笔记 · 行内笔记 · 荧光笔', meta: `${notes.length + inlineCount} 笔记 · ${markCount} 划线`, href: '#/notes' })}
         ${tile({ icon: '资', tone: 'green', title: '资料库', desc: '法条 · 案例 · 模板', meta: `${D.laws.length} / ${D.cases.length} / ${D.templates.length}`, href: '#/materials' })}
         ${tile({ icon: '上', title: '上传笔记', desc: '添加知识点；上传后续开放', meta: customCount ? `${customCount} 个我的知识点` : '我的知识点', href: '#/add', badge: '后续' })}
       </section>
@@ -12406,13 +12657,14 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const rows = filtered.map((t) => {
       const locked = F.access && !F.access.canReadTopic(t.id);
       const note = S.noteFor(t.id);
+      const inlineNotes = S.annotationCount ? S.annotationCount(t.id) : 0;
       const marks = S.highlightCount(t.id);
       return `<article class="fav-card subj-${U.esc(t.subject)} ${locked ? 'is-locked' : ''}">
         <div class="fav-main">
           <div class="fav-kicker">${U.subjectPill(t.subject)} ${U.freqTag(t)}${locked ? `<span class="tag is-gold">${U.icon('lock')} 完整版</span>` : ''}</div>
           <a class="fav-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)}</a>
           <p class="fav-summary">${U.esc(t.summary)}</p>
-          <div class="fav-meta"><span>${U.esc(t.chapter)}</span><span>${U.masteryMark(t.id)}</span>${note ? `<span class="fav-flag">${U.icon('edit')} 有笔记</span>` : ''}${marks ? `<span class="fav-flag">${U.icon('sparkle')} ${marks} 处划线</span>` : ''}</div>
+          <div class="fav-meta"><span>${U.esc(t.chapter)}</span><span>${U.masteryMark(t.id)}</span>${note ? `<span class="fav-flag">${U.icon('edit')} 有整段笔记</span>` : ''}${inlineNotes ? `<span class="fav-flag">${U.icon('edit')} ${inlineNotes} 条行内笔记</span>` : ''}${marks ? `<span class="fav-flag">${U.icon('sparkle')} ${marks} 处划线</span>` : ''}</div>
         </div>
         <div class="fav-actions">
           <a class="btn btn-primary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">打开 ${U.icon('arrow-right')}</a>
@@ -12463,16 +12715,38 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function notesHTML() {
     const notes = S.notesList();
     const marks = S.highlightsList();
+    const annos = S.annotationsList();
+    const inlineCount = annos.reduce((n, m) => n + m.items.length, 0);
+    const markCount = marks.reduce((n, m) => n + m.items.length, 0);
     const noteCards = notes.map((n) => {
       const t = n.topic;
       return `<article class="note-card subj-${U.esc(t.subject)}">
         <div class="note-head">
-          <div class="note-kicker">${U.subjectPill(t.subject)}<span class="note-date">${U.esc(S.formatDateDot ? '' : '')}${new Date(n.updatedAt || Date.now()).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</span></div>
+          <div class="note-kicker">${U.subjectPill(t.subject)}<span class="note-date">整段笔记 · ${new Date(n.updatedAt || Date.now()).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</span></div>
           <a class="note-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)} <span class="note-open">打开考点 ${U.icon('arrow-right')}</span></a>
           <p class="note-text">${U.esc(n.text)}</p>
         </div>
-        <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 编辑笔记</a><button type="button" class="btn btn-ghost btn-sm" data-del-note="${U.esc(t.id)}">${U.icon('trash')} 删除笔记</button></div>
+        <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 去考点编辑</a><button type="button" class="btn btn-ghost btn-sm" data-del-note="${U.esc(t.id)}">${U.icon('trash')} 删除整段笔记</button></div>
       </article>`;
+    }).join('');
+    // 行内笔记：每条是选中文字上的批注；这里展示原文片段 + 完整笔记
+    const annoCards = annos.map((m) => {
+      const t = m.topic;
+      return m.items.map((a, i) => {
+        const raw = scopeText(t, a.scope);
+        const quote = raw ? raw.slice(a.start, a.end) : '';
+        if (!quote) return '';
+        const time = new Date(a.updatedAt || a.createdAt || Date.now()).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+        return `<article class="note-card anno-card subj-${U.esc(t.subject)}">
+          <div class="note-head">
+            <div class="note-kicker">${U.subjectPill(t.subject)}<span class="note-date">行内笔记 ${i + 1} · ${time}</span></div>
+            <a class="note-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)} <span class="note-open">打开考点 ${U.icon('arrow-right')}</span></a>
+            <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${U.esc(quote)}”</span></div>
+            <p class="note-text">${U.esc(a.note)}</p>
+          </div>
+          <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 去考点查看 / 修改</a><button type="button" class="btn btn-ghost btn-sm" data-del-anno="${U.esc(t.id)}" data-anno-id="${U.esc(a.id)}">${U.icon('trash')} 删除行内笔记</button></div>
+        </article>`;
+      }).join('');
     }).join('');
     const markCards = marks.map((m) => {
       const t = m.topic;
@@ -12490,12 +12764,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 去考点里改</a><button type="button" class="btn btn-ghost btn-sm" data-clear-marks="${U.esc(t.id)}">${U.icon('trash')} 清除该考点划线</button></div>
       </article>`;
     }).join('');
-    const empty = !noteCards && !markCards;
+    const empty = !noteCards && !annoCards && !markCards;
     return `<div class="page library-subpage">
-      ${U.pageHead({ eyebrow: '知识库 · 笔记与划线', title: '笔记与划线', desc: '所有考点的批注、荧光笔与下划线汇总在这里；点开回到原文修改。', actions: backLibrary() })}
-      <div class="notes-summary"><span>${U.icon('edit')} 笔记 <b>${notes.length}</b> 条</span><span>${U.icon('sparkle')} 划线/荧光笔 <b>${marks.reduce((n, m) => n + m.items.length, 0)}</b> 处</span><span class="notes-summary-tip">在考点详情中选中文字即可上色；每段可写一条笔记。</span></div>
-      ${empty ? U.emptyState({ icon: 'edit', title: '还没有笔记和划线', desc: '打开任意考点，在“我的笔记”里写批注；选中文字可加荧光笔或下划线。', action: `<a class="btn btn-primary btn-sm" href="#/topics">去考点精讲</a>` }) : `
-        ${noteCards ? `<section class="notes-section"><div class="section-label">我的笔记</div><div class="note-list">${noteCards}</div></section>` : ''}
+      ${U.pageHead({ eyebrow: '知识库 · 笔记与划线', title: '笔记与划线', desc: '整段笔记、行内笔记、荧光笔与下划线都汇总在这里；点开回到原文修改。', actions: backLibrary() })}
+      <div class="notes-summary"><span>${U.icon('edit')} 整段笔记 <b>${notes.length}</b> 条</span><span>${U.icon('edit')} 行内笔记 <b>${inlineCount}</b> 条</span><span>${U.icon('sparkle')} 划线/荧光笔 <b>${markCount}</b> 处</span><span class="notes-summary-tip">手机：考点里点“划重点 / 笔记”后轻点句子；电脑：选中文字。</span></div>
+      ${empty ? U.emptyState({ icon: 'edit', title: '还没有笔记和划线', desc: '打开任意考点：点“划重点 / 笔记”轻点句子加行内笔记与荧光笔；底部可写整段笔记。', action: `<a class="btn btn-primary btn-sm" href="#/topics">去考点精讲</a>` }) : `
+        ${noteCards ? `<section class="notes-section"><div class="section-label">整段笔记</div><div class="note-list">${noteCards}</div></section>` : ''}
+        ${annoCards ? `<section class="notes-section"><div class="section-label">行内笔记（选中文字后的批注）</div><div class="note-list">${annoCards}</div></section>` : ''}
         ${markCards ? `<section class="notes-section"><div class="section-label">荧光笔与下划线</div><div class="note-list">${markCards}</div></section>` : ''}
       `}
       <footer class="home-foot"><span>${U.icon('edit')} 法研 · 笔记与划线</span><span>笔记与划线属于你的内容；清空学习进度时保留。</span><span>学习数据仅保存在本机浏览器。</span></footer>
@@ -12507,6 +12782,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       U.confirm({
         title: '删除这条笔记？', message: '只删除该考点的笔记，不影响划线、掌握度与收藏。此操作不可撤销。', confirmText: '删除笔记', danger: true,
         onConfirm() { S.deleteNote(b.dataset.delNote); renderNotes(container); U.toast('笔记已删除', 'info'); }
+      });
+    }));
+    container.querySelectorAll('[data-del-anno]').forEach((b) => b.addEventListener('click', () => {
+      U.confirm({
+        title: '删除这条行内笔记？', message: '只删除这段文字上的批注与右上角小标记，不影响荧光笔、整段笔记、掌握度与收藏。此操作不可撤销。', confirmText: '删除行内笔记', danger: true,
+        onConfirm() { S.deleteAnnotation(b.dataset.delAnno, b.dataset.annoId); renderNotes(container); U.toast('行内笔记已删除', 'info'); }
       });
     }));
     container.querySelectorAll('[data-clear-marks]').forEach((b) => b.addEventListener('click', () => {
@@ -12590,6 +12871,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const licensed = !!(A && A.isLicensed());
     const target = S.targetInfo();
     const track = U.trackInfo(S.state.track);
+    const inlineCount = S.annotationsList ? S.annotationsList().reduce((n, m) => n + m.items.length, 0) : 0;
+    const noteTotal = S.notesList().length + inlineCount;
     const items = [
       {
         icon: '授', tone: 'gold', title: '完整版授权', desc: licensed ? `已授权给 ${info.n} · 单机买断版` : '当前为试看版；输入激活码解锁全部 113 个考点、题库、模考与抽背', meta: licensed ? '已激活 · 长期使用' : '试看版', action: 'open-license', buy: !licensed
@@ -12611,7 +12894,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <div class="me-profile-side">
           <span class="me-status ${licensed ? 'is-on' : ''}">${licensed ? `${U.icon('check')} 完整版已激活` : `${U.icon('lock')} 试看版`}</span>
-          <span class="me-sub">${S.state.favorites.length} 收藏 · ${S.notesList().length} 笔记 · ${S.highlightsList().reduce((n, m) => n + m.items.length, 0)} 处划线</span>
+          <span class="me-sub">${S.state.favorites.length} 收藏 · ${noteTotal} 笔记 · ${S.highlightsList().reduce((n, m) => n + m.items.length, 0)} 处划线</span>
         </div>
       </section>
       <div class="me-grid">
@@ -13297,7 +13580,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </script>
   <script>
 /* ── inlined: assets/js/views/topics.js ── */
-﻿/* 法研 · 考点精讲 / 法条库 / 案例库 / 答题模板 */
+/* 法研 · 考点精讲 / 法条库 / 案例库 / 答题模板 */
 (function () {
   const F = (window.FAYAN = window.FAYAN || {});
   const S = F.store;
@@ -13345,6 +13628,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     filterOpen: false,
     selectedId: null,
     showDetail: false,
+    annotateMode: false,
     // 法条
     lawQuery: '',
     lawCode: 'all',
@@ -13403,6 +13687,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!TABS.some((t) => t.id === tab)) return;
     tv.tab = tab;
     tv.showDetail = false;
+    tv.annotateMode = false;
     tv.filterOpen = false;
     tv.lawOpenId = null;
     tv.caseOpenId = null;
@@ -13585,24 +13870,94 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       </nav>
     </article>`;
   }
-  /* 把已保存的荧光笔/下划线区间渲染进纯文本（偏移按纯文本字符计算） */
+  /* 把一段文字按标点切成可轻点的句子/短语（手机批注模式用，不依赖系统选字） */
+  function splitChunks(raw) {
+    const s = String(raw || '');
+    if (!s) return [];
+    const parts = [];
+    let start = 0;
+    for (let i = 0; i < s.length; i += 1) {
+      if (/[，；。！？!?;,\n]/.test(s[i])) {
+        let end = i + 1;
+        while (end < s.length && /[”’」』）)》】]/.test(s[end])) end += 1;
+        if (end > start) parts.push({ start, end });
+        start = end;
+        i = end - 1;
+      }
+    }
+    if (start < s.length) parts.push({ start, end: s.length });
+    // 过短片段并入下一段；最后一段过短则并入前一段
+    const merged = [];
+    for (let i = 0; i < parts.length; i += 1) {
+      const c = parts[i];
+      if (c.end - c.start < 3 && i < parts.length - 1) { parts[i + 1].start = c.start; continue; }
+      merged.push(c);
+    }
+    if (merged.length > 1) {
+      const last = merged[merged.length - 1];
+      if (last.end - last.start < 3) { merged[merged.length - 2].end = last.end; merged.pop(); }
+    }
+    // 单段过长时再切短，优先在顿号/空格处收尾
+    const final = [];
+    merged.forEach((c) => {
+      if (c.end - c.start <= 48) { final.push(c); return; }
+      let a = c.start;
+      while (a < c.end) {
+        let b = Math.min(c.end, a + 30);
+        if (b < c.end) {
+          const seg = s.slice(a, b);
+          const cut = Math.max(seg.lastIndexOf('、'), seg.lastIndexOf(' '));
+          if (cut >= 8) b = a + cut + 1;
+        }
+        final.push({ start: a, end: b });
+        a = b;
+      }
+    });
+    return final.length ? final : [{ start: 0, end: s.length }];
+  }
+
+  /* 把荧光笔/下划线、行内笔记与右上角小标记渲染进纯文本（偏移按纯文本字符计算；
+     小标记本身没有文本节点、编号用 CSS ::before 生成，因此不会影响 textContent 偏移） */
   function hlHTML(text, topicId, scope) {
     const raw = String(text || '');
-    const list = S.highlightsFor ? S.highlightsFor(topicId, scope) : [];
-    if (!list.length) return esc(raw);
+    const hs = S.highlightsFor ? S.highlightsFor(topicId, scope) : [];
+    const as = S.annotationsFor ? S.annotationsFor(topicId, scope) : [];
+    const annotate = !!tv.annotateMode;
+    if (!raw) return '';
+    if (!hs.length && !as.length && !annotate) return esc(raw);
+    const clampN = (n) => Math.max(0, Math.min(raw.length, Math.round(Number(n) || 0)));
+    const chunks = annotate ? splitChunks(raw) : [];
+    const bounds = new Set([0, raw.length]);
+    hs.forEach((h) => { const a = clampN(h.start); const b = clampN(h.end); if (b > a) { bounds.add(a); bounds.add(b); } });
+    as.forEach((x) => { const a = clampN(x.start); const b = clampN(x.end); if (b > a) { bounds.add(a); bounds.add(b); } });
+    chunks.forEach((c) => { bounds.add(c.start); bounds.add(c.end); });
+    const pts = [...bounds].sort((a, b) => a - b);
     let out = '';
-    let pos = 0;
-    list.forEach((h) => {
-      const a = Math.max(0, Math.min(raw.length, h.start));
-      const b = Math.max(a, Math.min(raw.length, h.end));
-      if (b <= pos) return;
-      const start = Math.max(a, pos);
-      if (start > pos) out += esc(raw.slice(pos, start));
-      const seg = raw.slice(start, b);
-      out += h.color === 'ul' ? `<span class="hl hl-ul">${esc(seg)}</span>` : `<mark class="hl hl-${esc(h.color)}">${esc(seg)}</mark>`;
-      pos = b;
-    });
-    if (pos < raw.length) out += esc(raw.slice(pos));
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const s = pts[i];
+      const e = pts[i + 1];
+      if (e <= s) continue;
+      const seg = raw.slice(s, e);
+      const hl = hs.filter((h) => clampN(h.start) <= s && clampN(h.end) >= e).sort((a, b) => (a.end - a.start) - (b.end - b.start))[0];
+      const anno = as.some((x) => clampN(x.start) <= s && clampN(x.end) >= e);
+      let piece = esc(seg);
+      if (hl) {
+        const cls = `hl ${hl.color === 'ul' ? 'hl-ul' : `hl-${hl.color}`}${anno ? ' anno-text' : ''}`;
+        piece = hl.color === 'ul' && !anno ? `<span class="${cls}">${piece}</span>` : `<mark class="${cls}">${piece}</mark>`;
+      } else if (anno) {
+        piece = `<span class="anno-text">${piece}</span>`;
+      }
+      // 批注模式：把每个句子/短语包成可轻点的块（不弹系统选字菜单）
+      if (annotate) {
+        const chunk = chunks.find((c) => c.start <= s && c.end >= e);
+        if (chunk) piece = `<span class="anno-chunk" data-anno-chunk="1" data-chunk-scope="${esc(scope)}" data-chunk-start="${chunk.start}" data-chunk-end="${chunk.end}" role="button" tabindex="0">${piece}</span>`;
+      }
+      out += piece;
+      // 行内笔记结束处：在选中字右上角放一个小标记；点它看完整笔记
+      as.forEach((x, j) => {
+        if (clampN(x.end) === e) out += `<button type="button" class="anno-mark" data-anno-open="${esc(x.id)}" data-n="${j + 1}" aria-label="查看第 ${j + 1} 条行内笔记" title="查看行内笔记 ${j + 1}"></button>`;
+      });
+    }
     return out;
   }
 
@@ -13647,9 +14002,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     // 我的笔记（每个考点一段；自动保存，不参与学习进度清空）
     const noteText = S.noteFor ? S.noteFor(t.id) : '';
     sections.push(detailSection(n++, '我的笔记', `<div class="my-note-box">
-      <div class="my-note-head"><span>${U.icon('edit')} 写给自己看的批注，只保存在本机</span><span class="note-status" data-note-status>${noteText ? '已保存' : '自动保存'}</span></div>
-      <textarea class="textarea my-note-input" data-note-input data-note-topic="${esc(t.id)}" rows="4" placeholder="例如：这个考点和哪个易混点容易考？老师举了什么例子？一句话记下你的理解…">${esc(noteText)}</textarea>
-      <div class="my-note-foot"><span class="note-tip">${U.icon('sparkle')} 选中正文文字，可加荧光笔或下划线</span><button type="button" class="link-btn note-clear" data-note-clear>清空笔记</button></div>
+      <div class="my-note-head"><span>${U.icon('edit')} 整段笔记：写给自己看的总结，只保存在本机</span><span class="note-status" data-note-status>${noteText ? '已保存' : '自动保存'}</span></div>
+      <textarea class="textarea my-note-input" data-note-input data-note-topic="${esc(t.id)}" rows="4" placeholder="例如：这个考点和哪个易混点容易考？老师举了什么例子？一句话记下你的理解…（想对某一行单独批注，选中文字点“笔记”）">${esc(noteText)}</textarea>
+      <div class="my-note-foot"><span class="note-tip">${U.icon('sparkle')} 选中正文文字，可加荧光笔、下划线或行内笔记</span><button type="button" class="link-btn note-clear" data-note-clear>清空整段笔记</button></div>
     </div>`));
 
     if (related.length || cases.length) {
@@ -13658,7 +14013,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       sections.push(detailSection(n++, '关联拓展', ext));
     }
 
-    return `<article class="topic-detail">
+    return `<article class="topic-detail ${tv.annotateMode ? 'is-annotating' : ''}">
       <div class="detail-topbar">
         <button type="button" class="detail-back" data-detail-back>${U.icon('arrow-left')} 返回列表</button>
         <span class="detail-progress">${idx >= 0 ? `第 ${idx + 1} / ${list.length} 个考点` : '关联考点'}</span>
@@ -13673,15 +14028,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <h2 class="detail-title">${esc(t.title)}</h2>
         <p class="detail-summary" data-hl="summary">${hlHTML(t.summary, t.id, 'summary')}</p>
-        <div class="detail-hint">${U.icon('sparkle')} 选中文字可加荧光笔 / 下划线；底部“我的笔记”可写批注；收藏后在“知识库 → 收藏夹”集中查看。</div>
+        <div class="detail-hint">${U.icon('sparkle')} <b>手机：</b>点“划重点 / 笔记”，再轻点句子或短语，不会弹出系统选字菜单；<b>电脑：</b>选中文字也可直接操作。行内笔记会在选中文字右上角出现小标记，点它看完整笔记。</div>
         <div class="detail-actions">
           <button type="button" class="btn btn-sm ${st === 'mastered' ? 'btn-secondary is-mastered' : 'btn-primary'}" data-mastery-toggle="${esc(t.id)}">${st === 'mastered' ? `${U.icon('check')} 已掌握` : '标记为已掌握'}</button>
           <button type="button" class="btn btn-sm btn-secondary favorite-btn ${fav ? 'is-on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${fav}">${U.icon('star')} ${fav ? '已收藏' : '收藏'}</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-jump-note>${U.icon('edit')} 写笔记</button>
+          <button type="button" class="btn btn-sm ${tv.annotateMode ? 'btn-primary is-on' : 'btn-secondary'} annotate-toggle" data-annotate-toggle aria-pressed="${tv.annotateMode}">${tv.annotateMode ? `${U.icon('x')} 退出批注` : `${U.icon('edit')} 划重点 / 笔记`}</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-jump-note>${U.icon('edit')} 整段笔记</button>
           ${t.custom
             ? `<button type="button" class="btn btn-sm btn-ghost" data-edit-custom="${esc(t.id)}">${U.icon('edit')} 编辑</button><button type="button" class="btn btn-sm btn-ghost" data-delete-custom="${esc(t.id)}">${U.icon('trash')} 删除</button>`
             : `<a class="btn btn-sm btn-ghost" href="#/graph?topic=${encodeURIComponent(t.id)}">${U.icon('graph')} 在图谱中查看</a>`}
         </div>
+        ${tv.annotateMode ? `<div class="annotate-banner">${U.icon('edit')} <span><b>批注模式</b>：轻点任意句子 / 短语，选荧光笔、下划线或写笔记；行内笔记保存后，右上角出现小标记。不依赖系统选字，微信里也能用。</span><button type="button" class="btn btn-sm btn-secondary" data-annotate-exit>退出批注</button></div>` : ''}
         <div class="detail-metas">
           <span class="dm-label">常考题型</span><span>${esc(t.questionTypes.join(' / '))}</span>
           <span class="meta-dot">·</span>
@@ -13785,6 +14142,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!t) return;
     tv.selectedId = id;
     tv.showDetail = true;
+    tv.annotateMode = false;
     U.replaceHash(tabHash('topics', `id=${encodeURIComponent(id)}`));
     rootEl.querySelector('.topics-layout')?.classList.add('is-detail-open');
     rootEl.querySelector('.topics-page')?.classList.add('has-detail');
@@ -13810,6 +14168,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     tv.filterOpen = false;
     tv.selectedId = id;
     tv.showDetail = true;
+    tv.annotateMode = false;
     stateRefreshLayout();
     U.replaceHash(tabHash('topics', `id=${encodeURIComponent(id)}`));
     draw();
@@ -13835,23 +14194,31 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     hlBar.hidden = true;
     hlBar.setAttribute('role', 'toolbar');
     hlBar.setAttribute('aria-label', '划重点');
-    hlBar.innerHTML = `<span class="hl-bar-label">划重点</span>${HL_OPTIONS.map(([id, short, title]) => `<button type="button" class="${id === 'clear' ? 'hl-clear' : ''}" data-hl-color="${id}" title="${title}" aria-label="${title}"><i class="hl-dot hl-dot-${id}">${short}</i></button>`).join('')}`;
+    hlBar.innerHTML = `<span class="hl-bar-label">划重点</span>${HL_OPTIONS.filter(([id]) => id !== 'clear').map(([id, short, title]) => `<button type="button" data-hl-color="${id}" title="${title}" aria-label="${title}"><i class="hl-dot hl-dot-${id}">${short}</i></button>`).join('')}<span class="hl-sep" aria-hidden="true"></span><button type="button" class="hl-note-btn" data-hl-note title="为选中文字添加行内笔记" aria-label="为选中文字添加行内笔记">${U.icon('edit')}<span>笔记</span></button><button type="button" class="hl-clear" data-hl-color="clear" title="清除选中范围的荧光笔/下划线" aria-label="清除选中范围的荧光笔/下划线"><i class="hl-dot hl-dot-clear">清</i></button>`;
     document.body.appendChild(hlBar);
     hlBar.addEventListener('mousedown', (e) => e.preventDefault());
     hlBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-hl-color]');
-      if (!btn || !hlPending) return;
       const p = hlPending;
-      const color = btn.dataset.hlColor;
-      // 先把当前笔记落盘，避免重绘丢失未保存内容
+      if (!p) return;
+      // 先把整段笔记落盘，避免重绘丢失未保存内容
       const ni = rootEl?.querySelector('[data-note-input]');
       if (ni && ni.dataset.noteTopic) S.setNote(ni.dataset.noteTopic, ni.value);
+      const noteBtn = e.target.closest('[data-hl-note]');
+      if (noteBtn) {
+        hideHlBar();
+        try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+        openInlineNoteEditor(p);
+        return;
+      }
+      const btn = e.target.closest('[data-hl-color]');
+      if (!btn) return;
+      const color = btn.dataset.hlColor;
       if (color === 'clear') S.removeHighlightRange(p.topicId, p.scope, p.start, p.end);
       else S.addHighlight(p.topicId, p.scope, p.start, p.end, color);
       hideHlBar();
       try { window.getSelection()?.removeAllRanges(); } catch (err) {}
       if (tv.tab === 'topics' && tv.selectedId === p.topicId) renderTopicDetail(false);
-      U.toast(color === 'clear' ? '已清除选中范围的标记' : '已标记；可在“知识库 → 笔记与划线”汇总查看', 'info');
+      U.toast(color === 'clear' ? '已清除选中范围的荧光笔/下划线；行内笔记请在标记里删除' : '已标记；可在“知识库 → 笔记与划线”汇总查看', 'info');
     });
     return hlBar;
   }
@@ -13861,6 +14228,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   function selectionHl() {
     if (!rootEl || tv.tab !== 'topics' || !tv.selectedId) return null;
+    // 手机端不弹系统选中工具条（会被微信/浏览器自带选字菜单盖住）；改用“划重点 / 笔记”轻点句子模式
+    if (tv.annotateMode) return null;
+    if ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680) return null;
     const panel = rootEl.querySelector('#topicDetailPanel');
     if (!panel || panel.querySelector('.topic-detail.is-locked')) return null;
     const sel = window.getSelection();
@@ -13894,7 +14264,16 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     hlPending = found;
     const bar = ensureHlBar();
     bar.hidden = false;
-    // 先显示再量宽度，随后定位到选区上方（放不下则放下方）
+    // 手机端：工具条固定在底部，手指好点；桌面端：跟在选区上方/下方
+    if (window.innerWidth <= 680) {
+      bar.style.left = '50%';
+      bar.style.top = 'auto';
+      bar.style.bottom = 'calc(14px + env(safe-area-inset-bottom, 0px))';
+      bar.style.transform = 'translateX(-50%)';
+      return;
+    }
+    bar.style.transform = '';
+    bar.style.bottom = '';
     const bw = bar.offsetWidth || 330;
     const bh = bar.offsetHeight || 44;
     let left = found.rect.left + found.rect.width / 2 - bw / 2;
@@ -13903,6 +14282,120 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (top < 8) top = Math.min(window.innerHeight - bh - 8, found.rect.bottom + 10);
     bar.style.left = `${Math.round(left)}px`;
     bar.style.top = `${Math.round(top)}px`;
+  }
+  /* 取出某个文本块的原始纯文本（与渲染时的字符偏移一致） */
+  function scopeRaw(t, scope) {
+    if (!t) return '';
+    const [key, idx] = String(scope).split(':');
+    if (key === 'summary') return t.summary || '';
+    if (key === 'basis') return t.basis || '';
+    if (key === 'basisNote') return t.basisNote || '';
+    if (key === 'examTips') return t.examTips || '';
+    if (key === 'example') return t.example || '';
+    if (key === 'mnemonic') return t.mnemonic || '';
+    if (key === 'keyPoints') return (t.keyPoints || [])[Number(idx)] || '';
+    if (key === 'pitfalls') return (t.pitfalls || [])[Number(idx)]?.detail || '';
+    if (key === 'framework') return (t.framework || [])[Number(idx)] || '';
+    return '';
+  }
+  function clipText(s, max = 110) {
+    const str = String(s || '').replace(/\s+/g, ' ').trim();
+    return str.length > max ? `${str.slice(0, max)}…` : str;
+  }
+  function syncGeneralNote() {
+    const ni = rootEl?.querySelector('[data-note-input]');
+    if (ni && ni.dataset.noteTopic) S.setNote(ni.dataset.noteTopic, ni.value);
+  }
+  /* 行内笔记：选中文字 → 写批注 → 右上角小标记 */
+  function openInlineNoteEditor(p, existing = null) {
+    if (!p || !D.topicsById[p.topicId]) return;
+    const quote = clipText(existing ? scopeRaw(D.topicsById[p.topicId], existing.scope).slice(existing.start, existing.end) : p.text);
+    if (!quote) return;
+    U.openModal({
+      label: existing ? '编辑行内笔记' : '添加行内笔记',
+      className: 'modal-anno-edit',
+      html: `<div class="modal-head">
+          <div><h2>${existing ? '编辑行内笔记' : '添加行内笔记'}</h2><p>选中的文字会保留高亮，右上角出现小标记；点标记即可看完整笔记。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body">
+          <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${esc(quote)}”</span></div>
+          <label class="anno-label" for="annoNoteInput">写下你的理解、例子或易混提醒</label>
+          <textarea id="annoNoteInput" class="textarea anno-textarea" data-anno-note rows="5" placeholder="例如：老师举例——对方只是口头威胁，一般不能直接动手；假想防卫不成立正当防卫。">${esc(existing?.note || '')}</textarea>
+          <div class="anno-hint">${U.icon('info')} 手机：点“划重点 / 笔记”后轻点句子 → 本页；电脑：选中文字 → 工具条点“笔记”。保存后点右上角小标记看完整笔记；每段文字保存一条行内笔记。</div>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('edit')} 行内笔记与整段笔记分开保存</span>
+          <div class="onb-actions"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="button" class="btn btn-primary" data-anno-save>${U.icon('check')} 保存笔记</button></div>
+        </div>`,
+      initialFocus: '[data-anno-note]',
+      onMount(el, close) {
+        const ta = el.querySelector('[data-anno-note]');
+        const save = () => {
+          const val = (ta?.value || '').trim();
+          if (!val) { U.toast('写点内容再保存', 'err'); ta?.focus(); return; }
+          syncGeneralNote();
+          if (existing) S.updateAnnotation(p.topicId, existing.id, val);
+          else S.addAnnotation(p.topicId, p.scope, p.start, p.end, val);
+          close();
+          if (tv.tab === 'topics' && tv.selectedId === p.topicId) renderTopicDetail(false);
+          U.toast(existing ? '行内笔记已更新' : '已添加行内笔记；点文字右上角的小标记看完整笔记');
+        };
+        el.querySelector('[data-anno-save]')?.addEventListener('click', save);
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+        ta?.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); save(); } });
+      }
+    });
+  }
+  /* 点小标记：查看完整行内笔记，可编辑或删除 */
+  function openAnnotationView(topicId, aid) {
+    const t = D.topicsById[topicId];
+    const a = S.annotationById ? S.annotationById(topicId, aid) : null;
+    if (!t || !a) { U.toast('这条行内笔记不存在了', 'err'); return; }
+    const quote = clipText(scopeRaw(t, a.scope).slice(a.start, a.end), 160);
+    const timeText = new Date(a.updatedAt || a.createdAt || Date.now()).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    U.openModal({
+      label: '行内笔记',
+      className: 'modal-anno-view',
+      html: `<div class="modal-head">
+          <div><h2>${U.icon('edit')} 行内笔记</h2><p>${esc(t.title)} · ${esc(timeText)}</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body">
+          <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${esc(quote)}”</span></div>
+          <div class="anno-view-label">我的笔记</div>
+          <p class="anno-view-text">${esc(a.note).replace(/\n/g, '<br>')}</p>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('info')} 标记只在这个考点里显示；笔记随同步码/备份保存</span>
+          <div class="onb-actions">
+            <button type="button" class="btn btn-ghost btn-danger-ghost" data-anno-delete>${U.icon('trash')} 删除</button>
+            <button type="button" class="btn btn-secondary" data-anno-edit>${U.icon('edit')} 编辑</button>
+            <button type="button" class="btn btn-primary" data-close>关闭</button>
+          </div>
+        </div>`,
+      initialFocus: '[data-close]',
+      onMount(el, close) {
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+        el.querySelector('[data-anno-edit]')?.addEventListener('click', () => {
+          close();
+          setTimeout(() => openInlineNoteEditor({ topicId, scope: a.scope, start: a.start, end: a.end, text: quote }, a), 180);
+        });
+        el.querySelector('[data-anno-delete]')?.addEventListener('click', () => {
+          close();
+          setTimeout(() => U.confirm({
+            title: '删除这条行内笔记？',
+            message: '只删除这段文字上的批注与右上角小标记，不影响荧光笔、整段笔记与掌握度。此操作不可撤销。',
+            confirmText: '删除行内笔记', danger: true,
+            onConfirm() {
+              S.deleteAnnotation(topicId, aid);
+              if (tv.tab === 'topics' && tv.selectedId === topicId) renderTopicDetail(false);
+              U.toast('行内笔记已删除', 'info');
+            }
+          }), 180);
+        });
+      }
+    });
   }
   function bindHighlightEvents() {
     if (hlBound) return;
@@ -13921,10 +14414,99 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     window.addEventListener('hashchange', () => hideHlBar());
   }
 
+  /* 手机批注模式：轻点句子/短语 → 操作面板（不依赖系统选字） */
+  function openChunkAction(p) {
+    const t = D.topicsById[p.topicId];
+    if (!t) return;
+    const existing = (S.annotationsFor ? S.annotationsFor(p.topicId, p.scope) : []).find((a) => a.start < p.end && a.end > p.start) || null;
+    const quote = clipText(p.text, 120);
+    U.openModal({
+      label: '划重点 / 笔记',
+      className: 'modal-chunk-action',
+      html: `<div class="modal-head">
+          <div><h2>${U.icon('edit')} 划重点 / 笔记</h2><p>轻点句子或短语即可操作，不用长按选字；完成后再点其他句子继续。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body">
+          <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${esc(quote)}”</span></div>
+          <div class="chunk-label">荧光笔 / 下划线</div>
+          <div class="chunk-colors">
+            <button type="button" class="chunk-color" data-chunk-color="yellow"><i class="hl-dot hl-dot-yellow">黄</i><span>黄色荧光</span></button>
+            <button type="button" class="chunk-color" data-chunk-color="green"><i class="hl-dot hl-dot-green">绿</i><span>绿色荧光</span></button>
+            <button type="button" class="chunk-color" data-chunk-color="blue"><i class="hl-dot hl-dot-blue">蓝</i><span>蓝色荧光</span></button>
+            <button type="button" class="chunk-color" data-chunk-color="pink"><i class="hl-dot hl-dot-pink">粉</i><span>粉色荧光</span></button>
+            <button type="button" class="chunk-color" data-chunk-color="ul"><i class="hl-dot hl-dot-ul">下</i><span>下划线</span></button>
+          </div>
+          <div class="chunk-note-row">
+            <button type="button" class="btn btn-primary" data-chunk-note>${U.icon('edit')} ${existing ? '查看行内笔记' : '写行内笔记'}</button>
+            <button type="button" class="btn btn-secondary" data-chunk-clear>${U.icon('trash')} 清除荧光笔/下划线</button>
+          </div>
+          ${existing ? `<div class="anno-hint">${U.icon('info')} 这段文字已有一条行内笔记；点“查看行内笔记”可看完整内容、编辑或删除。</div>` : `<div class="anno-hint">${U.icon('info')} 写笔记保存后，文字右上角会出现小标记；点小标记看完整笔记。荧光笔与行内笔记可以同时使用。</div>`}
+        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>取消</button></div>`,
+      initialFocus: '[data-chunk-note]',
+      onMount(el, close) {
+        const closeAll = () => close();
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeAll));
+        const applyColor = (color) => {
+          syncGeneralNote();
+          if (color === 'clear') S.removeHighlightRange(p.topicId, p.scope, p.start, p.end);
+          else S.addHighlight(p.topicId, p.scope, p.start, p.end, color);
+          close();
+          if (tv.tab === 'topics' && tv.selectedId === p.topicId) renderTopicDetail(false);
+          if (color === 'clear') U.toast('已清除这段的荧光笔/下划线；行内笔记请点小标记删除', 'info');
+          else U.toast('已标记；继续轻点其他句子，或点上方“退出批注”', 'info');
+        };
+        el.querySelectorAll('[data-chunk-color]').forEach((b) => b.addEventListener('click', () => applyColor(b.dataset.chunkColor)));
+        el.querySelector('[data-chunk-clear]')?.addEventListener('click', () => applyColor('clear'));
+        el.querySelector('[data-chunk-note]')?.addEventListener('click', () => {
+          close();
+          setTimeout(() => {
+            if (existing) openAnnotationView(p.topicId, existing.id);
+            else openInlineNoteEditor(p);
+          }, 180);
+        });
+      }
+    });
+  }
+
   function bindDetailEvents() {
     bindHighlightEvents();
     const panel = rootEl.querySelector('#topicDetailPanel');
     if (!panel) return;
+    // 行内笔记标记：点右上角小标记看完整笔记
+    panel.querySelectorAll('[data-anno-open]').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openAnnotationView(tv.selectedId, btn.dataset.annoOpen);
+    }));
+    // 批注模式：轻点句子/短语，打开操作面板（手机主路径，不依赖系统选字）
+    const setAnnotate = (on) => {
+      syncGeneralNote();
+      tv.annotateMode = !!on;
+      hideHlBar();
+      const y = window.scrollY;
+      renderTopicDetail(false);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      if (on) U.toast('批注模式：轻点任意句子或短语，选荧光笔、下划线或写笔记', 'info');
+    };
+    panel.querySelector('[data-annotate-toggle]')?.addEventListener('click', () => setAnnotate(!tv.annotateMode));
+    panel.querySelector('[data-annotate-exit]')?.addEventListener('click', () => setAnnotate(false));
+    panel.querySelectorAll('[data-anno-chunk]').forEach((el) => {
+      const open = (e) => {
+        if (e.target.closest && e.target.closest('.anno-mark')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const scope = el.dataset.chunkScope;
+        const start = Number(el.dataset.chunkStart) || 0;
+        const end = Number(el.dataset.chunkEnd) || 0;
+        const raw = scopeRaw(D.topicsById[tv.selectedId], scope);
+        if (!raw || end <= start) return;
+        openChunkAction({ topicId: tv.selectedId, scope, start, end, text: raw.slice(start, end) });
+      };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    });
     // 笔记自动保存
     const noteInput = panel.querySelector('[data-note-input]');
     if (noteInput) {
@@ -14487,6 +15069,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const tab = ['topics', 'laws', 'cases', 'templates'].includes(query.tab) ? query.tab : 'topics';
     tv.tab = tab;
     tv.showDetail = false;
+    tv.annotateMode = false;
     tv.filterOpen = false;
     tv.lawOpenId = null;
     tv.caseOpenId = null;
@@ -16506,7 +17089,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const STEPS = [
     { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、计划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
     { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
-    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。在考点详情里选中文字，会弹出荧光笔/下划线工具；每段还可以写自己的笔记。' },
+    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑可选中文字划重点；手机点“划重点 / 笔记”，再轻点句子或短语，选荧光笔、下划线或写行内笔记。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
     { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目。背诵：抽背卡保留大知识点翻背；短句背诵与记忆曲线复习在后续批次加入。' },
     { icon: '数', eyebrow: '05 / 05', title: '数据在你手里', text: '学习记录保存在本机浏览器，关闭重开不清零，每个买家互不影响。换设备用“我的 → 跨设备同步码”手动搬家；右上角“?”随时再看这份帮助。' }
   ];
@@ -16604,7 +17187,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <h3>${U.icon('target')} 推荐学习流程</h3>
             <ol class="help-steps">
               <li><b>学习台 → 今日任务</b>：先看今天要做什么；一般 1 个考点精读 + 8 张抽背 + 10 道题。</li>
-              <li><b>知识库 → 考点精讲</b>：读要点，选中关键词做荧光笔/下划线；在“我的笔记”写一句自己的总结。</li>
+              <li><b>知识库 → 考点精讲</b>：读要点；电脑选中关键词，手机点“划重点 / 笔记”后轻点句子，做荧光笔/下划线或写行内笔记；底部“整段笔记”写总结。</li>
               <li><b>刷题 → 刷题练习 / 模考</b>：做完看解析，错题自动进错题本；错题掌握后可移出。</li>
               <li><b>背诵 → 抽背卡</b>：翻看要点后按“生疏 / 模糊 / 记住了”自评，系统安排下次复习。</li>
               <li><b>计划 → 阶段计划</b>：看当前阶段目标；完成后回学习台打卡。</li>
@@ -16613,9 +17196,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <section class="help-section" id="help-notes">
             <h3>${U.icon('edit')} 笔记与划线</h3>
             <ul>
-              <li><b>荧光笔 / 下划线</b>：在考点详情里用鼠标或手机长按选中文字，会弹出工具条：黄/绿/蓝/粉荧光笔、下划线、清除。一次只能选同一段内的文字。</li>
-              <li><b>我的笔记</b>：在考点详情底部的“我的笔记”里写批注，自动保存；每段考点一段笔记。</li>
-              <li><b>汇总页</b>：知识库 → 笔记与划线，能看到所有笔记和划线片段，点开可回到考点修改。</li>
+              <li><b>手机（推荐）：</b>点考点详情里的“<b>划重点 / 笔记</b>”进入批注模式 → 轻点任意句子或短语（不会弹微信/浏览器选字菜单）→ 底部操作面板选黄/绿/蓝/粉荧光笔、下划线，或“写行内笔记”。</li>
+              <li><b>电脑：</b>直接选中文字，弹出工具条（荧光笔、下划线、笔记、清除）；一次选同一段内的文字。</li>
+              <li><b>行内笔记：</b>保存后，选中文字的右上角出现金色小圆标（①②③）；点小标记可以看完整笔记，并可编辑、删除。小标记不遮挡正文。</li>
+              <li><b>整段笔记：</b>在考点详情底部“我的笔记”里写整段总结，自动保存；“整段笔记”和“行内笔记”分开保存。</li>
+              <li><b>汇总页：</b>知识库 → 笔记与划线，能看到整段笔记、行内笔记、荧光笔/下划线，点开可回到考点修改或删除。</li>
               <li><b>收藏夹</b>：知识库 → 收藏夹，独立页面按学科筛选；取消收藏不会删笔记和划线。</li>
             </ul>
           </section>
@@ -16650,6 +17235,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <div class="help-faq">
               <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
               <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
+              <div><b>微信/手机里长按选字做不了笔记？</b><span>手机不用长按选字：点“划重点 / 笔记”，再轻点句子或短语即可；这样不会被微信自带选字菜单盖住。</span></div>
               <div><b>为什么今天任务只有三项？</b><span>当前版本是系统固定推荐；下一批会按你的时长、阶段和休息日自动排，也可以自己加减。</span></div>
               <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
               <div><b>激活码能换设备吗？</b><span>可以，同一激活码可重新输入；手机和电脑都可激活，各自数据独立。</span></div>
