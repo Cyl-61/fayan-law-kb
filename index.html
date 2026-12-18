@@ -12973,6 +12973,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function dailySummaryText(d) {
     return `任务 ${d.tasksDone}/${d.tasksGoal} · 抽背 ${d.reviewsDone}/${d.reviewsGoal} · 刷题 ${d.quizDone}/${d.quizGoal}`;
   }
+  function hoursText(mins) {
+    const h = (Number(mins) || 60) / 60;
+    const s = Number.isInteger(h) ? String(h) : String(Math.round(h * 100) / 100);
+    return `${s} 小时`;
+  }
   function taskRow(t, trial) {
     const custom = !!t.custom;
     const locked = trial && LOCKED_SYSTEM.includes(t.id);
@@ -13022,18 +13027,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       label: firstRun ? '设置每日安排' : '调整每日安排',
       className: 'modal-plan-setup',
       html: `<div class="modal-head">
-          <div><h2>${firstRun ? '先定一下每天的节奏' : '调整每日安排'}</h2><p>时长直接输分钟数；休息日与模考日由你选。系统据此排今日必做，之后可删改、添加自己的任务。</p></div>
+          <div><h2>${firstRun ? '先定一下每天的节奏' : '调整每日安排'}</h2><p>时长按小时输入；休息日与模考日由你选。系统据此排今日必做，之后可删改、添加自己的任务。</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body setup-body">
           <div class="setup-section">
             <div class="setup-label">1. 每天大概能学多久？</div>
             <div class="setup-minutes-row">
-              <input class="input setup-minutes-input" type="number" inputmode="numeric" min="15" max="720" step="5" data-setup-minutes-input value="${temp.dailyMinutes}" aria-label="每天学习分钟数">
-              <span>分钟 / 天</span>
+              <input class="input setup-minutes-input" type="number" inputmode="decimal" min="0.25" max="12" step="0.25" data-setup-hours-input value="${Number((temp.dailyMinutes / 60).toFixed(2))}" aria-label="每天学习小时数">
+              <span>小时 / 天</span>
             </div>
-            <div class="setup-quick"><span>常用：</span>${[30, 45, 60, 90, 120, 150, 180, 240].map((m) => `<button type="button" class="setup-quick-btn" data-setup-quick="${m}">${m}</button>`).join('')}</div>
-            <div class="setup-hint">可直接输入 15–720 之间的任意分钟数（如 75、100、200）；刷题数按约 6 分钟/题估算并取整到 5 的倍数，不要求严格计时。</div>
+            <div class="setup-hint">直接输入小时数（0.25–12 小时，例如 1.5、2、2.5）；系统换算成分钟估算任务量与刷题数（约 6 分钟/题，取整到 5 的倍数），不要求严格计时。</div>
           </div>
           <div class="setup-section">
             <div class="setup-label">2. 每周哪天休息？<span>可多选；不选 = 每天都学</span></div>
@@ -13065,26 +13069,20 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <button type="button" class="btn btn-primary" data-setup-save>${U.icon('check')} 保存并生成今日安排</button>
           </div>
         </div>`,
-      initialFocus: '[data-setup-minutes-input]',
+      initialFocus: '[data-setup-hours-input]',
       onMount(el, close) {
-        const minInput = el.querySelector('[data-setup-minutes-input]');
-        const readMinutes = () => {
-          const raw = Number(minInput?.value);
-          if (!Number.isFinite(raw)) return NaN;
-          return Math.round(raw);
+        const hourInput = el.querySelector('[data-setup-hours-input]');
+        const readHours = () => {
+          const raw = Number(hourInput?.value);
+          return Number.isFinite(raw) ? raw : NaN;
         };
-        const validMinutes = () => { const m = readMinutes(); return Number.isFinite(m) && m >= 15 && m <= 720; };
+        const readMinutes = () => Math.round(readHours() * 60);
+        const validMinutes = () => { const h = readHours(); return Number.isFinite(h) && h >= 0.25 && h <= 12; };
         const refreshPreview = () => { if (!validMinutes()) return; temp.dailyMinutes = readMinutes(); const pv = el.querySelector('[data-setup-preview]'); if (pv) pv.textContent = previewText(); };
-        minInput?.addEventListener('input', () => {
-          const m = readMinutes();
-          if (Number.isFinite(m) && m >= 15 && m <= 720) { temp.dailyMinutes = m; refreshPreview(); }
+        hourInput?.addEventListener('input', () => {
+          const h = readHours();
+          if (Number.isFinite(h) && h >= 0.25 && h <= 12) { temp.dailyMinutes = readMinutes(); refreshPreview(); }
         });
-        el.querySelectorAll('[data-setup-quick]').forEach((b) => b.addEventListener('click', () => {
-          const m = Number(b.dataset.setupQuick) || 60;
-          if (minInput) minInput.value = String(m);
-          temp.dailyMinutes = m;
-          refreshPreview();
-        }));
         el.querySelectorAll('[data-setup-focus] .setup-chip').forEach((b) => b.addEventListener('click', () => {
           temp.focus = b.dataset.value === 'recite' || b.dataset.value === 'practice' ? b.dataset.value : 'balanced';
           el.querySelectorAll('[data-setup-focus] .setup-chip').forEach((x) => x.classList.toggle('is-active', x === b));
@@ -13109,15 +13107,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           S.updatePlanPrefs({ dailyMinutes: 60, restDays: [0], focus: 'balanced', mockDays: [], configured: true });
           close();
           renderTasks(container);
-          U.toast('先用默认安排：每天 60 分钟、周日休息、不自动排模考；可随时点“调整安排”修改');
+          U.toast('先用默认安排：每天 1 小时、周日休息、不自动排模考；可随时点“调整安排”修改');
         });
         el.querySelector('[data-setup-save]')?.addEventListener('click', () => {
-          if (!validMinutes()) { U.toast('学习时长请填 15–720 之间的分钟数', 'err'); minInput?.focus(); return; }
+          if (!validMinutes()) { U.toast('学习时长请填 0.25–12 之间的小时数', 'err'); hourInput?.focus(); return; }
           const mins = readMinutes();
           S.updatePlanPrefs({ dailyMinutes: mins, restDays: temp.restDays, focus: temp.focus, mockDays: temp.mockDays, configured: true });
           close();
           renderTasks(container);
-          U.toast(`已保存：每天 ${mins} 分钟${temp.restDays.length ? `，休息日 ${restDaysText(temp.restDays)}` : '，每天都学'}${temp.mockDays.length ? `，模考日 ${restDaysText(temp.mockDays)}` : '，不自动排模考'}`);
+          U.toast(`已保存：每天 ${hoursText(mins)}${temp.restDays.length ? `，休息日 ${restDaysText(temp.restDays)}` : '，每天都学'}${temp.mockDays.length ? `，模考日 ${restDaysText(temp.mockDays)}` : '，不自动排模考'}`);
         });
       }
     });
@@ -13229,7 +13227,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const checkedIn = S.isCheckedIn();
     const skipped = (prefs.skipSystem || []).length;
     const mockDaysText = (prefs.mockDays || []).length ? `模考日：${restDaysText(prefs.mockDays)}` : '不自动排模考';
-    const summaryLine = `每天 ${prefs.dailyMinutes} 分钟 · 休息日：${restDaysText(prefs.restDays)} · ${FOCUS_LABEL[prefs.focus] || '均衡'} · ${mockDaysText}`;
+    const summaryLine = `每天 ${hoursText(prefs.dailyMinutes)} · 休息日：${restDaysText(prefs.restDays)} · ${FOCUS_LABEL[prefs.focus] || '均衡'} · ${mockDaysText}`;
     const progressText = rest && !tasks.length ? '休息日 · 无系统必做' : dailySummaryText(daily);
     const weekTasks = S.getWeeklyTasks ? S.getWeeklyTasks() : [];
     const weekDone = weekTasks.filter((t) => t.done).length;
