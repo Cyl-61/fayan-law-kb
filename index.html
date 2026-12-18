@@ -14028,7 +14028,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <h2 class="detail-title">${esc(t.title)}</h2>
         <p class="detail-summary" data-hl="summary">${hlHTML(t.summary, t.id, 'summary')}</p>
-        <div class="detail-hint">${U.icon('sparkle')} <b>手机：</b>点“划重点 / 笔记”，再轻点句子或短语，不会弹出系统选字菜单；<b>电脑：</b>选中文字也可直接操作。行内笔记会在选中文字右上角出现小标记，点它看完整笔记。</div>
+        <div class="detail-hint">${U.icon('sparkle')} <b>手机：</b>长按选字 → 点系统菜单“复制/拷贝”，会弹出划重点/笔记面板（系统菜单无法被网页盖住，只能借它触发）；也可点“划重点 / 笔记”轻点句子。<b>电脑：</b>选中文字直接操作。行内笔记右上角小标记点开看完整笔记。</div>
         <div class="detail-actions">
           <button type="button" class="btn btn-sm ${st === 'mastered' ? 'btn-secondary is-mastered' : 'btn-primary'}" data-mastery-toggle="${esc(t.id)}">${st === 'mastered' ? `${U.icon('check')} 已掌握` : '标记为已掌握'}</button>
           <button type="button" class="btn btn-sm btn-secondary favorite-btn ${fav ? 'is-on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${fav}">${U.icon('star')} ${fav ? '已收藏' : '收藏'}</button>
@@ -14226,11 +14226,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (hlBar) hlBar.hidden = true;
     hlPending = null;
   }
-  function selectionHl() {
+  function selectionHlRaw() {
     if (!rootEl || tv.tab !== 'topics' || !tv.selectedId) return null;
-    // 手机端不弹系统选中工具条（会被微信/浏览器自带选字菜单盖住）；改用“划重点 / 笔记”轻点句子模式
-    if (tv.annotateMode) return null;
-    if ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680) return null;
     const panel = rootEl.querySelector('#topicDetailPanel');
     if (!panel || panel.querySelector('.topic-detail.is-locked')) return null;
     const sel = window.getSelection();
@@ -14257,6 +14254,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const rect = range.getBoundingClientRect();
     if (!rect || (!rect.width && !rect.height)) return null;
     return { topicId: tv.selectedId, scope, start, end, text, rect };
+  }
+  function selectionHl() {
+    // 手机端不显示系统选中工具条（会被微信/浏览器自带选字菜单盖住）；
+    // 手机改用：长按选字后点系统菜单“复制/拷贝”触发（copy 事件），或“划重点 / 笔记”轻点句子。
+    if (tv.annotateMode) return null;
+    if ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680) return null;
+    return selectionHlRaw();
   }
   function showHlBar() {
     const found = selectionHl();
@@ -14322,7 +14326,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${esc(quote)}”</span></div>
           <label class="anno-label" for="annoNoteInput">写下你的理解、例子或易混提醒</label>
           <textarea id="annoNoteInput" class="textarea anno-textarea" data-anno-note rows="5" placeholder="例如：老师举例——对方只是口头威胁，一般不能直接动手；假想防卫不成立正当防卫。">${esc(existing?.note || '')}</textarea>
-          <div class="anno-hint">${U.icon('info')} 手机：点“划重点 / 笔记”后轻点句子 → 本页；电脑：选中文字 → 工具条点“笔记”。保存后点右上角小标记看完整笔记；每段文字保存一条行内笔记。</div>
+          <div class="anno-hint">${U.icon('info')} 手机：长按选字后点系统菜单“复制/拷贝”，或点“划重点 / 笔记”轻点句子；电脑：选中文字 → 工具条点“笔记”。保存后点右上角小标记看完整笔记；每段文字保存一条行内笔记。</div>
         </div>
         <div class="modal-foot is-split">
           <span class="onb-foot-note">${U.icon('edit')} 行内笔记与整段笔记分开保存</span>
@@ -14412,19 +14416,36 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     document.addEventListener('mousedown', (e) => { if (hlBar && !e.target.closest('.hl-bar')) hideHlBar(); });
     window.addEventListener('scroll', () => { if (hlBar && !hlBar.hidden) hideHlBar(); }, { passive: true });
     window.addEventListener('hashchange', () => hideHlBar());
+    // 手机长按选字：系统选字菜单是系统级浮层，网页盖不住；
+    // 借系统菜单的“复制/拷贝”触发——copy 事件里取当前选区，弹出我们的划重点/笔记面板（文字已顺手复制）。
+    document.addEventListener('copy', () => {
+      if (!rootEl || tv.tab !== 'topics' || !tv.selectedId || tv.annotateMode) return;
+      if (!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680)) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT' || ae.isContentEditable)) return;
+      const p = selectionHlRaw();
+      if (!p || !p.text.trim()) return;
+      setTimeout(() => {
+        try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+        if (tv.tab === 'topics' && tv.selectedId === p.topicId) openChunkAction({ topicId: p.topicId, scope: p.scope, start: p.start, end: p.end, text: p.text }, 'copy');
+      }, 90);
+    });
   }
 
-  /* 手机批注模式：轻点句子/短语 → 操作面板（不依赖系统选字） */
-  function openChunkAction(p) {
+  /* 手机：轻点句子/短语，或长按选字后点系统菜单“复制/拷贝” → 操作面板 */
+  function openChunkAction(p, source = 'tap') {
     const t = D.topicsById[p.topicId];
     if (!t) return;
     const existing = (S.annotationsFor ? S.annotationsFor(p.topicId, p.scope) : []).find((a) => a.start < p.end && a.end > p.start) || null;
     const quote = clipText(p.text, 120);
+    const headNote = source === 'copy'
+      ? '已选中这段文字（也复制到了剪贴板）；选荧光笔、下划线或写行内笔记。'
+      : '轻点句子或短语即可操作，不用长按选字；完成后再点其他句子继续。';
     U.openModal({
       label: '划重点 / 笔记',
       className: 'modal-chunk-action',
       html: `<div class="modal-head">
-          <div><h2>${U.icon('edit')} 划重点 / 笔记</h2><p>轻点句子或短语即可操作，不用长按选字；完成后再点其他句子继续。</p></div>
+          <div><h2>${U.icon('edit')} 划重点 / 笔记</h2><p>${headNote}</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body">
@@ -17089,7 +17110,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const STEPS = [
     { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、计划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
     { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
-    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑可选中文字划重点；手机点“划重点 / 笔记”，再轻点句子或短语，选荧光笔、下划线或写行内笔记。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
+    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑选中文字直接划重点；手机可长按选字，再点系统菜单的“复制/拷贝”，就会弹出划重点/笔记面板（系统菜单盖不住，只能借它触发）；也可点“划重点 / 笔记”后轻点句子。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
     { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目。背诵：抽背卡保留大知识点翻背；短句背诵与记忆曲线复习在后续批次加入。' },
     { icon: '数', eyebrow: '05 / 05', title: '数据在你手里', text: '学习记录保存在本机浏览器，关闭重开不清零，每个买家互不影响。换设备用“我的 → 跨设备同步码”手动搬家；右上角“?”随时再看这份帮助。' }
   ];
@@ -17196,7 +17217,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <section class="help-section" id="help-notes">
             <h3>${U.icon('edit')} 笔记与划线</h3>
             <ul>
-              <li><b>手机（推荐）：</b>点考点详情里的“<b>划重点 / 笔记</b>”进入批注模式 → 轻点任意句子或短语（不会弹微信/浏览器选字菜单）→ 底部操作面板选黄/绿/蓝/粉荧光笔、下划线，或“写行内笔记”。</li>
+              <li><b>手机 · 长按选字（保留原生手感）：</b>长按并拖动选中文字 → 点系统菜单里的“<b>复制 / 拷贝</b>” → 自动弹出划重点/笔记面板（文字也会复制一份）。系统选字菜单是系统级浮层，网页无法盖住或替换它，所以用“复制”做触发入口。</li>
+              <li><b>手机 · 轻点句子（不弹系统菜单）：</b>点考点详情里的“<b>划重点 / 笔记</b>”进入批注模式 → 轻点任意句子或短语 → 底部操作面板选荧光笔、下划线或“写行内笔记”。</li>
               <li><b>电脑：</b>直接选中文字，弹出工具条（荧光笔、下划线、笔记、清除）；一次选同一段内的文字。</li>
               <li><b>行内笔记：</b>保存后，选中文字的右上角出现金色小圆标（①②③）；点小标记可以看完整笔记，并可编辑、删除。小标记不遮挡正文。</li>
               <li><b>整段笔记：</b>在考点详情底部“我的笔记”里写整段总结，自动保存；“整段笔记”和“行内笔记”分开保存。</li>
@@ -17235,7 +17257,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <div class="help-faq">
               <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
               <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
-              <div><b>微信/手机里长按选字做不了笔记？</b><span>手机不用长按选字：点“划重点 / 笔记”，再轻点句子或短语即可；这样不会被微信自带选字菜单盖住。</span></div>
+              <div><b>微信/手机里长按选字做不了笔记？</b><span>系统选字菜单是系统级浮层，网页盖不住，也去不掉。两种办法：① 长按选好字后，点系统菜单的“复制/拷贝”，就会弹出我们的划重点/笔记面板（文字也会复制）；② 点“划重点 / 笔记”轻点句子，不弹系统菜单。</span></div>
               <div><b>为什么今天任务只有三项？</b><span>当前版本是系统固定推荐；下一批会按你的时长、阶段和休息日自动排，也可以自己加减。</span></div>
               <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
               <div><b>激活码能换设备吗？</b><span>可以，同一激活码可重新输入；手机和电脑都可激活，各自数据独立。</span></div>
