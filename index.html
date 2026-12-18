@@ -2936,6 +2936,51 @@ mark.anno-text.hl-ul { background: transparent; }
   .week-head-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
 
+/* ── v2.3 今日任务 + 本周计划（单列） / 自由时长 / 模考日自选 ── */
+.study-single { display: flex; flex-direction: column; gap: 16px; }
+.study-single .study-card { padding: 24px 26px; }
+.task-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 14px; padding: 10px 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line-soft); color: var(--ink-3); font-size: 13px; line-height: 1.7; }
+.task-note .icon { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--gold); }
+.weekly-card { padding: 22px 24px; }
+.week-add-row { display: flex; gap: 8px; margin: 10px 0 12px; }
+.week-add-input { flex: 1; min-width: 0; font-size: 15px !important; }
+.week-task-list { display: flex; flex-direction: column; }
+.week-task-row { display: flex; align-items: flex-start; gap: 9px; padding: 11px 2px; border-top: 1px solid var(--line-soft); }
+.week-task-row .task-check { margin-top: 3px; flex: none; }
+.week-task-text { flex: 1; min-width: 0; font-size: 15.5px; line-height: 1.75; color: var(--ink); word-break: break-word; }
+.week-task-row.is-done .week-task-text { color: var(--ink-3); text-decoration: line-through; }
+.week-task-row .task-actions { margin-top: 1px; }
+.week-empty { padding: 16px; border-radius: 12px; border: 1px dashed var(--line); color: var(--ink-3); font-size: 13.5px; line-height: 1.8; text-align: center; }
+.weekly-foot { display: flex; align-items: flex-start; gap: 5px; margin-top: 12px; color: var(--ink-3); font-size: 12.5px; line-height: 1.7; }
+.weekly-foot .icon { width: 14px; height: 14px; flex: none; margin-top: 3px; color: var(--gold); }
+.plan-week-list { display: flex; flex-direction: column; gap: 6px; }
+.plan-week-row { display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px; border-radius: 9px; background: var(--card); border: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.plan-week-row.is-done { opacity: .65; }
+.plan-week-row.is-done > span:last-child { text-decoration: line-through; }
+.plan-week-dot { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 2px; color: var(--green); }
+.plan-week-dot .icon { width: 11px; height: 11px; }
+.plan-week-row.is-done .plan-week-dot { background: var(--green); border-color: var(--green); color: #fff; }
+.plan-week-more, .plan-week-empty { padding: 8px 9px; color: var(--ink-3); font-size: 13px; line-height: 1.7; }
+/* 设置弹层：自由分钟输入 + 常用快捷 */
+.setup-minutes-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.setup-minutes-input { width: 130px !important; height: 48px; font-family: var(--font-num) !important; font-size: 22px !important; font-weight: 600; text-align: center; padding: 0 10px !important; }
+.setup-minutes-row > span { color: var(--ink-2); font-size: 14.5px; }
+.setup-quick { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12.5px; color: var(--ink-3); }
+.setup-quick-btn { padding: 4px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 13px; font-family: var(--font-num); cursor: pointer; }
+.setup-quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 680px) {
+  .study-single .study-card { padding: 17px 15px; }
+  .weekly-card { padding: 17px 15px; }
+  .week-add-row { flex-wrap: wrap; }
+  .week-add-row .input { flex: 1 1 100%; }
+  .week-add-row .btn { width: 100%; justify-content: center; }
+  .week-task-text { font-size: 15px; }
+  .weekly-foot { font-size: 12px; }
+  .plan-week-row { font-size: 13px; }
+  .setup-minutes-input { width: 112px !important; height: 46px; font-size: 21px !important; }
+  .setup-quick-btn { min-height: 34px; padding: 4px 10px; }
+}
+
 </style>
   <style>
 /* ── inlined: assets/css/typography.css ── */
@@ -10778,10 +10823,10 @@ body { font-size: 17px; }
     annotations: {},
     tutorialSeen: false,
     // v2.2 每日安排 / 自定义任务 / 可编辑计划
-    planPrefs: { configured: false, dailyMinutes: 60, restDays: [0], focus: 'balanced', weekendMock: true, skipSystem: [] },
+    planPrefs: { configured: false, dailyMinutes: 60, restDays: [0], focus: 'balanced', mockDays: [], skipSystem: [] },
     customTasks: [],
     phasePlan: null,
-    weeklyPlan: null
+    weeklyTasks: {}
   };
 
   const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -10937,15 +10982,20 @@ body { font-size: 17px; }
       });
     }
     // 每日安排偏好
-    s.planPrefs = { configured: false, dailyMinutes: 60, restDays: [0], focus: 'balanced', weekendMock: true, skipSystem: [] };
+    s.planPrefs = { configured: false, dailyMinutes: 60, restDays: [0], focus: 'balanced', mockDays: [], skipSystem: [] };
     if (isObj(r.planPrefs)) {
       const p = r.planPrefs;
       s.planPrefs.configured = !!p.configured;
-      s.planPrefs.dailyMinutes = MINUTE_OPTIONS.includes(Number(p.dailyMinutes)) ? Number(p.dailyMinutes) : 60;
+      const mins = Math.round(Number(p.dailyMinutes));
+      s.planPrefs.dailyMinutes = Number.isFinite(mins) ? Math.max(15, Math.min(720, mins)) : 60;
       s.planPrefs.focus = FOCUS_MODES.includes(p.focus) ? p.focus : 'balanced';
-      s.planPrefs.weekendMock = p.weekendMock !== false;
+      // 旧版 weekendMock 迁移：true → 周六模考；新版完全由 mockDays 决定（可多选、任意天）
+      s.planPrefs.mockDays = Array.isArray(p.mockDays)
+        ? Array.from(new Set(p.mockDays.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n <= 6))).sort()
+        : (p.weekendMock === true ? [6] : []);
       s.planPrefs.restDays = Array.isArray(p.restDays) ? Array.from(new Set(p.restDays.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n <= 6))).sort() : [0];
       s.planPrefs.skipSystem = Array.isArray(p.skipSystem) ? Array.from(new Set(p.skipSystem.filter((x) => SYSTEM_TASK_IDS.includes(x)))) : [];
+      delete s.planPrefs.weekendMock;
     }
     // 自定义每日任务
     s.customTasks = [];
@@ -10959,10 +11009,16 @@ body { font-size: 17px; }
         if (customTaskIds.has(id)) id = `${id}-${i}`;
         customTaskIds.add(id);
         const repeat = ['daily', 'weekdays', 'weekends', 'once'].includes(raw.repeat) ? raw.repeat : 'daily';
+        const type = TASK_TYPES.includes(raw.type) ? raw.type : 'custom';
+        // 跳转由用户自选；旧数据没有 link 时按旧 type 迁移
+        const legacyLink = { learn: 'topics', review: 'review', quiz: 'practice', wrong: 'wrong', mock: 'mock', notes: 'notes', custom: '' }[type] || '';
+        const LINK_KEYS = ['', 'topics', 'practice', 'review', 'wrong', 'mock', 'notes', 'plan', 'home'];
+        const link = raw.link !== undefined ? (LINK_KEYS.includes(raw.link) ? raw.link : '') : legacyLink;
         s.customTasks.push({
           id,
           title,
-          type: TASK_TYPES.includes(raw.type) ? raw.type : 'custom',
+          type,
+          link,
           minutes: Math.max(5, Math.min(180, Math.round(Number(raw.minutes) || 20))),
           repeat,
           date: repeat === 'once' && parseDate(raw.date) ? raw.date : '',
@@ -11006,22 +11062,25 @@ body { font-size: 17px; }
       });
       if (out.length) s.phasePlan = out;
     }
-    // 可编辑的一周节奏（null = 使用内置七天）
-    s.weeklyPlan = null;
-    if (Array.isArray(r.weeklyPlan) && r.weeklyPlan.length === 7) {
-      const dayNames = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-      const out = [];
-      r.weeklyPlan.forEach((raw, i) => {
-        if (!isObj(raw)) { out.push({ day: dayNames[i], focus: '', detail: '', rest: false }); return; }
-        out.push({
-          day: dayNames[i],
-          focus: clampText(raw.focus, 30),
-          detail: clampText(raw.detail, 300),
-          rest: !!raw.rest
-        });
+    // 本周任务（按“周一日期”分周保存）；旧版固定一周节奏 weeklyPlan 不再使用
+    s.weeklyTasks = {};
+    if (isObj(r.weeklyTasks)) {
+      Object.keys(r.weeklyTasks).forEach((wk) => {
+        if (!parseDate(wk) || !Array.isArray(r.weeklyTasks[wk])) return;
+        const seen = new Set();
+        const arr = r.weeklyTasks[wk].slice(0, 60).map((raw, i) => {
+          if (!isObj(raw)) return null;
+          const text = clampText(raw.text, 100);
+          if (!text) return null;
+          let id = typeof raw.id === 'string' && /^wt-[a-z0-9-]{4,40}$/i.test(raw.id) ? raw.id : `wt-${Date.now().toString(36)}-${i}`;
+          if (seen.has(id)) id = `${id}-${i}`;
+          seen.add(id);
+          return { id, text, done: !!raw.done, createdAt: Number(raw.createdAt) || Date.now() };
+        }).filter(Boolean);
+        if (arr.length) s.weeklyTasks[wk] = arr;
       });
-      s.weeklyPlan = out;
     }
+    delete s.weeklyPlan;
     const allowedTaskIds = new Set([...SYSTEM_TASK_IDS, ...customTaskIds]);
     s.dailyTasks = {};
     if (isObj(r.dailyTasks)) {
@@ -11232,65 +11291,75 @@ body { font-size: 17px; }
     const p = planPrefs();
     return p.restDays.includes(dayIndex(dateStr));
   }
-  function getWeeklyPlan() {
-    const p = planPrefs();
-    if (Array.isArray(state.weeklyPlan) && state.weeklyPlan.length === 7) return JSON.parse(JSON.stringify(state.weeklyPlan));
-    const names = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-    return weeklyRhythm.map((w, i) => ({
-      day: w.day || names[i],
-      focus: w.focus || '',
-      detail: w.detail || '',
-      rest: p.restDays.includes((i + 1) % 7)
-    }));
-  }
-  function saveWeeklyPlan(list) {
-    const next = sanitize(Object.assign({}, state, { weeklyPlan: list }));
-    if (!next.weeklyPlan) return null;
-    state.weeklyPlan = next.weeklyPlan;
-    const restDays = next.weeklyPlan.map((e, i) => (e.rest ? (i + 1) % 7 : -1)).filter((n) => n >= 0).sort();
-    const pnext = sanitize(Object.assign({}, state, { planPrefs: Object.assign({}, planPrefs(), { restDays, configured: true }) }));
-    state.planPrefs = pnext.planPrefs;
-    save();
-    return getWeeklyPlan();
-  }
-  function resetWeeklyPlan() {
-    state.weeklyPlan = null;
-    save();
-    return getWeeklyPlan();
-  }
   function updatePlanPrefs(patch = {}) {
     const merged = Object.assign({}, planPrefs(), patch || {}, { configured: true });
     const next = sanitize(Object.assign({}, state, { planPrefs: merged }));
     state.planPrefs = next.planPrefs;
-    // 若用户已自定义一周节奏，休息日跟着同步
-    if (Array.isArray(state.weeklyPlan) && state.weeklyPlan.length === 7) {
-      state.weeklyPlan.forEach((e, i) => { e.rest = state.planPrefs.restDays.includes((i + 1) % 7); });
-    }
     save();
     return planPrefs();
   }
-  function weekEntryForDate(dateStr = today()) {
-    const list = getWeeklyPlan();
-    return list[(dayIndex(dateStr) + 6) % 7] || null;
+  /* 本周任务：按周一日期分周；不固定每天科目，用户自己添加/勾选/修改 */
+  function weekStartKey(dateStr = today()) {
+    const d = parseDate(dateStr) || new Date();
+    const wd = d.getDay();
+    return addDays(dateStr, wd === 0 ? -6 : 1 - wd);
   }
-  function focusSubjectForDate(dateStr = today()) {
-    const entry = weekEntryForDate(dateStr);
-    const text = `${entry?.focus || ''} ${entry?.detail || ''}`;
-    if (/刑法/.test(text)) return 'criminal';
-    if (/民法/.test(text)) return 'civil';
-    if (/法理/.test(text)) return 'jurisprudence';
-    if (/宪法/.test(text)) return 'constitution';
-    if (/法制史/.test(text)) return 'legal-history';
-    return null;
+  function weekRangeLabel(dateStr = today()) {
+    const s = weekStartKey(dateStr);
+    const e = addDays(s, 6);
+    const ds = parseDate(s);
+    const de = parseDate(e);
+    return ds && de ? `${ds.getMonth() + 1} 月 ${ds.getDate()} 日 — ${de.getMonth() + 1} 月 ${de.getDate()} 日` : '';
   }
-  function nextTopicForDate(dateStr = today()) {
-    const subj = focusSubjectForDate(dateStr);
-    if (subj) {
-      const pool = topics.filter((t) => t.subject === subj);
-      const pick = pool.find((t) => state.mastery[t.id] !== 'mastered');
-      if (pick) return pick;
-    }
-    return nextTopic();
+  function getWeeklyTasks(dateStr = today()) {
+    const key = weekStartKey(dateStr);
+    const arr = state.weeklyTasks && state.weeklyTasks[key];
+    return Array.isArray(arr) ? JSON.parse(JSON.stringify(arr)) : [];
+  }
+  function addWeeklyTask(text, dateStr = today()) {
+    const clean = clampText(text, 100);
+    if (!clean) return null;
+    const key = weekStartKey(dateStr);
+    if (!isObj(state.weeklyTasks)) state.weeklyTasks = {};
+    const list = Array.isArray(state.weeklyTasks[key]) ? state.weeklyTasks[key].slice() : [];
+    const item = { id: `wt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`, text: clean, done: false, createdAt: Date.now() };
+    list.push(item);
+    state.weeklyTasks[key] = list.slice(0, 60);
+    save();
+    return item;
+  }
+  function updateWeeklyTask(id, text, dateStr = today()) {
+    const clean = clampText(text, 100);
+    if (!clean || !id) return false;
+    const key = weekStartKey(dateStr);
+    const list = state.weeklyTasks && state.weeklyTasks[key];
+    if (!Array.isArray(list)) return false;
+    const item = list.find((t) => t.id === id);
+    if (!item) return false;
+    item.text = clean;
+    save();
+    return true;
+  }
+  function deleteWeeklyTask(id, dateStr = today()) {
+    const key = weekStartKey(dateStr);
+    const list = state.weeklyTasks && state.weeklyTasks[key];
+    if (!Array.isArray(list)) return false;
+    const kept = list.filter((t) => t.id !== id);
+    if (kept.length === list.length) return false;
+    if (kept.length) state.weeklyTasks[key] = kept; else delete state.weeklyTasks[key];
+    save();
+    return true;
+  }
+  function toggleWeeklyTask(id, dateStr = today()) {
+    const key = weekStartKey(dateStr);
+    const list = state.weeklyTasks && state.weeklyTasks[key];
+    if (!Array.isArray(list)) return false;
+    const item = list.find((t) => t.id === id);
+    if (!item) return false;
+    item.done = !item.done;
+    if (item.done) bumpActivity('tasks');
+    save();
+    return item.done;
   }
   function currentPhase() {
     const days = targetInfo().daysLeft;
@@ -11654,13 +11723,15 @@ body { font-size: 17px; }
     const wd = dayIndex(dateStr);
     const done = state.dailyTasks[dateStr] || [];
     const meta = {
-      custom: { icon: 'edit', cta: '', href: '' },
-      learn: { icon: 'book', cta: '去学习', href: '#/topics' },
+      '': { icon: 'edit', cta: '', href: '' },
+      topics: { icon: 'book', cta: '去考点', href: '#/topics' },
+      practice: { icon: 'quiz', cta: '去刷题', href: '#/practice?tab=practice' },
       review: { icon: 'cards', cta: '去抽背', href: '#/review?view=cards' },
-      quiz: { icon: 'quiz', cta: '去刷题', href: '#/practice?tab=practice' },
       wrong: { icon: 'bookmark', cta: '去错题本', href: '#/practice?tab=wrong' },
       mock: { icon: 'target', cta: '去模考', href: '#/practice?tab=mock' },
-      notes: { icon: 'edit', cta: '去笔记', href: '#/notes' }
+      notes: { icon: 'edit', cta: '去笔记', href: '#/notes' },
+      plan: { icon: 'plan', cta: '去阶段计划', href: '#/plan?tab=phases' },
+      home: { icon: 'home', cta: '去学习台', href: '#/home' }
     };
     return (state.customTasks || []).filter((c) => {
       if (!c.active) return false;
@@ -11669,7 +11740,7 @@ body { font-size: 17px; }
       if (c.repeat === 'weekends') return wd === 0 || wd === 6;
       return true;
     }).map((c) => {
-      const m = meta[c.type] || meta.custom;
+      const m = meta[c.link || ''] || meta[''];
       return {
         id: c.id,
         icon: m.icon,
@@ -11683,6 +11754,7 @@ body { font-size: 17px; }
         custom: true,
         kind: 'custom',
         type: c.type,
+        link: c.link || '',
         repeat: c.repeat
       };
     });
@@ -11693,6 +11765,7 @@ body { font-size: 17px; }
       id,
       title: clampText(data.title, 40),
       type: TASK_TYPES.includes(data.type) ? data.type : 'custom',
+      link: ['', 'topics', 'practice', 'review', 'wrong', 'mock', 'notes', 'plan', 'home'].includes(data.link) ? data.link : '',
       minutes: Math.max(5, Math.min(180, Math.round(Number(data.minutes) || 20))),
       repeat: ['daily', 'weekdays', 'weekends', 'once'].includes(data.repeat) ? data.repeat : 'daily',
       date: data.repeat === 'once' ? (parseDate(data.date) ? data.date : today()) : '',
@@ -11713,6 +11786,7 @@ body { font-size: 17px; }
       return Object.assign({}, c, {
         title: data.title !== undefined ? clampText(data.title, 40) : c.title,
         type: data.type !== undefined && TASK_TYPES.includes(data.type) ? data.type : c.type,
+        link: data.link !== undefined && ['', 'topics', 'practice', 'review', 'wrong', 'mock', 'notes', 'plan', 'home'].includes(data.link) ? data.link : (c.link || ''),
         minutes: data.minutes !== undefined ? Math.max(5, Math.min(180, Math.round(Number(data.minutes) || 20))) : c.minutes,
         repeat: data.repeat !== undefined && ['daily', 'weekdays', 'weekends', 'once'].includes(data.repeat) ? data.repeat : c.repeat,
         date: data.date !== undefined ? (parseDate(data.date) ? data.date : '') : c.date,
@@ -11759,28 +11833,30 @@ body { font-size: 17px; }
     const done = state.dailyTasks[dateStr] || [];
     const skip = new Set(p.skipSystem || []);
     const wd = dayIndex(dateStr);
-    const entry = weekEntryForDate(dateStr);
-    const next = nextTopicForDate(dateStr);
+    const next = nextTopic();
     const due = remainingQueue('all');
     const wrongCount = wrongItems().length;
     const focus = p.focus;
-    const baseQuiz = p.dailyMinutes >= 150 ? 20 : p.dailyMinutes >= 90 ? 15 : 10;
-    const quizCount = Math.min(25, baseQuiz + (focus === 'practice' ? 5 : 0));
-    const learnCount = p.dailyMinutes >= 150 ? 2 : 1;
+    // 时长按分钟自由输入：题量按大约 6 分钟/题估算，取整到 5 的倍数；偏重刷题再加 5 题
+    const baseQuiz = Math.max(5, Math.round(p.dailyMinutes / 6 / 5) * 5);
+    const quizCount = Math.min(45, baseQuiz + (focus === 'practice' ? 5 : 0));
+    const learnCount = p.dailyMinutes >= 150 ? 2 : p.dailyMinutes >= 45 ? 1 : 0;
     const out = [];
     const push = (id, obj) => {
       if (skip.has(id)) return;
       out.push(Object.assign({ id, system: true, kind: 'system', target: 1, done: done.includes(id) }, obj));
     };
-    push('learn', {
-      icon: 'book',
-      title: `精读 ${learnCount} 个核心考点`,
-      desc: next ? `${next.subjectName} · ${next.title}${entry?.focus ? ` · 今日主攻：${entry.focus}` : ''}` : '从考点库开始',
-      cta: '开始',
-      href: next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics',
-      minutes: 35 * learnCount,
-      target: learnCount
-    });
+    if (learnCount > 0) {
+      push('learn', {
+        icon: 'book',
+        title: `精读 ${learnCount} 个核心考点`,
+        desc: next ? `${next.subjectName} · ${next.title}` : '从考点库开始',
+        cta: '开始',
+        href: next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics',
+        minutes: 35 * learnCount,
+        target: learnCount
+      });
+    }
     push('review', {
       icon: 'cards',
       title: focus === 'recite' ? '完成今日抽背（重点）' : '完成今日抽背',
@@ -11810,7 +11886,7 @@ body { font-size: 17px; }
         target: 1
       });
     }
-    if (wrongCount > 0 && (p.dailyMinutes >= 90 || focus === 'practice' || focus === 'recite')) {
+    if (wrongCount > 0 && (p.dailyMinutes >= 75 || focus === 'practice' || focus === 'recite')) {
       push('wrong', {
         icon: 'bookmark',
         title: '回顾错题本',
@@ -11832,11 +11908,12 @@ body { font-size: 17px; }
         target: 1
       });
     }
-    if (p.weekendMock && wd === 6 && p.dailyMinutes >= 90) {
+    // 模考由用户自选日期（可多选、不限周六）；选中的每一天安排 1 套；想一天多套可用自定义任务加
+    if ((p.mockDays || []).includes(wd)) {
       push('mock', {
         icon: 'target',
         title: '完成 1 套模考',
-        desc: '周六模考：严格计时，交卷看分科表现',
+        desc: '今天是你选的模考日：严格计时，交卷看分科表现，错题进错题本',
         cta: '去模考',
         href: '#/practice?tab=mock',
         minutes: 75,
@@ -11946,7 +12023,7 @@ body { font-size: 17px; }
       planPrefs: JSON.parse(JSON.stringify(state.planPrefs || {})),
       customTasks: JSON.parse(JSON.stringify(state.customTasks || [])),
       phasePlan: state.phasePlan ? JSON.parse(JSON.stringify(state.phasePlan)) : null,
-      weeklyPlan: state.weeklyPlan ? JSON.parse(JSON.stringify(state.weeklyPlan)) : null
+      weeklyTasks: JSON.parse(JSON.stringify(state.weeklyTasks || {}))
     };
     Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)), keep);
     rebuildTopics();
@@ -12105,8 +12182,8 @@ body { font-size: 17px; }
     // 阶段 / 计划编辑
     currentPhase, phaseProgress, togglePlanTask,
     getPhasePlan, savePhasePlan, resetPhasePlan,
-    planPrefs, updatePlanPrefs, isRestDay, dayIndex, getWeeklyPlan, saveWeeklyPlan, resetWeeklyPlan,
-    weekEntryForDate, focusSubjectForDate, nextTopicForDate,
+    planPrefs, updatePlanPrefs, isRestDay, dayIndex,
+    weekStartKey, weekRangeLabel, getWeeklyTasks, addWeeklyTask, updateWeeklyTask, deleteWeeklyTask, toggleWeeklyTask,
     SYSTEM_TASK_IDS, MINUTE_OPTIONS, FOCUS_MODES,
     // 进度
     bumpActivity, activityOn, streak, weekActivity,
@@ -12793,7 +12870,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const progress = S.overallProgress();
     const A = F.access;
     const trial = !!(A && !A.isLicensed());
-    const next = trial ? A.nextFreeTopic() : (S.nextTopicForDate ? S.nextTopicForDate() : S.nextTopic());
+    const next = trial ? A.nextFreeTopic() : S.nextTopic();
     const tasks = S.dailyTasks();
     const doneCount = tasks.filter((t) => t.done).length;
     const rest = S.isRestDay ? S.isRestDay() : false;
@@ -12850,7 +12927,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
       <footer class="home-foot">
         <span>${U.icon('scales')} 法研 · 法学考研知识体系</span>
-        <span>五个模块：学习台 / 知识库 / 刷题 / 背诵 / 计划；右上角“我的”放授权、同步码与设置。</span>
+        <span>五个模块：学习台 / 知识库 / 刷题 / 背诵 / 规划；右上角“我的”放授权、同步码与设置。</span>
         <span>学习进度仅保存在本机浏览器。</span>
       </footer>
     </div>`;
@@ -12896,12 +12973,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function dailySummaryText(d) {
     return `任务 ${d.tasksDone}/${d.tasksGoal} · 抽背 ${d.reviewsDone}/${d.reviewsGoal} · 刷题 ${d.quizDone}/${d.quizGoal}`;
   }
-  function todayFocusLabel() {
-    try {
-      const entry = S.weekEntryForDate ? S.weekEntryForDate() : null;
-      return entry && entry.focus ? entry.focus : '';
-    } catch (e) { return ''; }
-  }
   function taskRow(t, trial) {
     const custom = !!t.custom;
     const locked = trial && LOCKED_SYSTEM.includes(t.id);
@@ -12923,42 +12994,53 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     </div>`;
   }
 
-  /* 首次/调整：每日安排设置 */
+  /* 首次/调整：每日安排设置（时长自由输入；模考日自选；不固定每天科目） */
   function openPlanSetup(container, firstRun = false) {
     const prefs = S.planPrefs();
-    const temp = { dailyMinutes: prefs.dailyMinutes, restDays: prefs.restDays.slice(), focus: prefs.focus, weekendMock: prefs.weekendMock !== false };
+    const temp = { dailyMinutes: Number(prefs.dailyMinutes) || 60, restDays: prefs.restDays.slice(), focus: prefs.focus, mockDays: (prefs.mockDays || []).slice() };
+    const calc = (mins) => {
+      const baseQuiz = Math.max(5, Math.round((Number(mins) || 60) / 6 / 5) * 5);
+      return {
+        quiz: Math.min(45, baseQuiz + (temp.focus === 'practice' ? 5 : 0)),
+        learn: mins >= 150 ? 2 : mins >= 45 ? 1 : 0
+      };
+    };
     const previewText = () => {
       const todayWd = S.dayIndex ? S.dayIndex(S.todayStr()) : new Date().getDay();
       if (temp.restDays.includes(todayWd)) return '按当前设置，今天是休息日，不排系统必做；仍可加自定义任务或打卡休息。';
-      const items = ['精读 1 个考点', '抽背 8 张', `刷 ${temp.dailyMinutes >= 150 ? 20 : temp.dailyMinutes >= 90 ? 15 : 10} 题`];
+      const c = calc(temp.dailyMinutes);
+      const items = [];
+      if (c.learn > 0) items.push(`精读 ${c.learn} 个考点`);
+      items.push('抽背 8 张', `刷 ${c.quiz} 题`);
       if (temp.focus === 'recite') items.push('口诀滚动 10 分钟');
-      if (temp.focus === 'practice') items[2] = `刷 ${Math.min(25, (temp.dailyMinutes >= 150 ? 20 : temp.dailyMinutes >= 90 ? 15 : 10) + 5)} 题`;
-      if (temp.dailyMinutes >= 90) items.push('回顾错题本（有错题时）');
+      if (temp.dailyMinutes >= 75 || temp.focus === 'practice' || temp.focus === 'recite') items.push('回顾错题本（有错题时）');
       if (temp.dailyMinutes >= 120) items.push('整理 1 个考点的笔记');
-      if (temp.weekendMock && todayWd === 6 && temp.dailyMinutes >= 90) items.push('1 套模考');
+      if (temp.mockDays.includes(todayWd)) items.push('1 套模考');
       return `按当前设置，今天预计安排：${items.join(' + ')}。`;
     };
     U.openModal({
       label: firstRun ? '设置每日安排' : '调整每日安排',
       className: 'modal-plan-setup',
       html: `<div class="modal-head">
-          <div><h2>${firstRun ? '先定一下每天的节奏' : '调整每日安排'}</h2><p>系统按你的可用时长、休息日与侧重点自动排今日必做；之后可删改、添加自定义任务，或恢复系统推荐。</p></div>
+          <div><h2>${firstRun ? '先定一下每天的节奏' : '调整每日安排'}</h2><p>时长直接输分钟数；休息日与模考日由你选。系统据此排今日必做，之后可删改、添加自己的任务。</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body setup-body">
           <div class="setup-section">
             <div class="setup-label">1. 每天大概能学多久？</div>
-            <div class="setup-chips" data-setup-minutes>
-              ${S.MINUTE_OPTIONS.map((m) => `<button type="button" class="setup-chip ${temp.dailyMinutes === m ? 'is-active' : ''}" data-value="${m}">${m >= 60 ? `${m / 60} 小时` : `${m} 分钟`}</button>`).join('')}
+            <div class="setup-minutes-row">
+              <input class="input setup-minutes-input" type="number" inputmode="numeric" min="15" max="720" step="5" data-setup-minutes-input value="${temp.dailyMinutes}" aria-label="每天学习分钟数">
+              <span>分钟 / 天</span>
             </div>
-            <div class="setup-hint">时长决定任务量与刷题数：45–60 分钟约 3 项；90 分钟起加错题/笔记；150 分钟起精读 2 个考点、刷 20 题。</div>
+            <div class="setup-quick"><span>常用：</span>${[30, 45, 60, 90, 120, 150, 180, 240].map((m) => `<button type="button" class="setup-quick-btn" data-setup-quick="${m}">${m}</button>`).join('')}</div>
+            <div class="setup-hint">可直接输入 15–720 之间的任意分钟数（如 75、100、200）；刷题数按约 6 分钟/题估算并取整到 5 的倍数，不要求严格计时。</div>
           </div>
           <div class="setup-section">
             <div class="setup-label">2. 每周哪天休息？<span>可多选；不选 = 每天都学</span></div>
             <div class="setup-chips" data-setup-rest>
               ${DAY_CHIPS.map(([v, name]) => `<button type="button" class="setup-chip ${temp.restDays.includes(Number(v)) ? 'is-active' : ''}" data-value="${v}">${name}</button>`).join('')}
             </div>
-            <div class="setup-hint">休息日不排系统必做，仍可加自定义任务或打卡休息；每天主攻什么可在“计划 → 一周节奏”里改。</div>
+            <div class="setup-hint">休息日不排系统必做，仍可加自定义任务或打卡休息。</div>
           </div>
           <div class="setup-section">
             <div class="setup-label">3. 目前更想侧重什么？</div>
@@ -12967,7 +13049,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             </div>
             <div class="setup-hint">均衡：精读 + 抽背 + 刷题；偏重背诵：加口诀滚动、更早回顾错题；偏重刷题：加 5 道题、优先错题回顾。</div>
           </div>
-          <label class="setup-check"><input type="checkbox" data-setup-mock ${temp.weekendMock ? 'checked' : ''}> 周六安排 1 套模考（每日 ≥ 90 分钟时生效）</label>
+          <div class="setup-section">
+            <div class="setup-label">4. 哪几天安排模考？<span>可多选；不选 = 不自动安排</span></div>
+            <div class="setup-chips" data-setup-mockdays>
+              ${DAY_CHIPS.map(([v, name]) => `<button type="button" class="setup-chip ${temp.mockDays.includes(Number(v)) ? 'is-active' : ''}" data-value="${v}">${name}</button>`).join('')}
+            </div>
+            <div class="setup-hint">选中的每一天安排 1 套模考（可选多天，不限于周六）；想一天做多套，可在今日任务里用“添加任务”加一条“模考”并自选是否跳转。</div>
+          </div>
           <div class="setup-preview" data-setup-preview>${U.esc(previewText())}</div>
         </div>
         <div class="modal-foot is-split">
@@ -12977,12 +13065,24 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <button type="button" class="btn btn-primary" data-setup-save>${U.icon('check')} 保存并生成今日安排</button>
           </div>
         </div>`,
-      initialFocus: '[data-setup-minutes] .setup-chip.is-active',
+      initialFocus: '[data-setup-minutes-input]',
       onMount(el, close) {
-        const refreshPreview = () => { const pv = el.querySelector('[data-setup-preview]'); if (pv) pv.textContent = previewText(); };
-        el.querySelectorAll('[data-setup-minutes] .setup-chip').forEach((b) => b.addEventListener('click', () => {
-          temp.dailyMinutes = Number(b.dataset.value) || 60;
-          el.querySelectorAll('[data-setup-minutes] .setup-chip').forEach((x) => x.classList.toggle('is-active', x === b));
+        const minInput = el.querySelector('[data-setup-minutes-input]');
+        const readMinutes = () => {
+          const raw = Number(minInput?.value);
+          if (!Number.isFinite(raw)) return NaN;
+          return Math.round(raw);
+        };
+        const validMinutes = () => { const m = readMinutes(); return Number.isFinite(m) && m >= 15 && m <= 720; };
+        const refreshPreview = () => { if (!validMinutes()) return; temp.dailyMinutes = readMinutes(); const pv = el.querySelector('[data-setup-preview]'); if (pv) pv.textContent = previewText(); };
+        minInput?.addEventListener('input', () => {
+          const m = readMinutes();
+          if (Number.isFinite(m) && m >= 15 && m <= 720) { temp.dailyMinutes = m; refreshPreview(); }
+        });
+        el.querySelectorAll('[data-setup-quick]').forEach((b) => b.addEventListener('click', () => {
+          const m = Number(b.dataset.setupQuick) || 60;
+          if (minInput) minInput.value = String(m);
+          temp.dailyMinutes = m;
           refreshPreview();
         }));
         el.querySelectorAll('[data-setup-focus] .setup-chip').forEach((b) => b.addEventListener('click', () => {
@@ -12997,19 +13097,27 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           b.classList.toggle('is-active', temp.restDays.includes(d));
           refreshPreview();
         }));
-        el.querySelector('[data-setup-mock]')?.addEventListener('change', (e) => { temp.weekendMock = e.target.checked; refreshPreview(); });
+        el.querySelectorAll('[data-setup-mockdays] .setup-chip').forEach((b) => b.addEventListener('click', () => {
+          const d = Number(b.dataset.value);
+          const i = temp.mockDays.indexOf(d);
+          if (i >= 0) temp.mockDays.splice(i, 1); else temp.mockDays.push(d);
+          b.classList.toggle('is-active', temp.mockDays.includes(d));
+          refreshPreview();
+        }));
         el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
         el.querySelector('[data-setup-skip]')?.addEventListener('click', () => {
-          S.updatePlanPrefs({ dailyMinutes: 60, restDays: [0], focus: 'balanced', weekendMock: true, configured: true });
+          S.updatePlanPrefs({ dailyMinutes: 60, restDays: [0], focus: 'balanced', mockDays: [], configured: true });
           close();
           renderTasks(container);
-          U.toast('先用默认安排：每天 1 小时、周日休息；可随时点“调整安排”修改');
+          U.toast('先用默认安排：每天 60 分钟、周日休息、不自动排模考；可随时点“调整安排”修改');
         });
         el.querySelector('[data-setup-save]')?.addEventListener('click', () => {
-          S.updatePlanPrefs({ dailyMinutes: temp.dailyMinutes, restDays: temp.restDays, focus: temp.focus, weekendMock: temp.weekendMock, configured: true });
+          if (!validMinutes()) { U.toast('学习时长请填 15–720 之间的分钟数', 'err'); minInput?.focus(); return; }
+          const mins = readMinutes();
+          S.updatePlanPrefs({ dailyMinutes: mins, restDays: temp.restDays, focus: temp.focus, mockDays: temp.mockDays, configured: true });
           close();
           renderTasks(container);
-          U.toast(`已保存：每天 ${temp.dailyMinutes} 分钟${temp.restDays.length ? `，休息日 ${restDaysText(temp.restDays)}` : '，每天都学'}`);
+          U.toast(`已保存：每天 ${mins} 分钟${temp.restDays.length ? `，休息日 ${restDaysText(temp.restDays)}` : '，每天都学'}${temp.mockDays.length ? `，模考日 ${restDaysText(temp.mockDays)}` : '，不自动排模考'}`);
         });
       }
     });
@@ -13018,27 +13126,27 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   /* 添加 / 编辑自定义任务 */
   function openTaskForm(container, existing = null) {
     const e = existing || null;
-    const typeOptions = [['custom', '自定义 / 其他'], ['learn', '精读考点'], ['review', '抽背'], ['quiz', '刷题'], ['wrong', '错题回顾'], ['mock', '模考'], ['notes', '整理笔记']];
+    const linkOptions = [['', '不跳转（只当待办）'], ['topics', '知识库 · 考点精讲'], ['practice', '刷题练习'], ['review', '抽背卡'], ['wrong', '错题本'], ['mock', '模考套卷'], ['notes', '笔记与划线'], ['plan', '阶段计划'], ['home', '学习台']];
     const repeatOptions = [['daily', '每天'], ['weekdays', '周一至周五'], ['weekends', '周末'], ['once', '仅今天']];
     const minutesOptions = [10, 15, 20, 30, 45, 60, 90, 120];
     U.openModal({
       label: e ? '编辑任务' : '添加任务',
       className: 'modal-task-form',
       html: `<div class="modal-head">
-          <div><h2>${e ? '编辑自定义任务' : '添加一个自己的任务'}</h2><p>可以写“整理法制史时间轴”“背 1 道论述模板”等；和系统任务一起出现在今日任务里。</p></div>
+          <div><h2>${e ? '编辑自定义任务' : '添加一个自己的任务'}</h2><p>可以写“整理法制史时间轴”“背 1 道论述模板”等；和系统任务一起出现在今日任务里。要不要跳转、跳到哪，由你选。</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body task-form-body">
           <label class="anno-label" for="ctTitle">任务名称</label>
           <input id="ctTitle" class="input" type="text" maxlength="40" data-task-title placeholder="例如：整理法制史时间轴 / 背 1 道论述模板" value="${U.esc(e ? e.title : '')}">
           <div class="task-form-grid">
-            <div><label class="anno-label" for="ctType">类型（决定“去完成”跳到哪）</label><select id="ctType" class="select" data-task-type>${typeOptions.map(([v, n]) => `<option value="${v}" ${(e ? e.type : 'custom') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+            <div><label class="anno-label" for="ctLink">完成后是否跳转（选填）</label><select id="ctLink" class="select" data-task-link>${linkOptions.map(([v, n]) => `<option value="${v}" ${(e ? e.link || '' : '') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
             <div><label class="anno-label" for="ctMinutes">预计用时</label><select id="ctMinutes" class="select" data-task-minutes>${minutesOptions.map((m) => `<option value="${m}" ${(e ? e.minutes : 20) === m ? 'selected' : ''}>${m} 分钟</option>`).join('')}</select></div>
             <div><label class="anno-label" for="ctRepeat">重复</label><select id="ctRepeat" class="select" data-task-repeat>${repeatOptions.map(([v, n]) => `<option value="${v}" ${(e ? e.repeat : 'daily') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
           </div>
           <label class="anno-label" for="ctNote">备注（选填）</label>
           <input id="ctNote" class="input" type="text" maxlength="120" data-task-note placeholder="例如：只做 2019—2023 年真题" value="${U.esc(e ? e.note || '' : '')}">
-          <div class="anno-hint">${U.icon('info')} 选“仅今天”只在今天出现；其他重复方式按周循环。可在任务列表里编辑或删除，不影响系统任务。</div>
+          <div class="anno-hint">${U.icon('info')} 默认“不跳转”，只当待办勾选；需要时再选跳到对应页面。选“仅今天”只在今天出现；其他重复方式按周循环。</div>
         </div>
         <div class="modal-foot is-split">
           <span class="onb-foot-note">${U.icon('edit')} 自定义任务与学习记录互不影响</span>
@@ -13052,7 +13160,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           if (!title) { U.toast('先写任务名称', 'err'); el.querySelector('[data-task-title]')?.focus(); return; }
           const data = {
             title,
-            type: el.querySelector('[data-task-type]')?.value || 'custom',
+            type: 'custom',
+            link: el.querySelector('[data-task-link]')?.value || '',
             minutes: Number(el.querySelector('[data-task-minutes]')?.value) || 20,
             repeat: el.querySelector('[data-task-repeat]')?.value || 'daily',
             date: S.todayStr(),
@@ -13067,13 +13176,48 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     });
   }
 
+  function openWeekTaskEdit(container, task) {
+    if (!task) return;
+    U.openModal({
+      label: '编辑本周任务',
+      className: 'modal-week-task',
+      html: `<div class="modal-head">
+          <div><h2>编辑本周任务</h2><p>只改文字；完成状态与创建时间保留。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body task-form-body">
+          <label class="anno-label" for="wtEditText">本周任务</label>
+          <input id="wtEditText" class="input" type="text" maxlength="100" data-week-edit-text value="${U.esc(task.text)}">
+          <div class="anno-hint">${U.icon('info')} 本周计划按自然周保存；不影响今日任务与阶段计划。</div>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('edit')} 本周计划</span>
+          <div class="onb-actions"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="button" class="btn btn-primary" data-week-edit-save>${U.icon('check')} 保存</button></div>
+        </div>`,
+      initialFocus: '[data-week-edit-text]',
+      onMount(el, close) {
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+        const save = () => {
+          const text = (el.querySelector('[data-week-edit-text]')?.value || '').trim();
+          if (!text) { U.toast('先写任务内容', 'err'); el.querySelector('[data-week-edit-text]')?.focus(); return; }
+          S.updateWeeklyTask(task.id, text);
+          close();
+          renderTasks(container);
+          U.toast('本周任务已更新');
+        };
+        el.querySelector('[data-week-edit-save]')?.addEventListener('click', save);
+        el.querySelector('[data-week-edit-text]')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+      }
+    });
+  }
+
   function tasksHTML() {
     const info = S.targetInfo();
     const A = F.access;
     const trial = !!(A && !A.isLicensed());
     const prefs = S.planPrefs();
     const rest = S.isRestDay ? S.isRestDay() : false;
-    const next = trial ? A.nextFreeTopic() : (S.nextTopicForDate ? S.nextTopicForDate() : S.nextTopic());
+    const next = trial ? A.nextFreeTopic() : S.nextTopic();
     const raw = S.dailyTasks();
     const tasks = raw.map((t) => {
       if (!trial) return t;
@@ -13084,18 +13228,40 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const daily = S.dailyProgress();
     const checkedIn = S.isCheckedIn();
     const skipped = (prefs.skipSystem || []).length;
-    const focus = todayFocusLabel();
-    const focusInfo = S.weekEntryForDate ? S.weekEntryForDate() : null;
-    const summaryLine = `每天 ${prefs.dailyMinutes} 分钟 · 休息日：${restDaysText(prefs.restDays)} · ${FOCUS_LABEL[prefs.focus] || '均衡'}${focus ? ` · 今日主攻：${focus}` : ''}`;
+    const mockDaysText = (prefs.mockDays || []).length ? `模考日：${restDaysText(prefs.mockDays)}` : '不自动排模考';
+    const summaryLine = `每天 ${prefs.dailyMinutes} 分钟 · 休息日：${restDaysText(prefs.restDays)} · ${FOCUS_LABEL[prefs.focus] || '均衡'} · ${mockDaysText}`;
     const progressText = rest && !tasks.length ? '休息日 · 无系统必做' : dailySummaryText(daily);
+    const weekTasks = S.getWeeklyTasks ? S.getWeeklyTasks() : [];
+    const weekDone = weekTasks.filter((t) => t.done).length;
+    const weekRange = S.weekRangeLabel ? S.weekRangeLabel() : '';
+    const weekRows = weekTasks.map((t) => `<div class="week-task-row ${t.done ? 'is-done' : ''}" data-week-task-row="${U.esc(t.id)}">
+      <button type="button" class="task-check ${t.done ? 'is-done' : ''}" data-week-toggle="${U.esc(t.id)}" aria-pressed="${t.done}" aria-label="${t.done ? '取消完成' : '标记完成'}：${U.esc(t.text)}">${t.done ? U.icon('check') : ''}</button>
+      <span class="week-task-text">${U.esc(t.text)}</span>
+      <div class="task-actions">
+        <button type="button" class="task-mini" data-week-task-edit="${U.esc(t.id)}" title="编辑本周任务" aria-label="编辑本周任务">${U.icon('edit')}</button>
+        <button type="button" class="task-mini" data-week-task-del="${U.esc(t.id)}" title="删除本周任务" aria-label="删除本周任务">${U.icon('trash')}</button>
+      </div>
+    </div>`).join('');
+    const weeklyHTML = `<section class="card weekly-card" aria-label="本周计划">
+      <div class="card-head">
+        <div><h2 class="card-title">本周计划 <span class="head-count">${weekDone} / ${weekTasks.length}</span></h2><p class="card-sub">${U.esc(weekRange)} · 这是“本周任务”，不固定每天学哪科；完成就勾选，没做完的可以留到下周继续。</p></div>
+        <span class="tag is-gold">本周任务</span>
+      </div>
+      <div class="week-add-row">
+        <input class="input week-add-input" type="text" maxlength="100" data-week-task-input placeholder="添加本周要完成的任务，例如：完成刑法第 1—3 章客观题 / 整理 1 篇论述模板" aria-label="添加本周任务">
+        <button type="button" class="btn btn-primary" data-week-task-add>${U.icon('plus')} 添加</button>
+      </div>
+      ${weekTasks.length ? `<div class="week-task-list">${weekRows}</div>` : `<div class="week-empty">本周还没有任务。把这一周想完成的事写在这里（按周保存，不固定每天科目）；今天做什么仍看上方“今日任务”。</div>`}
+      <div class="weekly-foot">${U.icon('info')} 本周计划按自然周（周一—周日）保存；和今日任务分开：今日任务是每天要做的，本周计划是一周内要完成的事。</div>
+    </section>`;
     const taskListHTML = tasks.length
       ? `<div class="task-list">${tasks.map((t) => taskRow(t, trial)).join('')}</div>`
       : (rest
         ? `<div class="rest-card"><span class="rest-ico">${U.icon('sparkle')}</span><div><h3>今天是休息日</h3><p>系统不排必做任务。可以复盘错题、补一条笔记，或者直接打卡休息；想学也可以加一个自定义任务。</p><div class="rest-actions"><button type="button" class="btn btn-primary btn-sm" data-task-add>${U.icon('plus')} 加一个自定义任务</button><button type="button" class="btn btn-secondary btn-sm" data-plan-setup>调整安排</button></div></div></div>`
         : `<div class="rest-card"><span class="rest-ico">${U.icon('info')}</span><div><h3>今天还没有任务</h3><p>系统任务可能被删除了；可以恢复系统推荐，或添加自己的任务。</p><div class="rest-actions"><button type="button" class="btn btn-primary btn-sm" data-system-restore>${U.icon('refresh')} 恢复系统推荐</button><button type="button" class="btn btn-secondary btn-sm" data-task-add>${U.icon('plus')} 添加任务</button></div></div></div>`);
     return `<div class="page study-page">
-      ${U.pageHead({ eyebrow: '学习台', title: '今日任务', desc: `今天是 ${U.esc(S.todayStr())}${rest ? '（休息日）' : ''}。系统按你的时长、休息日与侧重点安排今日必做；可删改系统任务、添加自定义任务，完成后记得打卡。`, actions: backToHome() })}
-      <div class="study-grid">
+      ${U.pageHead({ eyebrow: '学习台', title: '今日任务', desc: `今天是 ${U.esc(S.todayStr())}${rest ? '（休息日）' : ''}。上方是今日任务；下方是本周计划（本周要完成的任务）。系统任务可删改、自定义任务可增删，完成后记得打卡。`, actions: backToHome() })}
+      <div class="study-single">
         <section class="card study-card">
           <div class="card-head">
             <div><h2 class="card-title">今日任务 <span class="head-count">${doneCount} / ${tasks.length}</span></h2><p class="card-sub">${rest ? '休息日不排系统必做；自定义任务仍照常显示。' : '系统按“精读 + 记忆曲线抽背 + 刷题”安排；时长、休息日与侧重点可调整。'}</p></div>
@@ -13114,18 +13280,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <div class="task-progress"><span>今日进度</span><b>${daily.percent}%</b><div class="progress"><span style="width:${daily.percent}%"></span></div><small>${progressText}</small></div>
             <div class="study-quick"><a class="btn btn-secondary btn-sm" href="#/progress">看学习进度 ${U.icon('arrow-right')}</a><a class="btn btn-ghost btn-sm" href="#/plan?tab=phases">看阶段计划</a></div>
           </div>
+          <div class="task-note">${U.icon('info')} 系统任务可点右侧 × 删除（以后不再安排）；自定义任务可改可删；误删后点“恢复系统推荐”。任务内容只是建议，按自己的真实进度调整即可。</div>
         </section>
-        <aside class="card study-side">
-          <div class="section-label">今日节奏</div>
-          <h2 class="card-title">${rest ? '休息，也是为了走更远' : '按自己的节奏来'}</h2>
-          <ol class="study-steps">
-            <li><b>精读 1 个考点</b><span>先看要点，再合上想一遍；需要时用荧光笔、划重点或行内笔记。</span></li>
-            <li><b>完成今日抽背</b><span>按记忆曲线复习到期的卡；不认识的回炉。</span></li>
-            <li><b>刷题 + 错题回顾</b><span>做完看解析，错题自动进错题本；周末按安排模考。</span></li>
-          </ol>
-          ${focusInfo ? `<div class="side-week-focus"><span class="mini-label">今日主攻</span><b>${U.esc(focusInfo.focus || '自由安排')}</b><p>${U.esc(focusInfo.detail || '')}</p><a class="text-link small" href="#/plan?tab=week">调整一周节奏 ${U.icon('arrow-right')}</a></div>` : ''}
-          <div class="data-note">${U.icon('info')} 系统任务可点右侧 × 删除（以后不再安排）；自定义任务可改可删；误删后点“恢复系统推荐”。任务内容只是建议，按自己的真实进度调整即可。</div>
-        </aside>
+        ${weeklyHTML}
       </div>
       <footer class="home-foot"><span>${U.icon('target')} 法研 · 今日任务</span><span>${U.esc(info.label)} · 目标日 ${U.esc(info.dateCN)}</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
@@ -13195,6 +13352,42 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       S.checkInToday();
       renderTasks(container);
       U.toast(`打卡成功 · 连续学习 ${S.streak()} 天`);
+    });
+    // 本周计划：添加 / 勾选 / 编辑 / 删除
+    const addWeekTask = () => {
+      const inp = container.querySelector('[data-week-task-input]');
+      const text = (inp?.value || '').trim();
+      if (!text) { U.toast('先写本周任务', 'err'); inp?.focus(); return; }
+      S.addWeeklyTask(text);
+      renderTasks(container);
+      U.toast('已加入本周计划');
+      setTimeout(() => container.querySelector('[data-week-task-input]')?.focus(), 80);
+    };
+    container.querySelectorAll('[data-week-task-add]').forEach((b) => b.addEventListener('click', addWeekTask));
+    container.querySelector('[data-week-task-input]')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addWeekTask(); } });
+    container.querySelectorAll('[data-week-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        S.toggleWeeklyTask(btn.dataset.weekToggle);
+        renderTasks(container);
+        const list = S.getWeeklyTasks();
+        if (list.length && list.every((t) => t.done)) U.toast('本周任务已全部完成');
+      });
+    });
+    container.querySelectorAll('[data-week-task-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const task = S.getWeeklyTasks().find((t) => t.id === btn.dataset.weekTaskEdit);
+        if (task) openWeekTaskEdit(container, task);
+      });
+    });
+    container.querySelectorAll('[data-week-task-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const task = S.getWeeklyTasks().find((t) => t.id === btn.dataset.weekTaskDel);
+        if (!task) return;
+        U.confirm({
+          title: '删除这条本周任务？', message: `“${task.text.length > 36 ? `${task.text.slice(0, 36)}…` : task.text}”会从本周计划移除；不影响今日任务与学习记录。此操作不可撤销。`, confirmText: '删除任务', danger: true,
+          onConfirm() { S.deleteWeeklyTask(task.id); renderTasks(container); U.toast('本周任务已删除', 'info'); }
+        });
+      });
     });
     if (F.app && F.app.setPage) F.app.setPage({ group: '学习台', label: '今日任务' });
     // 首次打开今日任务：自动弹出每日安排设置（仅一次/页面生命周期）
@@ -13590,7 +13783,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       },
       { icon: '同', tone: 'blue', title: '跨设备同步码', desc: '手机 ↔ 电脑手动搬家：复制一段同步码，在另一台设备粘贴导入；不包含激活码', meta: '复制 / 粘贴', action: 'open-sync' },
       { icon: '备', tone: 'green', title: '学习数据与备份', desc: '导出 JSON 备份、导入备份、清空学习进度；清空不会解除授权或删除笔记', meta: '导出 / 导入 / 清空', action: 'open-settings', focus: 'data' },
-      { icon: '教', tone: 'plum', title: '教程与帮助', desc: '重新看新手教程；查看五大模块地图、笔记划线、任务计划、背诵与数据说明', meta: '教程 / 常见问题', action: 'open-help' },
+      { icon: '教', tone: 'plum', title: '教程与帮助', desc: '重新看新手教程；查看五大模块地图、笔记划线、任务与规划、背诵与数据说明', meta: '教程 / 常见问题', action: 'open-help' },
       { icon: '设', tone: 'accent', title: '偏好设置', desc: '备考方向、目标届别与日期、目标院校、配色；随时可改', meta: `${target.label} · ${track.name}`, action: 'open-settings' }
     ];
     return `<div class="page hub-page me-page">
@@ -13615,7 +13808,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <span class="me-tile-foot"><span class="me-tile-meta">${U.esc(it.meta)}</span>${U.icon('chevron-right')}</span>
         </button>`).join('')}
       </div>
-      <div class="hub-tip">${U.icon('info')} 收藏夹与笔记、划线在“知识库”里；题库、背诵与计划分别在底部对应模块；“我的”只放授权、同步、备份与设置。</div>
+      <div class="hub-tip">${U.icon('info')} 收藏夹与笔记、划线在“知识库”里；题库、背诵与规划分别在底部对应模块；“我的”只放授权、同步、备份与设置。</div>
       <footer class="home-foot"><span>${U.icon('info')} 法研 · 我的</span><span>学习数据与授权均保存在本机浏览器；清理浏览器前请先备份。</span><span>法理昭昭，行则将至。</span></footer>
     </div>`;
   }
@@ -16927,7 +17120,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const q = ctx.query || {};
     const quick = /^quick(\d+)$/.exec(q.start || '');
     if (quick) {
-      const count = Math.min(30, Math.max(5, Number(quick[1]) || 10));
+      const count = Math.min(50, Math.max(5, Number(quick[1]) || 10));
       pv.session = null;
       pv.tab = 'practice';
       pv.subject = 'all';
@@ -17393,7 +17586,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const TABS = [
     { id: 'exam', label: '考情档案', icon: 'target' },
     { id: 'phases', label: '阶段计划', icon: 'plan' },
-    { id: 'week', label: '一周节奏', icon: 'clock' },
     { id: 'schools', label: '择校参考', icon: 'map-pin' }
   ];
   const TAB_META = {
@@ -17404,10 +17596,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     phases: {
       label: '阶段计划', eyebrow: '阶段计划', title: '阶段备考计划',
       desc: '默认四阶段：基础构建、强化突破、真题演练、冲刺模考。当前阶段按目标日自动定位；阶段与任务都可以自己增删改，完成后逐项勾选。'
-    },
-    week: {
-      label: '一周节奏', eyebrow: '一周节奏', title: '一周学习节奏',
-      desc: '每天的主攻方向、具体安排与休息日都由你定；休息日不排系统必做，主攻学科会优先安排当天精读。'
     },
     schools: {
       label: '择校参考', eyebrow: '择校参考', title: '法学考研院校参考',
@@ -17431,7 +17619,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     U.replaceHash(`#/plan?tab=${tab}`);
     draw();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: TAB_META[tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '规划', label: TAB_META[tab].label });
   }
   function bindTabs() {
     rootEl.querySelectorAll('[data-plan-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.planTab)));
@@ -17439,7 +17627,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function pageHTML(content) {
     const meta = TAB_META[pv.tab];
     return `<div class="page plan-page">
-      ${U.pageHead({ eyebrow: meta.eyebrow, title: meta.title, desc: meta.desc, actions: `<a class="btn btn-secondary btn-sm" href="#/plan">${U.icon('arrow-left')} 返回计划</a>` })}
+      ${U.pageHead({ eyebrow: meta.eyebrow, title: meta.title, desc: meta.desc, actions: `<a class="btn btn-secondary btn-sm" href="#/plan">${U.icon('arrow-left')} 返回规划</a>` })}
       ${tabsHTML()}
       <div id="planContent">${content}</div>
       <footer class="home-foot">
@@ -17596,7 +17784,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!list.length) return U.emptyState({ icon: 'plan', title: '还没有阶段计划', desc: '可以恢复默认四阶段计划，或自己添加一个阶段。', action: `<button type="button" class="btn btn-primary btn-sm" data-plan-reset>恢复默认四阶段</button><button type="button" class="btn btn-secondary btn-sm" data-plan-phase-add>添加阶段</button>` });
     const cur = S.currentPhase();
     if (!pv.openPhase || !list.some((p) => p.id === pv.openPhase)) pv.openPhase = cur.phase?.id || list[0]?.id || null;
-    const weekly = S.getWeeklyPlan();
+    const weekTasks = S.getWeeklyTasks ? S.getWeeklyTasks() : [];
     return `<div class="plan-phases">
       ${targetCardHTML()}
       <div class="phase-layout">
@@ -17613,9 +17801,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <aside class="phase-aside">
           <section class="card plan-aside-card">
-            <div class="card-head"><div><h2 class="card-title">一周节奏</h2><p class="card-sub">不用每天满负荷，关键是稳定复现；可去“一周节奏”自己改。</p></div><a class="text-link small" href="#/plan?tab=week">编辑 ${U.icon('arrow-right')}</a></div>
-            <div class="week-list">
-              ${weekly.map((w) => `<div class="week-row ${w.rest ? 'is-rest' : ''}"><span class="week-day">${esc(w.day)}</span><div><b>${esc(w.focus || (w.rest ? '休息' : '自由安排'))}${w.rest ? '<span class="tag is-gold">休息日</span>' : ''}</b><p>${esc(w.detail || '')}</p></div></div>`).join('')}
+            <div class="card-head"><div><h2 class="card-title">本周计划</h2><p class="card-sub">本周要完成的任务，不固定每天科目；在“今日任务”下方添加与勾选。</p></div><a class="text-link small" href="#/tasks">去今日任务 ${U.icon('arrow-right')}</a></div>
+            <div class="plan-week-list">
+              ${weekTasks.length
+                ? weekTasks.slice(0, 6).map((t) => `<div class="plan-week-row ${t.done ? 'is-done' : ''}"><span class="plan-week-dot">${t.done ? U.icon('check') : ''}</span><span>${esc(t.text)}</span></div>`).join('') + (weekTasks.length > 6 ? `<div class="plan-week-more">还有 ${weekTasks.length - 6} 条，去今日任务查看</div>` : '')
+                : `<div class="plan-week-empty">本周还没有任务；去“今日任务”下方添加，或先把这一周想完成的事写下来。</div>`}
             </div>
           </section>
           <section class="card plan-aside-card">
@@ -17906,83 +18096,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     });
   }
 
-  function openWeekForm(index) {
-    const list = S.getWeeklyPlan();
-    const e = list[index];
-    if (!e) return;
-    U.openModal({
-      label: '编辑一周节奏',
-      className: 'modal-week-form',
-      html: `<div class="modal-head">
-          <div><h2>编辑 ${esc(e.day)} 的安排</h2><p>主攻方向里写“刑法 / 民法 / 法理 / 宪法 / 法制史”，当天精读会优先从这一科选考点；设为休息日后，当天不排系统必做。</p></div>
-          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
-        </div>
-        <div class="modal-body task-form-body">
-          <label class="anno-label" for="wkFocus">主攻方向</label>
-          <input id="wkFocus" class="input" type="text" maxlength="30" data-week-focus placeholder="例如：刑法 / 民法 / 主观题专项 / 真题与模考" value="${esc(e.focus || '')}">
-          <label class="anno-label" for="wkDetail">具体安排</label>
-          <textarea id="wkDetail" class="textarea" rows="3" maxlength="300" data-week-detail placeholder="例如：上午精读刑法考点，下午 20 道客观题 + 错题复盘">${esc(e.detail || '')}</textarea>
-          <label class="setup-check week-rest-check"><input type="checkbox" data-week-rest ${e.rest ? 'checked' : ''}> 设为休息日（当天不排系统必做任务，仍可加自定义任务 / 打卡）</label>
-          <div class="anno-hint">${U.icon('info')} 休息日会同步到“今日任务”的每日安排；主攻方向提示的是“优先从哪科选考点”，不会强制你只学这一科。</div>
-        </div>
-        <div class="modal-foot is-split">
-          <span class="onb-foot-note">${U.icon('edit')} 一周节奏与每日任务联动</span>
-          <div class="onb-actions"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="button" class="btn btn-primary" data-week-save>${U.icon('check')} 保存这一天</button></div>
-        </div>`,
-      initialFocus: '[data-week-focus]',
-      onMount(el, close) {
-        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
-        el.querySelector('[data-week-save]')?.addEventListener('click', () => {
-          const next = S.getWeeklyPlan();
-          const rest = !!el.querySelector('[data-week-rest]')?.checked;
-          let focus = (el.querySelector('[data-week-focus]')?.value || '').trim();
-          const detail = (el.querySelector('[data-week-detail]')?.value || '').trim();
-          if (rest && !focus) focus = '休息';
-          next[index] = { day: next[index].day, focus, detail, rest };
-          S.saveWeeklyPlan(next);
-          close();
-          draw();
-          U.toast(rest ? `已把 ${next[index].day} 设为休息日；当天不排系统必做` : `${next[index].day} 的安排已保存；主攻方向会用于当天精读选题`);
-        });
-      }
-    });
-  }
-  function weekHTML() {
-    const list = S.getWeeklyPlan();
-    const prefs = S.planPrefs();
-    const restNames = prefs.restDays.length ? prefs.restDays.map((d) => ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d]).join('、') : '无（每天都学）';
-    return `<div class="week-page">
-      <div class="card week-intro">
-        <div class="card-head"><div><h2 class="card-title">一周怎么安排</h2><p class="card-sub">每天主攻什么、哪天休息，都由你定；会联动每日任务（休息日不排必做，主攻学科会优先安排精读）。</p></div><div class="week-head-actions"><button type="button" class="btn btn-ghost btn-sm" data-week-reset>${U.icon('refresh')} 恢复默认</button><a class="btn btn-primary btn-sm" href="#/tasks">去今日任务 ${U.icon('arrow-right')}</a></div></div>
-        <div class="week-summary">${U.icon('info')} 当前休息日：<b>${esc(restNames)}</b>；每天可用 ${prefs.dailyMinutes} 分钟 · ${esc({ balanced: '均衡', recite: '偏重背诵', practice: '偏重刷题' }[prefs.focus] || '均衡')}</div>
-        <div class="week-grid">
-          ${list.map((w, i) => `<div class="week-card ${w.rest ? 'is-rest' : ''}">
-            <div class="week-card-top"><span class="week-day">${esc(w.day)}</span><div class="week-card-tools">${w.rest ? '<span class="tag is-gold">休息日</span>' : ''}<button type="button" class="plan-task-act" data-week-edit="${i}" title="编辑 ${esc(w.day)}" aria-label="编辑 ${esc(w.day)}">${U.icon('edit')}</button></div></div>
-            <b>${esc(w.focus || (w.rest ? '休息' : '自由安排'))}</b><p>${esc(w.detail || '')}</p>
-          </div>`).join('')}
-        </div>
-      </div>
-      <div class="card week-tips">
-        <div class="section-label">安排原则</div>
-        <ul class="help-list">
-          <li><b>每天只抓 1–2 个主攻方向</b>：避免五科平均用力导致每科都停在开头。主攻写“刑法”等学科名，当天精读会优先从该科挑未掌握考点。</li>
-          <li><b>休息日不排系统必做</b>：在卡片上点编辑 → 勾选“设为休息日”；仍可加自定义任务或打卡休息。</li>
-          <li><b>周末留复盘与模考</b>：周六可保留模考；若每日 ≥ 90 分钟，系统会在周六安排 1 套模考（可在每日安排里关掉）。</li>
-          <li><b>任务量按可用时长调</b>：在“今日任务 → 调整安排”里改每天可用时长与侧重点。</li>
-        </ul>
-      </div>
-    </div>`;
-  }
-  function bindWeek() {
-    bindTabs();
-    rootEl.querySelectorAll('[data-week-edit]').forEach((btn) => btn.addEventListener('click', () => openWeekForm(Number(btn.dataset.weekEdit))));
-    rootEl.querySelectorAll('[data-week-reset]').forEach((btn) => btn.addEventListener('click', () => {
-      U.confirm({
-        title: '恢复默认一周节奏？', message: '会回到内置的“周一刑法、周二民法…周日复盘与休息”，休息日回到周日；每日安排里的侧重点与时长不变。', confirmText: '恢复默认', danger: true,
-        onConfirm() { S.resetWeeklyPlan(); draw(); U.toast('已恢复默认一周节奏'); }
-      });
-    }));
-  }
   function hubTile({ icon, tone = '', title, desc, meta, href }) {
     return `<a class="hub-tile ${tone ? `tone-${tone}` : ''}" href="${href}">
       <span class="hub-tile-ico">${esc(icon)}</span>
@@ -17994,45 +18107,43 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const info = S.targetInfo();
     const phaseInfo = S.currentPhase();
     return `<div class="page hub-page">
-      ${U.pageHead({ eyebrow: '规划', title: '计划', desc: '考情、阶段、一周节奏与择校；点大卡片进入，具体表格和任务不铺在首页。' })}
-      <section class="hub-grid cols-2" aria-label="计划功能">
+      ${U.pageHead({ eyebrow: '规划', title: '规划', desc: '考情、阶段计划与择校；点大卡片进入。本周计划已整合到“今日任务”页下方。' })}
+      <section class="hub-grid cols-3" aria-label="规划功能">
         ${hubTile({ icon: '情', tone: 'gold', title: '考情档案', desc: '三方向 · 科目/题型/分值', meta: '3 个方向', href: '#/plan?tab=exam' })}
         ${hubTile({ icon: '阶', tone: 'accent', title: '阶段计划', desc: '阶段 / 任务可增删改，逐项勾选', meta: phaseInfo?.phase ? `当前：${phaseInfo.phase.name}` : '四阶段', href: '#/plan?tab=phases' })}
-        ${hubTile({ icon: '周', tone: 'blue', title: '一周节奏', desc: '每天主攻什么、哪天休息', meta: '可编辑 · 联动每日任务', href: '#/plan?tab=week' })}
         ${hubTile({ icon: '校', tone: 'green', title: '择校参考', desc: '五院四系 · 20 所院校', meta: '20 所院校', href: '#/plan?tab=schools' })}
       </section>
-      <div class="hub-tip">${U.icon('info')} 阶段计划、一周节奏与每日任务已打通：你设好学习时长、休息日与主攻方向，系统自动排每日必做；阶段任务和每日任务都能自己增删改。</div>
-      <footer class="home-foot"><span>${U.icon('plan')} 法研 · 计划</span><span>考情、阶段与院校信息仅作备考参考；具体政策、科目与时间以官方最新公告为准。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+      <div class="hub-tip">${U.icon('info')} 本周计划不固定每天科目：去“学习台 → 今日任务”，上方是今日任务，下方是本周计划（本周要完成的任务）。每日时长、休息日与模考日可在“今日任务 → 调整安排”里改。</div>
+      <footer class="home-foot"><span>${U.icon('plan')} 法研 · 规划</span><span>考情、阶段与院校信息仅作备考参考；具体政策、科目与时间以官方最新公告为准。</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
   }
   function currentContent() {
     if (pv.tab === 'exam') return examHTML();
     if (pv.tab === 'phases') return phasesHTML();
-    if (pv.tab === 'week') return weekHTML();
     return schoolsHTML();
   }
   function bindCurrent() {
     bindTabs();
     if (pv.tab === 'exam') bindExam();
     else if (pv.tab === 'phases') bindPhases();
-    else if (pv.tab === 'week') bindWeek();
     else bindSchools();
   }
   function draw() {
     rootEl.innerHTML = pageHTML(currentContent());
     bindCurrent();
-    if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: TAB_META[pv.tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '规划', label: TAB_META[pv.tab].label });
   }
   function render(container, ctx) {
     rootEl = container;
     const q = ctx.query || {};
     if (!q.tab) {
       container.innerHTML = hubHTML();
-      if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: '计划' });
+      if (F.app && F.app.setPage) F.app.setPage({ group: '规划', label: '规划' });
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
-    pv.tab = ['exam', 'phases', 'week', 'schools'].includes(q.tab) ? q.tab : 'exam';
+    if (q.tab === 'week') { location.hash = '#/tasks'; return; }
+    pv.tab = ['exam', 'phases', 'schools'].includes(q.tab) ? q.tab : 'exam';
     pv.openPhase = null;
     pv.region = 'all';
     draw();
@@ -18051,7 +18162,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const S = F.store;
 
   const STEPS = [
-    { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、计划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
+    { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、规划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
     { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
     { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑选中文字直接划重点；手机可长按选字，再点系统菜单的“复制/拷贝”，就会弹出划重点/笔记面板（系统菜单盖不住，只能借它触发）；也可点“划重点 / 笔记”后轻点句子。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
     { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目。背诵：抽背卡保留大知识点翻背；短句背诵与记忆曲线复习在后续批次加入。' },
@@ -18086,7 +18197,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <div class="modal-body tut-body">
           <div class="tut-visual">
-            <div class="tut-nav-demo"><span class="on">学习台</span><span>知识库</span><span>刷题</span><span>背诵</span><span>计划</span></div>
+            <div class="tut-nav-demo"><span class="on">学习台</span><span>知识库</span><span>刷题</span><span>背诵</span><span>规划</span></div>
             <div class="tut-tiles-demo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="tut-note">大功能方块 = 入口；点进去再看具体内容</div>
           </div>
@@ -18124,7 +18235,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       label: '使用帮助',
       className: 'modal-help',
       html: `<div class="modal-head">
-          <div><h2>使用帮助</h2><p>功能地图、学习流程、笔记划线、任务计划、数据与授权：一次说清。</p></div>
+          <div><h2>使用帮助</h2><p>功能地图、学习流程、笔记划线、任务与规划、数据与授权：一次说清。</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body help-body">
@@ -18133,7 +18244,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <span class="help-top-note">右上角“?”随时打开本页</span>
           </div>
           <nav class="help-toc" aria-label="帮助目录">
-            <a href="#help-map">功能地图</a><a href="#help-flow">学习流程</a><a href="#help-notes">笔记与划线</a><a href="#help-plans">任务与计划</a><a href="#help-memory">背诵与刷题</a><a href="#help-data">数据与授权</a><a href="#help-faq">常见问题</a>
+            <a href="#help-map">功能地图</a><a href="#help-flow">学习流程</a><a href="#help-notes">笔记与划线</a><a href="#help-plans">任务与规划</a><a href="#help-memory">背诵与刷题</a><a href="#help-data">数据与授权</a><a href="#help-faq">常见问题</a>
           </nav>
           <section class="help-section" id="help-map">
             <h3>${U.icon('grid')} 功能地图</h3>
@@ -18142,7 +18253,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <div><b>知识库</b><span>考点精讲、知识图谱、收藏夹、笔记与划线、资料库（法条/案例/模板）、添加知识点</span></div>
               <div><b>刷题</b><span>刷题练习、模考套卷、错题本、我的题库、上传题目</span></div>
               <div><b>背诵</b><span>抽背卡（大知识点翻背）、背诵/复习/背诵本（短句记忆曲线，后续批次）、口诀</span></div>
-              <div><b>计划</b><span>考情档案、阶段计划、一周节奏、择校参考</span></div>
+              <div><b>规划</b><span>考情档案、阶段计划、择校参考；本周计划在“学习台 → 今日任务”下方</span></div>
               <div><b>我的</b><span>完整版授权、跨设备同步码、学习数据与备份、教程与帮助、偏好设置</span></div>
             </div>
             <p class="help-tip">每个模块首页只放大方块；点方块进入具体页面，具体内容不堆在首页。</p>
@@ -18154,7 +18265,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <li><b>知识库 → 考点精讲</b>：读要点；电脑选中关键词，手机点“划重点 / 笔记”后轻点句子，做荧光笔/下划线或写行内笔记；底部“整段笔记”写总结。</li>
               <li><b>刷题 → 刷题练习 / 模考</b>：做完看解析，错题自动进错题本；错题掌握后可移出。</li>
               <li><b>背诵 → 抽背卡</b>：翻看要点后按“生疏 / 模糊 / 记住了”自评，系统安排下次复习。</li>
-              <li><b>计划 → 阶段计划</b>：看当前阶段目标；完成后回学习台打卡。</li>
+              <li><b>规划 → 阶段计划</b>：看当前阶段目标、增删改阶段任务；完成后回学习台打卡。</li>
             </ol>
           </section>
           <section class="help-section" id="help-notes">
@@ -18170,10 +18281,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             </ul>
           </section>
           <section class="help-section" id="help-plans">
-            <h3>${U.icon('plan')} 任务与计划</h3>
+            <h3>${U.icon('plan')} 任务与规划</h3>
             <ul>
-              <li><b>今日任务</b>：当前由系统按“精读 + 抽背 + 刷题”自动安排；每天 0 点重置。下一批将支持自己添加/删除任务、设置学习时长与休息日。</li>
-              <li><b>阶段计划</b>：四阶段任务当前可勾选；下一批支持增删改任务与阶段、自己安排一周节奏。</li>
+              <li><b>每日安排</b>：首次打开“今日任务”先设置每天可用时长（可直接输入 15–720 的任意分钟数）、休息日、侧重点与模考日（可多选，不限于周六）。系统按规则自动排今日必做；可随时“调整安排”。</li>
+              <li><b>今日任务</b>：系统任务可点右侧 × 删除（以后不再安排，可“恢复系统推荐”）；可添加自定义任务（名称、用时、重复、备注，完成后是否跳转由你选）。</li>
+              <li><b>本周计划</b>：在“今日任务”页下方；按自然周保存，写本周要完成的任务（不固定每天科目），可添加、勾选、编辑、删除；没做完可以留到下周继续。</li>
+              <li><b>阶段计划</b>：阶段与任务都可增删改、恢复默认四阶段；任务完成后逐项勾选。</li>
               <li><b>打卡</b>：学习台 → 每日打卡；连续天数与本周记录都会保留。</li>
             </ul>
           </section>
@@ -18191,7 +18304,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <ul>
               <li><b>数据存在哪</b>：全部存在当前浏览器；关闭重开不清零；每个买家的数据互不影响；清缓存/换设备需备份或同步码。</li>
               <li><b>同步码</b>：我的 → 跨设备同步码；手机和电脑各存各的，用同步码手动搬家；不含激活码。</li>
-              <li><b>授权</b>：我的 → 完整版授权；单机买断版可重复激活；试看版开放 6 个考点、图谱、法条/案例/模板、计划与学习台。</li>
+              <li><b>授权</b>：我的 → 完整版授权；单机买断版可重复激活；试看版开放 6 个考点、图谱、法条/案例/模板、规划与学习台。</li>
               <li><b>自动云同步 / 一码一机</b>：需联网激活后端，后续可选升级。</li>
             </ul>
           </section>
@@ -18201,7 +18314,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
               <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
               <div><b>微信/手机里长按选字做不了笔记？</b><span>系统选字菜单是系统级浮层，网页盖不住，也去不掉。两种办法：① 长按选好字后，点系统菜单的“复制/拷贝”，就会弹出我们的划重点/笔记面板（文字也会复制）；② 点“划重点 / 笔记”轻点句子，不弹系统菜单。</span></div>
-              <div><b>为什么今天任务只有三项？</b><span>当前版本是系统固定推荐；下一批会按你的时长、阶段和休息日自动排，也可以自己加减。</span></div>
+              <div><b>为什么今天任务几项 / 题量不一样？</b><span>系统按你在“调整安排”里设置的每天分钟数、休息日、侧重点与模考日自动排：例如 30 分钟只排抽背 + 少量刷题，60 分钟加精读，90 分钟起加错题/笔记，150 分钟起精读 2 个考点；题量按分钟估算并取整到 5 的倍数。也可以自己删改或添加任务。</span></div>
+              <div><b>本周计划和今日任务有什么区别？</b><span>今日任务是每天要做的（按每日安排生成）；本周计划是“本周要完成的任务”，按自然周保存，不固定每天科目，可自由添加/勾选/编辑，放在今日任务页下方。</span></div>
               <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
               <div><b>激活码能换设备吗？</b><span>可以，同一激活码可重新输入；手机和电脑都可激活，各自数据独立。</span></div>
             </div>
@@ -18242,7 +18356,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     { id: 'library', label: '知识库', short: '知识库', group: '学习', icon: 'book', href: '#/library' },
     { id: 'practice', label: '刷题', short: '刷题', group: '训练', icon: 'quiz', href: '#/practice' },
     { id: 'review', label: '背诵', short: '背诵', group: '训练', icon: 'cards', href: '#/review' },
-    { id: 'plan', label: '计划', short: '计划', group: '规划', icon: 'plan', href: '#/plan' }
+    { id: 'plan', label: '规划', short: '规划', group: '规划', icon: 'plan', href: '#/plan' }
   ];
   const PAGE_META = {
     home: { group: '学习台', label: '学习台', module: 'home' },
@@ -18258,7 +18372,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     add: { group: '知识库', label: '添加知识点', module: 'library' },
     practice: { group: '刷题', label: '刷题', module: 'practice' },
     review: { group: '背诵', label: '背诵', module: 'review' },
-    plan: { group: '计划', label: '计划', module: 'plan' },
+    plan: { group: '规划', label: '规划', module: 'plan' },
     me: { group: '我的', label: '我的', module: '' }
   };
   const ROUTES = Object.keys(PAGE_META);
