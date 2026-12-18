@@ -292,12 +292,9 @@ html[data-theme="paper"] .sidebar::before { background-image: radial-gradient(rg
   border-radius: 11px;
   background: var(--seal-bg); color: var(--seal-ink);
   font-family: var(--font-serif); font-weight: 700; font-size: 24px; line-height: 1;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--seal-ink) 32%, transparent), inset 0 0 0 3px color-mix(in srgb, var(--seal-bg) 70%, transparent), 0 6px 16px color-mix(in srgb, var(--seal-bg) 22%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--seal-bg) 22%, transparent);
   position: relative;
   letter-spacing: 0;
-}
-.seal::after {
-  content: ""; position: absolute; inset: 3px; border: 1px solid color-mix(in srgb, var(--seal-ink) 38%, transparent); border-radius: 7px; pointer-events: none;
 }
 .seal-sm { width: 34px; height: 34px; font-size: 19px; border-radius: 9px; }
 .seal-xs { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
@@ -2981,6 +2978,154 @@ mark.anno-text.hl-ul { background: transparent; }
   .setup-quick-btn { min-height: 34px; padding: 4px 10px; }
 }
 
+/* ── v2.5 第三批：短句背诵 / 我的题库 / 上传笔记 / 内置考点管理 ── */
+.recite-tabs, .add-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.recite-tab, .add-tab { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 13.5px; text-decoration: none; }
+.recite-tab:hover, .add-tab:hover { border-color: var(--accent); color: var(--accent); }
+.recite-tab.is-active, .add-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.recite-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 4px 0 14px; padding: 10px 14px; border-radius: 13px; background: var(--card); border: 1px solid var(--line-soft); }
+.recite-progress-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.recite-progress-copy b { font-size: 14.5px; color: var(--ink); }
+.recite-progress { flex: 1; min-width: 130px; max-width: 320px; margin: 0; }
+.recite-card { padding: 26px 28px; max-width: 860px; margin: 0 auto; }
+.recite-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
+.recite-source { color: var(--ink-3); font-size: 13px; }
+.recite-kind { padding: 2px 8px; border-radius: 99px; background: var(--card-2); color: var(--ink-2); font-size: 12px; border: 1px solid var(--line-soft); }
+.recite-streak { margin-left: auto; color: var(--accent); font-size: 12.5px; font-weight: 600; }
+.recite-front { font-family: var(--font-serif); font-size: 25px; line-height: 1.6; font-weight: 700; color: var(--ink); padding: 8px 0 18px; }
+.recite-answer { border-top: 1px dashed var(--line); padding: 16px 0 6px; }
+.recite-answer-label { font-size: 12.5px; letter-spacing: .08em; color: var(--accent); font-weight: 700; margin-bottom: 7px; }
+.recite-answer-text { font-size: 18px; line-height: 1.95; color: var(--ink); }
+.recite-reveal { width: 100%; justify-content: center; margin-top: 4px; }
+.recite-rate-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.recite-rate-row.recite-rate-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recite-rate-row .btn { flex-direction: column; gap: 4px; padding: 12px 10px; height: auto; line-height: 1.35; }
+.recite-rate-row .btn small { display: block; font-size: 11.5px; font-weight: 400; opacity: .78; }
+.recite-done { max-width: 760px; margin: 0 auto; padding: 34px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.recite-done-ico { width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+.recite-done-ico .icon { width: 26px; height: 26px; }
+.recite-done h2 { font-family: var(--font-serif); font-size: 24px; }
+.recite-done p { font-size: 15.5px; line-height: 1.9; color: var(--ink-2); max-width: 560px; }
+.recite-done-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.book-toolbar { padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+.book-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.book-filter { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 13px; cursor: pointer; }
+.book-filter small { font-size: 11px; color: var(--ink-3); }
+.book-filter.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.book-filter.is-active small { color: rgba(255,255,255,.82); }
+.book-search-row { display: flex; gap: 8px; }
+.book-search-row .input { flex: 1; min-width: 0; font-size: 14px !important; }
+.book-search-row .select { width: auto; min-width: 120px; font-size: 13px !important; }
+.book-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line-soft); margin-bottom: 8px; }
+.book-main { flex: 1; min-width: 0; }
+.book-front { display: flex; gap: 7px; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.65; }
+.book-back { display: flex; gap: 7px; margin-top: 6px; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); }
+.book-front-label, .book-back-label { flex: none; width: 20px; height: 20px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-top: 2px; }
+.book-front-label { background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); }
+.book-back-label { background: var(--card-2); color: var(--ink-3); }
+.book-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: var(--ink-3); }
+.book-status { color: var(--accent); font-weight: 600; }
+.book-item.is-mastered { opacity: .72; }
+.book-item.is-mastered .book-status { color: var(--green); }
+.book-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.book-more-row { display: flex; justify-content: center; margin: 14px 0 4px; }
+.book-empty { padding: 26px; text-align: center; color: var(--ink-3); font-size: 14px; }
+.book-item .btn-xs { padding: 3px 7px; font-size: 12px; height: auto; }
+/* 我的题库 / 上传题目 */
+.mine-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 12px; }
+.mine-summary > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.mine-summary b { font-size: 15.5px; }
+.mine-summary span { font-size: 13px; color: var(--ink-3); }
+.mine-summary-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.mine-q { padding: 16px 18px; margin-bottom: 10px; }
+.mine-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; }
+.mine-q-time { color: var(--ink-3); font-size: 12px; }
+.mine-q-actions { margin-left: auto; display: flex; gap: 5px; }
+.mine-q-stem { font-size: 17px; line-height: 1.75; font-weight: 600; color: var(--ink); margin: 4px 0 10px; }
+.mine-q-photo { max-width: 520px; margin: 6px 0 10px; }
+.mine-q-options { display: flex; flex-direction: column; gap: 5px; }
+.mine-opt { display: flex; gap: 8px; padding: 7px 10px; border-radius: 9px; background: var(--card-2); font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+.mine-opt b { color: var(--ink-3); flex: none; }
+.mine-opt.is-correct { background: color-mix(in srgb, var(--green) 12%, var(--card)); color: var(--ink); }
+.mine-opt.is-correct b { color: var(--green); }
+.mine-detail { margin-top: 10px; border-top: 1px dashed var(--line-soft); padding-top: 8px; }
+.mine-detail summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.mine-detail-body { padding: 8px 0 2px; font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+.mine-empty { text-align: center; padding: 34px 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.q-photo { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-soft); background: var(--card-2); margin: 8px 0 4px; }
+.q-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.q-photo-missing { display: block; padding: 14px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+.upload-form { padding: 20px 22px; display: flex; flex-direction: column; gap: 13px; }
+.upload-photo-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.upload-photo-box { width: 220px; min-height: 130px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--card-2); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.upload-photo-box img { width: 100%; max-height: 320px; object-fit: contain; display: block; }
+.upload-photo-box .q-photo { margin: 0; border: 0; width: 100%; }
+.upload-photo-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink-3); font-size: 13px; text-align: center; padding: 14px; }
+.upload-photo-empty small { font-size: 12px; opacity: .8; }
+.upload-photo-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 180px; }
+.upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.upload-opts { display: flex; flex-direction: column; gap: 7px; }
+.upload-opt-row { display: flex; align-items: center; gap: 8px; }
+.upload-opt-letter { width: 26px; height: 26px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line-soft); display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; color: var(--ink-2); flex: none; }
+.upload-ans-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.upload-ans-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px 6px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 14px; }
+.upload-ans-chip input { accent-color: var(--accent); }
+.upload-ans-chip:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); color: var(--accent); font-weight: 600; }
+.upload-form-actions { display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+/* 上传笔记 / 内置考点管理 */
+.note-upload-card { padding: 18px 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+.note-upload-card .card-head { margin-bottom: 0; }
+.note-textarea { min-height: 160px; font-size: 15px !important; line-height: 1.8; }
+.note-upload-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.note-upload-row .field { flex: 1; min-width: 140px; }
+.note-upload-row .btn { flex: none; }
+.note-draft-card { padding: 18px 20px; margin-bottom: 14px; }
+.note-drafts { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.note-draft { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card); display: flex; flex-direction: column; gap: 6px; }
+.note-draft-head { display: flex; justify-content: space-between; align-items: center; }
+.note-draft-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.note-draft-foot .onb-foot-note { margin-right: auto; }
+.add-links { margin-top: 14px; }
+.builtin-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 12px; }
+.builtin-summary > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.builtin-summary b { font-size: 15.5px; }
+.builtin-summary span { font-size: 13px; color: var(--ink-3); }
+.builtin-summary-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.builtin-card { padding: 16px 18px; margin-bottom: 12px; }
+.builtin-card .card-head { margin-bottom: 8px; }
+.builtin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 2px; border-top: 1px solid var(--line-soft); flex-wrap: wrap; }
+.builtin-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.builtin-main b { font-size: 14.5px; color: var(--ink); }
+.builtin-main span { font-size: 12.5px; color: var(--ink-3); }
+.builtin-empty { padding: 12px 2px; color: var(--ink-3); font-size: 13.5px; }
+.modal-recite-form .textarea { font-size: 15px !important; line-height: 1.75; }
+@media (max-width: 680px) {
+  .recite-card { padding: 18px 15px; }
+  .recite-front { font-size: 21px; padding-bottom: 12px; }
+  .recite-answer-text { font-size: 16.5px; line-height: 1.9; }
+  .recite-rate-row.recite-rate-3 { grid-template-columns: 1fr; }
+  .recite-rate-row .btn { flex-direction: row; justify-content: center; gap: 6px; }
+  .book-item { padding: 12px 12px; gap: 8px; }
+  .book-front { font-size: 15px; }
+  .book-back { font-size: 14px; }
+  .book-actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+  .book-search-row { flex-wrap: wrap; }
+  .book-search-row .select { width: 100%; }
+  .mine-q { padding: 13px 12px; }
+  .mine-q-actions { margin-left: 0; width: 100%; }
+  .mine-q-head { row-gap: 4px; }
+  .upload-form { padding: 14px 12px; }
+  .upload-photo-box { width: 100%; max-height: 260px; }
+  .upload-photo-box img { max-height: 260px; }
+  .upload-grid { grid-template-columns: 1fr; }
+  .upload-form-actions .btn { flex: 1; justify-content: center; }
+  .note-upload-card, .note-draft-card { padding: 14px 12px; }
+  .note-upload-row .btn { width: 100%; justify-content: center; }
+  .note-draft-foot { flex-wrap: wrap; }
+  .note-draft-foot .btn { flex: 1; justify-content: center; }
+  .builtin-row { align-items: flex-start; }
+}
+
 </style>
   <style>
 /* ── inlined: assets/css/typography.css ── */
@@ -3398,6 +3543,61 @@ body { font-size: 17px; }
   .page-eyebrow { font-size: 14px !important; }
 }
 
+/* ── v2.5 极简界面（按用户圈注）：移除小字注释 / 页脚说明 / 水印；顶栏按钮去方框 ── */
+.page-desc,
+.hub-tile-desc,
+.card-sub,
+.home-foot,
+.hub-tip,
+.data-note,
+.task-note,
+.weekly-foot,
+.detail-hint,
+.side-foot-note,
+.note-tip,
+.notes-summary,
+.anno-hint,
+.setup-hint,
+.onb-foot-note,
+.recite-hint,
+.modal-head p,
+.field-label small,
+.anno-label small,
+.upload-note,
+.recite-progress-copy span,
+.book-all-shown,
+.task-desc:empty,
+.home-foot * { display: none !important; }
+
+/* 顶栏右上角三个按钮：去掉外框，只留图标 / 头像 */
+.topbar-actions .search-trigger,
+.topbar-actions .icon-btn,
+.topbar-actions .me-link {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.topbar-actions .search-trigger { padding-left: 4px; padding-right: 4px; }
+.topbar-actions .search-trigger:hover,
+.topbar-actions .icon-btn:hover,
+.topbar-actions .me-link:hover,
+.topbar-actions .me-link.is-active {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--accent) !important;
+}
+.topbar-actions .search-trigger kbd { border: 0 !important; background: transparent !important; padding: 0 2px !important; }
+.topbar-actions .me-link { padding: 0 !important; }
+.seal::after { display: none !important; }
+
+/* 去掉小字后，首页卡片的间距略收紧，避免大块空白 */
+.hub-tile { min-height: 132px; }
+@media (max-width: 680px) {
+  .hub-tile { min-height: 118px; }
+  .page-head { margin-bottom: 14px; }
+}
+
 </style>
   <script>
     /* 首屏前应用配色，避免闪烁 */
@@ -3471,8 +3671,7 @@ body { font-size: 17px; }
   <nav class="bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
   <div id="overlay-root"></div>
   <div id="popover-root"></div>
-  <div id="buyerWatermark" class="buyer-watermark" aria-hidden="true"></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <noscript>
     <div class="noscript">法研需要启用 JavaScript 才能使用，请开启后刷新页面。</div>
@@ -10772,10 +10971,22 @@ body { font-size: 17px; }
   let relatedIn = idx0.inc;
   const baseTopicCount = baseTopics.length;
 
-  const objective = Array.isArray(F.QUESTIONS_OBJECTIVE) ? F.QUESTIONS_OBJECTIVE : [];
+  const baseObjective = Array.isArray(F.QUESTIONS_OBJECTIVE) ? F.QUESTIONS_OBJECTIVE : [];
   const subjective = Array.isArray(F.QUESTIONS_SUBJECTIVE) ? F.QUESTIONS_SUBJECTIVE : [];
-  const questionsById = {};
+  let objective = baseObjective.slice();
+  let questionsById = {};
   [...objective, ...subjective].forEach((q) => { questionsById[q.id] = q; });
+  /* 运行期把“我的题库”并入客观题池，使自由刷题、错题本可直接使用 */
+  function rebuildQuestions() {
+    const custom = (state.customQuestions || []).map((q) => Object.assign({}, q, { custom: true }));
+    objective = [...baseObjective, ...custom];
+    questionsById = {};
+    [...objective, ...subjective].forEach((q) => { questionsById[q.id] = q; });
+    if (F.DATA) {
+      F.DATA.objective = objective;
+      F.DATA.questionsById = questionsById;
+    }
+  }
 
   const laws = Array.isArray(F.LAWS) ? F.LAWS : [];
   const cases = Array.isArray(F.CASES) ? F.CASES : [];
@@ -10826,7 +11037,13 @@ body { font-size: 17px; }
     planPrefs: { configured: false, dailyMinutes: 60, restDays: [0], focus: 'balanced', mockDays: [], skipSystem: [] },
     customTasks: [],
     phasePlan: null,
-    weeklyTasks: {}
+    weeklyTasks: {},
+    // 第三批：短句背诵 / 我的题库 / 内置考点修改与隐藏
+    reciteProgress: {},
+    reciteCustom: [],
+    customQuestions: [],
+    topicEdits: {},
+    hiddenTopics: []
   };
 
   const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -10871,6 +11088,65 @@ body { font-size: 17px; }
     };
   }
 
+  /* 清洗“我的题库”题目（照片另存 IndexedDB，仅 imageKey 进状态） */
+  function cleanCustomQuestion(raw, i = 0) {
+    if (!isObj(raw)) return null;
+    const subject = subjectById[raw.subject] ? raw.subject : null;
+    if (!subject) return null;
+    const stem = clampText(raw.stem, 600);
+    if (stem.length < 4) return null;
+    const options = (Array.isArray(raw.options) ? raw.options : []).map((o) => clampText(o, 200)).filter(Boolean).slice(0, 6);
+    if (options.length < 2) return null;
+    const type = raw.type === 'multi' ? 'multi' : 'single';
+    let answer;
+    if (type === 'multi') {
+      answer = Array.from(new Set((Array.isArray(raw.answer) ? raw.answer : []).map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n < options.length))).sort((a, b) => a - b);
+      if (!answer.length) return null;
+    } else {
+      answer = Number(raw.answer);
+      if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) return null;
+    }
+    const id = typeof raw.id === 'string' && /^cq-[a-z0-9-]{4,40}$/i.test(raw.id) ? raw.id : `cq-${Date.now().toString(36)}-${i}`;
+    return {
+      id,
+      type,
+      subject,
+      topicId: clampText(raw.topicId, 60),
+      stem,
+      options,
+      answer,
+      explanation: clampText(raw.explanation, 1000),
+      basis: clampText(raw.basis, 160),
+      difficulty: clampText(raw.difficulty, 12) || '自编',
+      imageKey: typeof raw.imageKey === 'string' && /^qimg-[a-z0-9-]{4,40}$/i.test(raw.imageKey) ? raw.imageKey : '',
+      custom: true,
+      createdAt: Number(raw.createdAt) || Date.now(),
+      updatedAt: Number(raw.updatedAt) || Date.now()
+    };
+  }
+
+  /* 清洗内置考点的“修改稿”（只保存可编辑字段） */
+  function cleanTopicEdit(raw) {
+    if (!isObj(raw)) return null;
+    const out = {};
+    if (raw.title !== undefined) out.title = clampText(raw.title, 50);
+    if (raw.chapter !== undefined) out.chapter = clampText(raw.chapter, 20);
+    if (raw.importance !== undefined && [1, 2, 3].includes(Number(raw.importance))) out.importance = Number(raw.importance);
+    if (raw.summary !== undefined) out.summary = clampText(raw.summary, 220);
+    if (raw.keyPoints !== undefined) out.keyPoints = (Array.isArray(raw.keyPoints) ? raw.keyPoints : []).map((p) => clampText(p, 160)).filter(Boolean).slice(0, 8);
+    if (raw.pitfalls !== undefined) out.pitfalls = (Array.isArray(raw.pitfalls) ? raw.pitfalls : []).map((p) => (isObj(p) ? { title: clampText(p.title, 30), detail: clampText(p.detail, 160) } : null)).filter((p) => p && (p.title || p.detail)).slice(0, 4);
+    if (raw.framework !== undefined) out.framework = (Array.isArray(raw.framework) ? raw.framework : []).map((p) => clampText(p, 120)).filter(Boolean).slice(0, 5);
+    if (raw.basis !== undefined) out.basis = clampText(raw.basis, 160);
+    if (raw.basisNote !== undefined) out.basisNote = clampText(raw.basisNote, 120);
+    if (raw.mnemonic !== undefined) out.mnemonic = clampText(raw.mnemonic, 80);
+    if (raw.examTips !== undefined) out.examTips = clampText(raw.examTips, 200);
+    if (raw.example !== undefined) out.example = clampText(raw.example, 220);
+    if (out.title !== undefined && out.title.length < 2) delete out.title;
+    out.updatedAt = Number(raw.updatedAt) || Date.now();
+    if (Object.keys(out).length <= 1) return null;
+    return out;
+  }
+
   function normalizeCustomTopic(c, i) {
     const subj = subjectById[c.subject];
     const t = Object.assign({}, c);
@@ -10892,6 +11168,38 @@ body { font-size: 17px; }
     t.basis = c.basis || '自拟知识点';
     t.summary = c.summary || '我添加的知识点，点击编辑可继续补充。';
     t.mnemonic = c.mnemonic || '';
+    t.searchText = [
+      t.title, t.chapter, t.subjectName, t.summary, t.mnemonic, t.basis,
+      ...(t.keyPoints || []), ...(t.pitfalls || []).map((p) => `${p.title || ''} ${p.detail || ''}`)
+    ].filter(Boolean).join(' ').toLowerCase();
+    return t;
+  }
+
+  const baseTopicIds = new Set(baseTopics.map((t) => t.id));
+
+  /* 将内置考点的修改稿合并到副本上，并重算派生字段（不改原始数据） */
+  function applyTopicEdit(base, edit) {
+    if (!edit) return base;
+    const t = Object.assign({}, base, edit);
+    t.id = base.id;
+    t.subject = base.subject;
+    t.order = base.order;
+    t.custom = false;
+    t.edited = true;
+    t.chapterShort = base.chapterShort;
+    if (edit.chapter) {
+      const subj = subjectById[base.subject];
+      const ch = subj ? subj.chapters.find((x) => x.name === edit.chapter) : null;
+      t.chapterShort = ch ? (ch.short || ch.name) : edit.chapter;
+    }
+    if (edit.importance) {
+      t.frequency = edit.importance === 3 ? '高频' : edit.importance === 2 ? '中频' : '低频';
+      t.importanceLabel = (F.IMPORTANCE_LABEL && F.IMPORTANCE_LABEL[edit.importance]) || '';
+      t.questionTypes = deriveQuestionTypes(t);
+    }
+    t.keyPoints = Array.isArray(t.keyPoints) ? t.keyPoints : [];
+    t.pitfalls = Array.isArray(t.pitfalls) ? t.pitfalls : [];
+    t.framework = Array.isArray(t.framework) ? t.framework : [];
     t.searchText = [
       t.title, t.chapter, t.subjectName, t.summary, t.mnemonic, t.basis,
       ...(t.keyPoints || []), ...(t.pitfalls || []).map((p) => `${p.title || ''} ${p.detail || ''}`)
@@ -10924,6 +11232,62 @@ body { font-size: 17px; }
       });
     }
     const knownTopic = (id) => !!topicsById[id] || customIds.has(id);
+    // 内置考点修改 / 隐藏（保留原始数据，可恢复）
+    s.topicEdits = {};
+    if (isObj(r.topicEdits)) {
+      Object.keys(r.topicEdits).forEach((id) => {
+        if (!topicsById[id]) return;
+        const e = cleanTopicEdit(r.topicEdits[id]);
+        if (e) s.topicEdits[id] = e;
+      });
+    }
+    s.hiddenTopics = uniqStrings(r.hiddenTopics).filter((id) => !!topicsById[id]);
+    // 我的题库（文字进状态；照片另存 IndexedDB）
+    s.customQuestions = [];
+    const cqIds = new Set();
+    if (Array.isArray(r.customQuestions)) {
+      r.customQuestions.slice(0, 500).forEach((raw, i) => {
+        const q = cleanCustomQuestion(raw, i);
+        if (!q) return;
+        if (cqIds.has(q.id)) q.id = `cq-${Date.now().toString(36)}-${i}`;
+        if (cqIds.has(q.id)) return;
+        cqIds.add(q.id);
+        s.customQuestions.push(q);
+      });
+    }
+    const knownQuestion = (id) => !!questionsById[id] || cqIds.has(id);
+    // 短句背诵：自定义短句 + 记忆曲线进度
+    s.reciteCustom = [];
+    const reciteCustomIds = new Set();
+    if (Array.isArray(r.reciteCustom)) {
+      r.reciteCustom.slice(0, 300).forEach((raw, i) => {
+        if (!isObj(raw)) return;
+        const front = clampText(raw.front, 160);
+        const back = clampText(raw.back, 400);
+        if (!front || !back) return;
+        let id = typeof raw.id === 'string' && /^rc-c-[a-z0-9-]{3,34}$/i.test(raw.id) ? raw.id : `rc-c-${Date.now().toString(36)}-${i}`;
+        if (reciteCustomIds.has(id)) id = `${id}-${i}`;
+        reciteCustomIds.add(id);
+        s.reciteCustom.push({ id, front, back, createdAt: Number(raw.createdAt) || Date.now() });
+      });
+    }
+    s.reciteProgress = {};
+    if (isObj(r.reciteProgress)) {
+      Object.keys(r.reciteProgress).forEach((id) => {
+        if (!/^rc-[a-z0-9-]{4,70}$/i.test(id)) return;
+        const raw = r.reciteProgress[id];
+        if (!isObj(raw)) return;
+        s.reciteProgress[id] = {
+          stage: Math.max(0, Math.min(5, Math.round(Number(raw.stage) || 0))),
+          due: parseDate(raw.due) ? raw.due : '',
+          streak: Math.max(0, Math.min(20, Math.round(Number(raw.streak) || 0))),
+          lapses: Math.max(0, Math.round(Number(raw.lapses) || 0)),
+          learnedAt: parseDate(raw.learnedAt) ? raw.learnedAt : '',
+          lastAt: parseDate(raw.lastAt) ? raw.lastAt : '',
+          mastered: !!raw.mastered
+        };
+      });
+    }
     s.favorites = uniqStrings(r.favorites).filter((id) => knownTopic(id));
     s.mastery = {};
     if (isObj(r.mastery)) {
@@ -10956,7 +11320,7 @@ body { font-size: 17px; }
       if (isObj(r.objective.records)) {
         Object.keys(r.objective.records).forEach((id) => {
           const v = r.objective.records[id];
-          if (!questionsById[id] || !isObj(v)) return;
+          if (!knownQuestion(id) || !isObj(v)) return;
           s.objective.records[id] = {
             attempts: Math.max(0, Math.round(Number(v.attempts) || 0)),
             correct: Math.max(0, Math.round(Number(v.correct) || 0)),
@@ -10966,7 +11330,7 @@ body { font-size: 17px; }
           };
         });
       }
-      s.objective.wrong = uniqStrings(r.objective.wrong).filter((id) => questionsById[id]);
+      s.objective.wrong = uniqStrings(r.objective.wrong).filter((id) => knownQuestion(id));
     }
     s.activity = {};
     if (isObj(r.activity)) {
@@ -11193,8 +11557,11 @@ body { font-size: 17px; }
 
   /* 将内置考点与“我的知识点”合并为运行期列表，视图与统计都读取这一份 */
   function rebuildTopics() {
+    const edits = isObj(state.topicEdits) ? state.topicEdits : {};
+    const hidden = new Set(Array.isArray(state.hiddenTopics) ? state.hiddenTopics : []);
+    const baseMerged = baseTopics.filter((t) => !hidden.has(t.id)).map((t) => (edits[t.id] ? applyTopicEdit(t, edits[t.id]) : t));
     const custom = (state.customTopics || []).map(normalizeCustomTopic);
-    topics = [...baseTopics, ...custom];
+    topics = [...baseMerged, ...custom];
     const idx = buildTopicIndex(topics);
     topicsById = idx.byId;
     topicOrder = idx.order;
@@ -11207,11 +11574,12 @@ body { font-size: 17px; }
       F.DATA.relatedOut = relatedOut;
       F.DATA.relatedIn = relatedIn;
     }
-    // 清理已不存在考点的残留记录
-    const known = (id) => !!topicsById[id];
+    // 清理已不存在考点的残留记录；内置考点被隐藏/修改时保留其收藏、掌握与复习记录，便于恢复
+    const known = (id) => !!topicsById[id] || baseTopicIds.has(id);
     if (Array.isArray(state.favorites)) state.favorites = state.favorites.filter(known);
     if (isObj(state.mastery)) Object.keys(state.mastery).forEach((id) => { if (!known(id)) delete state.mastery[id]; });
     if (isObj(state.reviews)) Object.keys(state.reviews).forEach((id) => { if (!known(id)) delete state.reviews[id]; });
+    rebuildQuestions();
   }
   rebuildTopics();
 
@@ -11712,6 +12080,195 @@ body { font-size: 17px; }
     return state.customTopics.find((c) => c.id === id) || null;
   }
 
+  /* ────────── 内置考点：编辑 / 删除（隐藏）/ 恢复默认 ────────── */
+  function editBuiltInTopic(id, data = {}) {
+    if (!baseTopicIds.has(id)) return null;
+    const edit = cleanTopicEdit(Object.assign({}, data, { updatedAt: Date.now() }));
+    if (!edit) return null;
+    if (!isObj(state.topicEdits)) state.topicEdits = {};
+    state.topicEdits[id] = edit;
+    state.hiddenTopics = (state.hiddenTopics || []).filter((x) => x !== id);
+    rebuildTopics();
+    save();
+    return topicsById[id] || null;
+  }
+  function deleteBuiltInTopic(id) {
+    if (!baseTopicIds.has(id)) return false;
+    if (!Array.isArray(state.hiddenTopics)) state.hiddenTopics = [];
+    if (!state.hiddenTopics.includes(id)) state.hiddenTopics.push(id);
+    rebuildTopics();
+    save();
+    return true;
+  }
+  function restoreBuiltInTopic(id) {
+    if (!baseTopicIds.has(id)) return false;
+    state.hiddenTopics = (state.hiddenTopics || []).filter((x) => x !== id);
+    if (isObj(state.topicEdits)) delete state.topicEdits[id];
+    rebuildTopics();
+    save();
+    return true;
+  }
+  function restoreAllBuiltInTopics() {
+    state.hiddenTopics = [];
+    state.topicEdits = {};
+    rebuildTopics();
+    save();
+    return true;
+  }
+  function builtInOverrides() {
+    const base = (id) => baseTopics.find((t) => t.id === id);
+    const hidden = (state.hiddenTopics || []).map((id) => {
+      const b = base(id);
+      return b ? { id: b.id, title: b.title, subjectName: b.subjectName, chapter: b.chapter } : null;
+    }).filter(Boolean);
+    const edited = Object.keys(state.topicEdits || {}).map((id) => {
+      const b = base(id);
+      if (!b) return null;
+      return { id: b.id, title: b.title, editedTitle: state.topicEdits[id]?.title || '', subjectName: b.subjectName, updatedAt: state.topicEdits[id]?.updatedAt || 0 };
+    }).filter(Boolean).sort((a, b) => b.updatedAt - a.updatedAt);
+    return { hidden, edited };
+  }
+
+  /* ────────── 短句背诵：记忆曲线进度 + 自定义短句 ────────── */
+  const RECITE_INTERVALS = [1, 3, 7, 14, 30, 60];
+  const RECITE_MASTER_STREAK = 5;
+  function reciteProgressAll() {
+    return JSON.parse(JSON.stringify(state.reciteProgress || {}));
+  }
+  function reciteProgressOf(id) {
+    const p = state.reciteProgress && state.reciteProgress[id];
+    return p ? JSON.parse(JSON.stringify(p)) : null;
+  }
+  function reciteLearn(id) {
+    if (!id) return null;
+    const d = today();
+    if (!isObj(state.reciteProgress)) state.reciteProgress = {};
+    state.reciteProgress[id] = { stage: 0, due: addDays(d, 1), streak: 0, lapses: 0, learnedAt: d, lastAt: d, mastered: false };
+    save();
+    return reciteProgressOf(id);
+  }
+  function reciteRate(id, rating) {
+    const p = state.reciteProgress && state.reciteProgress[id];
+    if (!p || p.mastered) return null;
+    const d = today();
+    const r = [0, 1, 2].includes(Number(rating)) ? Number(rating) : 2;
+    p.lastAt = d;
+    if (r === 2) {
+      p.streak = Math.min(20, (p.streak || 0) + 1);
+      if (p.streak >= RECITE_MASTER_STREAK) {
+        p.mastered = true;
+        p.stage = 5;
+        p.due = '';
+      } else {
+        p.stage = Math.min(5, (p.stage || 0) + 1);
+        p.due = addDays(d, RECITE_INTERVALS[p.stage]);
+      }
+    } else if (r === 1) {
+      p.streak = 0;
+      p.stage = Math.max(0, (p.stage || 0) - 1);
+      p.due = addDays(d, RECITE_INTERVALS[p.stage]);
+    } else {
+      p.streak = 0;
+      p.stage = 0;
+      p.lapses = Math.min(99, (p.lapses || 0) + 1);
+      p.due = addDays(d, 1);
+    }
+    save();
+    return { mastered: !!p.mastered, due: p.due || '', stage: p.stage || 0, streak: p.streak || 0, lapses: p.lapses || 0 };
+  }
+  function reciteMarkMastered(id) {
+    const p = state.reciteProgress && state.reciteProgress[id];
+    if (!p) return false;
+    p.mastered = true;
+    p.stage = 5;
+    p.due = '';
+    p.streak = Math.max(p.streak || 0, RECITE_MASTER_STREAK);
+    p.lastAt = today();
+    save();
+    return true;
+  }
+  function resetReciteItem(id) {
+    if (state.reciteProgress && state.reciteProgress[id]) { delete state.reciteProgress[id]; save(); return true; }
+    return false;
+  }
+  function resetReciteProgress() {
+    state.reciteProgress = {};
+    save();
+    return true;
+  }
+  function addReciteCustom(front, back) {
+    const f = clampText(front, 160);
+    const b = clampText(back, 400);
+    if (!f || !b) return null;
+    if (!Array.isArray(state.reciteCustom)) state.reciteCustom = [];
+    const item = { id: `rc-c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`, front: f, back: b, createdAt: Date.now() };
+    state.reciteCustom.push(item);
+    save();
+    return item;
+  }
+  function updateReciteCustom(id, front, back) {
+    const item = (state.reciteCustom || []).find((c) => c.id === id);
+    if (!item) return false;
+    const f = clampText(front, 160);
+    const b = clampText(back, 400);
+    if (!f || !b) return false;
+    item.front = f;
+    item.back = b;
+    save();
+    return true;
+  }
+  function deleteReciteCustom(id) {
+    if (!Array.isArray(state.reciteCustom)) return false;
+    const before = state.reciteCustom.length;
+    state.reciteCustom = state.reciteCustom.filter((c) => c.id !== id);
+    if (state.reciteCustom.length === before) return false;
+    if (state.reciteProgress) delete state.reciteProgress[id];
+    save();
+    return true;
+  }
+
+  /* ────────── 我的题库：拍照上传 / 手动编辑 / 删除 ────────── */
+  function customQuestionsList() {
+    return JSON.parse(JSON.stringify(state.customQuestions || []));
+  }
+  function addCustomQuestion(data = {}) {
+    const q = cleanCustomQuestion(Object.assign({}, data, { id: '', createdAt: Date.now(), updatedAt: Date.now() }), (state.customQuestions || []).length);
+    if (!q) return null;
+    q.id = `cq-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
+    q.createdAt = Date.now();
+    q.updatedAt = Date.now();
+    if (!Array.isArray(state.customQuestions)) state.customQuestions = [];
+    state.customQuestions.push(q);
+    rebuildQuestions();
+    save();
+    return q;
+  }
+  function updateCustomQuestion(id, data = {}) {
+    const i = (state.customQuestions || []).findIndex((q) => q.id === id);
+    if (i < 0) return null;
+    const old = state.customQuestions[i];
+    const q = cleanCustomQuestion(Object.assign({}, old, data, { id, createdAt: old.createdAt, updatedAt: Date.now() }), i);
+    if (!q) return null;
+    q.updatedAt = Date.now();
+    state.customQuestions[i] = q;
+    rebuildQuestions();
+    save();
+    return q;
+  }
+  function deleteCustomQuestion(id) {
+    if (!Array.isArray(state.customQuestions)) return false;
+    const before = state.customQuestions.length;
+    state.customQuestions = state.customQuestions.filter((q) => q.id !== id);
+    if (state.customQuestions.length === before) return false;
+    if (state.objective) {
+      if (isObj(state.objective.records)) delete state.objective.records[id];
+      state.objective.wrong = (state.objective.wrong || []).filter((x) => x !== id);
+    }
+    rebuildQuestions();
+    save();
+    return true;
+  }
+
   /* ────────── 每日任务：系统推荐 + 自定义 + 删除/恢复 ────────── */
   function customTasksList() {
     return JSON.parse(JSON.stringify(state.customTasks || []));
@@ -11745,7 +12302,7 @@ body { font-size: 17px; }
         id: c.id,
         icon: m.icon,
         title: c.title,
-        desc: c.note || `${repeatLabelOf(c.repeat)}${c.minutes ? ` · 约 ${c.minutes} 分钟` : ''}`,
+        desc: `${repeatLabelOf(c.repeat)}${c.minutes ? ` · 约 ${c.minutes} 分钟` : ''}`,
         cta: m.cta,
         href: m.href,
         minutes: c.minutes,
@@ -11869,7 +12426,7 @@ body { font-size: 17px; }
     push('quiz', {
       icon: 'quiz',
       title: `刷 ${quizCount} 道仿真题`,
-      desc: wrongCount ? `错题本待巩固 ${wrongCount} 题` : '客观 + 主观混合 · 即时解析',
+      desc: '',
       cta: '去刷题',
       href: `#/practice?start=quick${quizCount}`,
       minutes: Math.round(quizCount * 1.5),
@@ -11879,7 +12436,7 @@ body { font-size: 17px; }
       push('mnemonic', {
         icon: 'sparkle',
         title: '口诀滚动 10 分钟',
-        desc: '用口诀墙把今日抽背内容串一遍，再合上复述',
+        desc: '',
         cta: '看口诀',
         href: '#/review?view=mnemonic',
         minutes: 10,
@@ -11890,7 +12447,7 @@ body { font-size: 17px; }
       push('wrong', {
         icon: 'bookmark',
         title: '回顾错题本',
-        desc: `共 ${wrongCount} 道待巩固 · 重练后掌握移出`,
+        desc: '',
         cta: '去回顾',
         href: '#/practice?tab=wrong',
         minutes: 15,
@@ -11901,7 +12458,7 @@ body { font-size: 17px; }
       push('notes', {
         icon: 'edit',
         title: '整理 1 个考点的笔记',
-        desc: '补一条行内笔记，或复盘今日错题',
+        desc: '',
         cta: '去整理',
         href: '#/notes',
         minutes: 15,
@@ -11913,7 +12470,7 @@ body { font-size: 17px; }
       push('mock', {
         icon: 'target',
         title: '完成 1 套模考',
-        desc: '今天是你选的模考日：严格计时，交卷看分科表现，错题进错题本',
+        desc: '',
         cta: '去模考',
         href: '#/practice?tab=mock',
         minutes: 75,
@@ -12023,7 +12580,12 @@ body { font-size: 17px; }
       planPrefs: JSON.parse(JSON.stringify(state.planPrefs || {})),
       customTasks: JSON.parse(JSON.stringify(state.customTasks || [])),
       phasePlan: state.phasePlan ? JSON.parse(JSON.stringify(state.phasePlan)) : null,
-      weeklyTasks: JSON.parse(JSON.stringify(state.weeklyTasks || {}))
+      weeklyTasks: JSON.parse(JSON.stringify(state.weeklyTasks || {})),
+      // 题库 / 内置考点修改 / 自定义短句属于用户内容：清空学习进度时保留；背诵进度会被清空
+      customQuestions: JSON.parse(JSON.stringify(state.customQuestions || [])),
+      topicEdits: JSON.parse(JSON.stringify(state.topicEdits || {})),
+      hiddenTopics: (state.hiddenTopics || []).slice(),
+      reciteCustom: JSON.parse(JSON.stringify(state.reciteCustom || []))
     };
     Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)), keep);
     rebuildTopics();
@@ -12201,6 +12763,13 @@ body { font-size: 17px; }
     skipSystemTask, restoreSystemTasks,
     // 我的知识点
     addCustomTopic, updateCustomTopic, deleteCustomTopic, getCustomTopic,
+    // 内置考点：修改 / 隐藏 / 恢复
+    editBuiltInTopic, deleteBuiltInTopic, restoreBuiltInTopic, restoreAllBuiltInTopics, builtInOverrides,
+    // 短句背诵
+    RECITE_INTERVALS, RECITE_MASTER_STREAK, reciteProgressAll, reciteProgressOf, reciteLearn, reciteRate, reciteMarkMastered,
+    resetReciteItem, resetReciteProgress, addReciteCustom, updateReciteCustom, deleteReciteCustom,
+    // 我的题库
+    customQuestionsList, addCustomQuestion, updateCustomQuestion, deleteCustomQuestion, rebuildQuestions,
     // 笔记 / 划线 / 教程
     noteFor, setNote, deleteNote, notesList, highlightsFor, addHighlight, removeHighlightRange, highlightsList, highlightCount, setTutorialSeen,
     annotationById, annotationsFor, addAnnotation, updateAnnotation, deleteAnnotation, annotationsList, annotationCount,
@@ -12844,6 +13413,107 @@ body { font-size: 17px; }
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
   <script>
+/* ── inlined: assets/js/media.js ── */
+/* 法研 · 本机图片存储（IndexedDB）：上传题目照片、压缩后保存，避免占用 localStorage */
+(function () {
+  const DB_NAME = 'fayan-media';
+  const STORE = 'media';
+  let dbPromise = null;
+
+  function open() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) { reject(new Error('当前浏览器不支持本机图片存储')); return; }
+      let req;
+      try { req = window.indexedDB.open(DB_NAME, 1); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('图片存储打开失败'));
+    });
+    dbPromise.catch(() => { dbPromise = null; });
+    return dbPromise;
+  }
+
+  async function put(key, value) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(value, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error('图片保存失败'));
+      tx.onabort = () => reject(tx.error || new Error('图片保存失败'));
+    });
+  }
+
+  async function get(key) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get(key);
+      req.onsuccess = () => resolve(req.result || '');
+      req.onerror = () => reject(req.error || new Error('图片读取失败'));
+    });
+  }
+
+  async function del(key) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error || new Error('图片删除失败'));
+    });
+  }
+
+  function readAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || ''));
+      fr.onerror = () => reject(new Error('读取图片失败'));
+      fr.readAsDataURL(file);
+    });
+  }
+
+  /* 压缩：最长边不超过 1280，转 JPEG，降低 localStorage/传输压力；失败时返回原图 dataURL */
+  async function compress(file, maxSide = 1280, quality = 0.82) {
+    const raw = await readAsDataURL(file);
+    if (!/^data:image\//.test(raw)) throw new Error('请选择图片文件');
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => reject(new Error('图片解析失败'));
+        im.src = raw;
+      });
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      if (!w || !h) return raw;
+      const scale = Math.min(1, maxSide / Math.max(w, h));
+      const cw = Math.max(1, Math.round(w * scale));
+      const ch = Math.max(1, Math.round(h * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return raw;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      return canvas.toDataURL('image/jpeg', quality);
+    } catch (e) {
+      return raw;
+    }
+  }
+
+  const F = (window.FAYAN = window.FAYAN || {});
+  F.media = { open, put, get, del, compress };
+})();
+
+</script>
+<script>
 /* ── inlined: assets/js/views/home.js ── */
 /* 法研 · 学习台（模块大卡片首页） */
 (function () {
@@ -12981,14 +13651,14 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function taskRow(t, trial) {
     const custom = !!t.custom;
     const locked = trial && LOCKED_SYSTEM.includes(t.id);
-    const desc = locked ? '完整版功能；激活后可完成并计入进度' : t.desc;
-    const metaText = /分钟/.test(desc || '') ? desc : `${desc || ''} · 约 ${t.minutes || 15} 分钟`;
+    const desc = locked ? '' : (t.desc || '');
+    const metaText = desc ? (/分钟/.test(desc) ? desc : `${desc} · 约 ${t.minutes || 15} 分钟`) : '';
     return `<div class="task-row ${t.done ? 'is-done' : ''}" data-task-row="${t.id}">
       <button type="button" class="task-check ${t.done ? 'is-done' : ''}" data-task-toggle="${t.id}" aria-pressed="${t.done}" aria-label="${t.done ? '取消完成' : '标记完成'}：${U.esc(t.title)}">${t.done ? U.icon('check') : ''}</button>
       <span class="task-ico">${U.icon(t.icon)}</span>
       <div class="task-copy">
         <div class="task-title">${U.esc(t.title)}${custom ? '<span class="task-tag">自定义</span>' : ''}${locked ? '<span class="tr-lock-tag">完整版</span>' : ''}</div>
-        <div class="task-desc">${U.esc(metaText)}</div>
+        ${metaText ? `<div class="task-desc">${U.esc(metaText)}</div>` : ''}
       </div>
       <div class="task-actions">
         ${t.href && t.cta ? `<a class="task-go" href="${U.esc(t.href)}" data-task-go="${U.esc(t.id)}">${U.esc(locked ? '解锁' : t.cta)}${U.icon('chevron-right')}</a>` : ''}
@@ -13243,7 +13913,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const weeklyHTML = `<section class="card weekly-card" aria-label="本周计划">
       <div class="card-head">
         <div><h2 class="card-title">本周计划 <span class="head-count">${weekDone} / ${weekTasks.length}</span></h2><p class="card-sub">${U.esc(weekRange)} · 这是“本周任务”，不固定每天学哪科；完成就勾选，没做完的可以留到下周继续。</p></div>
-        <span class="tag is-gold">本周任务</span>
       </div>
       <div class="week-add-row">
         <input class="input week-add-input" type="text" maxlength="100" data-week-task-input placeholder="添加本周要完成的任务，例如：完成刑法第 1—3 章客观题 / 整理 1 篇论述模板" aria-label="添加本周任务">
@@ -13538,7 +14207,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         ${tile({ icon: '藏', tone: 'gold', title: '收藏夹', desc: '按学科筛选，直接打开', meta: `${favCount} 个已收藏`, href: '#/favorites' })}
         ${tile({ icon: '笔', tone: 'plum', title: '笔记与划线', desc: '整段笔记 · 行内笔记 · 荧光笔', meta: `${notes.length + inlineCount} 笔记 · ${markCount} 划线`, href: '#/notes' })}
         ${tile({ icon: '资', tone: 'green', title: '资料库', desc: '法条 · 案例 · 模板', meta: `${D.laws.length} / ${D.cases.length} / ${D.templates.length}`, href: '#/materials' })}
-        ${tile({ icon: '上', title: '上传笔记', desc: '添加知识点；上传后续开放', meta: customCount ? `${customCount} 个我的知识点` : '我的知识点', href: '#/add', badge: '后续' })}
+        ${tile({ icon: '上', title: '上传笔记', desc: '粘贴/上传笔记，自动拆分成知识点；管理内置考点', meta: customCount ? `${customCount} 个我的知识点` : '我的知识点', href: '#/add' })}
       </section>
       <div class="hub-tip">${U.icon('info')} 收藏夹、笔记与划线、资料库、添加知识点都是独立页面；知识库首页只放功能入口。</div>
       <footer class="home-foot"><span>${U.icon('book')} 法研 · 知识库</span><span>学知识、找收藏、看笔记都在这里；练习去“刷题”，记忆去“背诵”。</span><span>学习数据仅保存在本机浏览器。</span></footer>
@@ -13725,29 +14394,242 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '资料库' });
   }
 
-  /* ────────── 上传笔记 / 添加知识点（当前批：手动添加 + 后续入口） ────────── */
-  function addHTML() {
+  /* ────────── 上传笔记（本地规则自动拆分知识点） / 内置考点管理 ────────── */
+  let addText = '';
+  let addDrafts = [];
+
+  function stripBullet(s) {
+    return String(s || '').replace(/^[-*•·▪◦]\s*/, '').replace(/^\d+[)）.、]\s*/, '').replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, '').trim();
+  }
+  function isHeadingLine(s) {
+    const line = String(s || '').trim();
+    if (!line) return false;
+    if (/^#{1,4}\s+/.test(line)) return true;
+    if (/^[一二三四五六七八九十百]+[、.．]\s*/.test(line)) return true;
+    if (/^（[一二三四五六七八九十]+）/.test(line)) return true;
+    if (/^第[一二三四五六七八九十百\d]+[章节部分讲]/.test(line)) return true;
+    if (/^\d+[、.．]\s*/.test(line) && line.length <= 30 && !/[。；;！？!?]$/.test(line)) return true;
+    return false;
+  }
+  function stripHeading(s) {
+    return String(s || '').trim()
+      .replace(/^#{1,4}\s+/, '')
+      .replace(/^[一二三四五六七八九十百]+[、.．]\s*/, '')
+      .replace(/^（[一二三四五六七八九十]+）\s*/, '')
+      .replace(/^第[一二三四五六七八九十百\d]+[章节部分讲]\s*[、.．:：]?\s*/, '')
+      .replace(/^\d+[、.．]\s*/, '')
+      .replace(/[：:]\s*$/, '')
+      .trim()
+      .slice(0, 50);
+  }
+  /* 把笔记文本按“标题 / 要点”拆成知识点草稿：支持 Markdown #、一、二、（一）、第X章、1. 等标题；无标题时按空行分段 */
+  function parseNoteDrafts(text) {
+    const raw = String(text || '').replace(/\r/g, '').trim();
+    if (!raw) return [];
+    const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
+    const heads = lines.filter(isHeadingLine);
+    const drafts = [];
+    const pushPoint = (cur, p) => { const clean = stripBullet(p); if (clean && cur.points.length < 8) cur.points.push(clean.slice(0, 160)); };
+    if (heads.length) {
+      let cur = null;
+      lines.forEach((line) => {
+        if (isHeadingLine(line)) {
+          const h = stripHeading(line);
+          const ci = h.search(/[：:]/);
+          if (ci > 0 && h.slice(ci + 1).trim().length > 3) {
+            cur = { title: h.slice(0, ci).trim().slice(0, 50), points: [h.slice(ci + 1).trim().slice(0, 160)] };
+          } else {
+            cur = { title: h || `笔记 ${drafts.length + 1}`, points: [] };
+          }
+          drafts.push(cur);
+        } else {
+          if (!cur) { cur = { title: '我的笔记', points: [] }; drafts.push(cur); }
+          pushPoint(cur, line);
+        }
+      });
+    } else {
+      const blocks = raw.split(/\n\s*\n+/).map((b) => b.split('\n').map((l) => l.trim()).filter(Boolean)).filter((b) => b.length);
+      if (blocks.length > 1) {
+        blocks.forEach((block, i) => {
+          const first = stripBullet(block[0]);
+          const titleLike = block[0].length <= 32 && !/[。；;！？!?]$/.test(block[0]);
+          const cur = { title: (titleLike ? first : `笔记 ${i + 1}`).slice(0, 50), points: [] };
+          (titleLike ? block.slice(1) : block).forEach((l) => pushPoint(cur, l));
+          drafts.push(cur);
+        });
+      } else {
+        const firstRaw = lines[0];
+        const titleLike = firstRaw.length <= 32 && !/[。；;！？!?]$/.test(firstRaw);
+        const cur = { title: titleLike ? stripBullet(firstRaw).slice(0, 50) : `我的笔记（${S.todayStr()}）`, points: [] };
+        (titleLike ? lines.slice(1) : lines).forEach((l) => pushPoint(cur, l));
+        drafts.push(cur);
+      }
+    }
+    return drafts.map((d) => ({ title: d.title || '未命名笔记', points: (d.points || []).slice(0, 8) })).filter((d) => d.title && d.points.length).slice(0, 20);
+  }
+
+  function addTabs(active) {
+    return `<nav class="add-tabs" aria-label="知识点管理">
+      <a class="add-tab ${active === 'upload' ? 'is-active' : ''}" href="#/add">${U.icon('edit')} 上传笔记 / 添加知识点</a>
+      <a class="add-tab ${active === 'builtin' ? 'is-active' : ''}" href="#/add?tab=builtin">${U.icon('settings')} 内置考点管理</a>
+    </nav>`;
+  }
+  function uploadAddHTML() {
     const custom = S.state.customTopics || [];
     const licensed = !F.access || F.access.isLicensed();
-    return `<div class="page hub-page library-subpage">
-      ${U.pageHead({ eyebrow: '知识库 · 我的知识点', title: '上传笔记 · 添加知识点', desc: '当前支持手动添加和管理自己的知识点；上传笔记并自动整理为后续批次。', actions: backLibrary() })}
-      <section class="hub-grid cols-2">
-        ${tile({ icon: '加', tone: 'accent', title: '添加一个知识点', desc: '自己写标题、要点、口诀与法条依据；保存后进入考点库、收藏、搜索与背诵', meta: '手动添加 · 立即可用', href: '#/topics?add=1' })}
-        ${tile({ icon: '管', tone: 'blue', title: '管理我的知识点', desc: '查看自己添加的知识点，进入考点后可编辑或删除', meta: custom.length ? `${custom.length} 个我的知识点` : '还没有自定义知识点', href: '#/topics?status=mine' })}
-        ${tile({ icon: '上', tone: 'gold', title: '上传笔记 / 课件', desc: '拍/传笔记后整理成考点；按你的顺序放在第三批实现', meta: '后续开放 · 先手动添加', href: '#/add?tab=upload', soon: true, badge: '后续' })}
-        ${tile({ icon: '改', tone: 'green', title: '内置考点编辑 / 删除', desc: '内置知识点也支持改要点、删考点、恢复默认；按你的顺序放在第三批实现', meta: '后续开放 · 先用自己的知识点', href: '#/add?tab=builtin', soon: true, badge: '后续' })}
+    const draftsHTML = addDrafts.length ? `<section class="card note-draft-card">
+      <div class="card-head"><div><h2 class="card-title">已拆出 ${addDrafts.length} 个知识点 <span class="head-count">可改标题和要点</span></h2><p class="card-sub">这是按标题 / 要点做的本地规则拆分，不是 AI 识别；请先核对、修改，再保存。保存后会进入考点库、搜索、收藏与背诵。</p></div><button type="button" class="btn btn-primary" data-draft-save>${U.icon('check')} 保存全部（${addDrafts.length}）</button></div>
+      <div class="note-drafts">${addDrafts.map((d, i) => `<div class="note-draft" data-draft="${i}">
+        <div class="note-draft-head"><span class="tag is-gold">知识点 ${i + 1}</span><button type="button" class="task-mini" data-draft-del="${i}" title="删除这个知识点" aria-label="删除这个知识点">${U.icon('trash')}</button></div>
+        <label class="anno-label" for="ndTitle${i}">标题</label>
+        <input id="ndTitle${i}" class="input" type="text" maxlength="50" data-draft-title="${i}" value="${U.esc(d.title)}">
+        <label class="anno-label" for="ndPoints${i}">核心要点 <small>每行一条，最多 8 条</small></label>
+        <textarea id="ndPoints${i}" class="textarea" rows="4" maxlength="2000" data-draft-points="${i}">${U.esc(d.points.join('\n'))}</textarea>
+      </div>`).join('')}</div>
+      <div class="note-draft-foot"><span class="onb-foot-note">${U.icon('info')} 保存后可在“我的知识点”继续编辑；内置考点不会被改动。</span><button type="button" class="btn btn-ghost" data-draft-clear>清空草稿</button><button type="button" class="btn btn-primary" data-draft-save>${U.icon('check')} 保存全部</button></div>
+    </section>` : '';
+    return `<div class="page hub-page library-subpage add-page">
+      ${U.pageHead({ eyebrow: '知识库 · 我的知识点', title: '上传笔记 · 添加知识点', desc: '把网课笔记、讲义或自己的总结粘贴/上传为文字，系统按标题与要点自动拆成知识点草稿；核对后保存。也可以手动添加，或管理内置考点。', actions: backLibrary() })}
+      ${addTabs('upload')}
+      <section class="card note-upload-card">
+        <div class="card-head"><div><h2 class="card-title">上传 / 粘贴笔记</h2><p class="card-sub">支持粘贴文字、上传 .txt / .md 文件；图片/PDF 暂不做 OCR，请先转成文字再粘贴（后续云端版可加 AI 识别）。每个标题下的要点会成为一个“我的知识点”。</p></div><label class="btn btn-secondary btn-sm" for="noteFile">${U.icon('upload')} 选择 .txt / .md</label><input id="noteFile" class="sr-only" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" data-note-file></div>
+        <textarea class="textarea note-textarea" rows="7" maxlength="8000" data-note-text placeholder="把笔记粘贴到这里，例如：&#10;一、正当防卫的构成&#10;- 起因条件：存在现实的不法侵害&#10;- 时间条件：不法侵害正在进行&#10;二、紧急避险&#10;- 危险来源：自然灾害、动物侵袭等&#10;（支持 # 标题、一、二、（一）、第X章、1. 等写法；没有标题时按空行分段）">${U.esc(addText)}</textarea>
+        <div class="note-upload-row">
+          <div class="field"><label class="field-label" for="noteSubject">归入学科 <em>*</em></label><select id="noteSubject" class="select" data-note-subject>${D.subjects.map((s) => `<option value="${U.esc(s.id)}">${U.esc(s.name)}</option>`).join('')}</select></div>
+          <div class="field"><label class="field-label" for="noteChapter">章节 / 专题</label><input id="noteChapter" class="input" type="text" maxlength="20" data-note-chapter placeholder="默认：我的笔记" value="我的笔记"></div>
+          <button type="button" class="btn btn-primary btn-lg" data-note-parse>${U.icon('sparkle')} 自动拆分知识点</button>
+        </div>
+        <div class="anno-hint">${U.icon('info')} 拆分规则：识别 Markdown #、中文序号（一、二）、（一）、第X章/节/讲、1. 等标题行；标题下的每行作为一条核心要点；没有标题时按空行分段。最多 20 个知识点、每个 8 条要点，可在预览里修改后再保存。</div>
       </section>
-      <div class="hub-tip">${U.icon('info')} 自定义知识点不会改变内置图谱骨架与章节编号；删除内置考点会保留原始数据，可恢复默认。</div>
-      <footer class="home-foot"><span>${U.icon('edit')} 法研 · 我的知识点</span><span>${licensed ? '当前为完整版，可添加自定义知识点。' : '试看版可先查看；添加自己的知识点需激活完整版。'}</span><span>学习数据仅保存在本机浏览器。</span></footer>
+      ${draftsHTML}
+      <section class="hub-grid cols-3 add-links">
+        ${tile({ icon: '加', tone: 'accent', title: '手动添加一个知识点', desc: '自己写标题、要点、口诀、法条依据与考法提醒', meta: '手动添加', href: '#/topics?add=1' })}
+        ${tile({ icon: '管', tone: 'blue', title: '我的知识点', desc: '查看自己添加的知识点，可编辑或删除', meta: `${custom.length} 个`, href: '#/topics?status=mine' })}
+        ${tile({ icon: '改', tone: 'green', title: '内置考点管理', desc: '查看已修改 / 已删除的内置考点，一键恢复默认', meta: `${(S.state.hiddenTopics || []).length} 删 · ${Object.keys(S.state.topicEdits || {}).length} 改`, href: '#/add?tab=builtin' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 内置考点可在考点详情页直接“编辑 / 删除”；删除只是隐藏，原始内容保留在本地，可在“内置考点管理”恢复。图片/PDF 的 OCR 与 AI 自动整理不在本期，当前为本地规则拆分 + 手动核对。</div>
+      <footer class="home-foot"><span>${U.icon('edit')} 法研 · 我的知识点</span><span>${licensed ? '当前为完整版，可添加 / 修改知识点。' : '试看版可先查看；添加 / 修改知识点需激活完整版。'}</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
   }
+
+  function uploadBind(container) {
+    const ta = container.querySelector('[data-note-text]');
+    ta?.addEventListener('input', () => { addText = ta.value; });
+    container.querySelector('[data-note-file]')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.size > 600 * 1024) { U.toast('文件较大（>600KB），请分段粘贴或拆小文件', 'err'); e.target.value = ''; return; }
+      const fr = new FileReader();
+      fr.onload = () => { addText = String(fr.result || '').slice(0, 8000); if (ta) ta.value = addText; U.toast('已读入笔记文字，点“自动拆分知识点”'); };
+      fr.onerror = () => U.toast('文件读取失败', 'err');
+      fr.readAsText(f, 'utf-8');
+      e.target.value = '';
+    });
+    container.querySelector('[data-note-parse]')?.addEventListener('click', () => {
+      if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+      addText = (ta?.value || '').trim();
+      if (!addText) { U.toast('先把笔记文字粘贴进来，或上传 .txt/.md', 'err'); ta?.focus(); return; }
+      const drafts = parseNoteDrafts(addText);
+      if (!drafts.length) { U.toast('没有拆出要点：请确保每个标题下至少有一行内容', 'err'); return; }
+      addDrafts = drafts;
+      U.toast(`已拆出 ${drafts.length} 个知识点，请核对后保存`);
+      rerenderAdd();
+    });
+    container.querySelectorAll('[data-draft-del]').forEach((b) => b.addEventListener('click', () => {
+      addDrafts.splice(Number(b.dataset.draftDel), 1);
+      rerenderAdd();
+    }));
+    container.querySelectorAll('[data-draft-title]').forEach((inp) => inp.addEventListener('input', () => { const i = Number(inp.dataset.draftTitle); if (addDrafts[i]) addDrafts[i].title = inp.value; }));
+    container.querySelectorAll('[data-draft-points]').forEach((inp) => inp.addEventListener('input', () => { const i = Number(inp.dataset.draftPoints); if (addDrafts[i]) addDrafts[i].points = inp.value.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 8); }));
+    container.querySelector('[data-draft-clear]')?.addEventListener('click', () => { addDrafts = []; addText = ''; rerenderAdd(); });
+    container.querySelectorAll('[data-draft-save]').forEach((b) => b.addEventListener('click', () => {
+      if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+      const subject = container.querySelector('[data-note-subject]')?.value || 'criminal';
+      const chapter = (container.querySelector('[data-note-chapter]')?.value || '').trim() || '我的笔记';
+      // 以页面输入为准（避免只输入未触发 input 的情况）
+      container.querySelectorAll('[data-draft-title]').forEach((inp) => { const i = Number(inp.dataset.draftTitle); if (addDrafts[i]) addDrafts[i].title = inp.value.trim(); });
+      container.querySelectorAll('[data-draft-points]').forEach((inp) => { const i = Number(inp.dataset.draftPoints); if (addDrafts[i]) addDrafts[i].points = inp.value.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 8); });
+      const valid = addDrafts.map((d, i) => ({ ...d, title: (d.title || '').trim(), points: (d.points || []).slice(0, 8), idx: i })).filter((d) => d.title.length >= 2 && d.points.length);
+      if (!valid.length) { U.toast('至少保留 1 个有标题、有要点的知识点', 'err'); return; }
+      let saved = 0;
+      valid.forEach((d) => {
+        const res = S.addCustomTopic({ title: d.title, subject, chapter, importance: 2, summary: d.points[0].slice(0, 90), keyPoints: d.points, mnemonic: '', basis: '来自我的笔记', examTips: '' });
+        if (res) saved += 1;
+      });
+      if (!saved) { U.toast('保存失败，请重试', 'err'); return; }
+      addDrafts = [];
+      addText = '';
+      if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+      U.toast(`已保存 ${saved} 个知识点到“我的知识点”`);
+      location.hash = '#/topics?status=mine';
+    }));
+  }
+
+  function builtinHTML() {
+    const info = S.builtInOverrides ? S.builtInOverrides() : { hidden: [], edited: [] };
+    const hiddenRows = info.hidden.map((t) => `<div class="builtin-row"><div class="builtin-main"><b>${U.esc(t.title)}</b><span>${U.esc(t.subjectName)} · ${U.esc(t.chapter || '')}</span></div><button type="button" class="btn btn-secondary btn-sm" data-builtin-restore="${U.esc(t.id)}">${U.icon('refresh')} 恢复这个考点</button></div>`).join('');
+    const editedRows = info.edited.map((t) => `<div class="builtin-row"><div class="builtin-main"><b>${U.esc(t.editedTitle || t.title)}</b><span>${U.esc(t.subjectName)}${t.editedTitle && t.editedTitle !== t.title ? ` · 原标题：${U.esc(t.title)}` : ''}</span></div><button type="button" class="btn btn-secondary btn-sm" data-builtin-restore="${U.esc(t.id)}">${U.icon('refresh')} 恢复默认内容</button></div>`).join('');
+    return `<div class="page hub-page library-subpage add-page">
+      ${U.pageHead({ eyebrow: '知识库 · 内置考点管理', title: '内置考点编辑 / 删除', desc: '内置知识点也支持改要点、删考点；删除只是隐藏并保留原始数据，随时可以恢复默认。', actions: backLibrary() })}
+      ${addTabs('builtin')}
+      <div class="builtin-summary card">
+        <div><b>已删除 ${info.hidden.length} 个 · 已修改 ${info.edited.length} 个</b><span>在考点详情页点“编辑”修改内容，点“删除”隐藏考点；这里可以逐个或全部恢复默认。</span></div>
+        <div class="builtin-summary-actions">
+          ${(info.hidden.length || info.edited.length) ? `<button type="button" class="btn btn-secondary" data-builtin-restore-all>${U.icon('refresh')} 全部恢复默认</button>` : ''}
+          <a class="btn btn-primary" href="#/topics">${U.icon('book')} 去考点库</a>
+        </div>
+      </div>
+      <section class="card builtin-card">
+        <div class="card-head"><div><h2 class="card-title">已删除的内置考点 <span class="head-count">${info.hidden.length}</span></h2><p class="card-sub">删除后不出现在考点库、搜索、图谱与短句背诵里；收藏、掌握度与笔记记录会保留，恢复后回来。</p></div></div>
+        ${info.hidden.length ? `<div class="builtin-list">${hiddenRows}</div>` : `<div class="builtin-empty">没有删除的内置考点。</div>`}
+      </section>
+      <section class="card builtin-card">
+        <div class="card-head"><div><h2 class="card-title">已修改的内置考点 <span class="head-count">${info.edited.length}</span></h2><p class="card-sub">恢复默认会移除该考点的所有修改，回到最初内容；你添加的“我的知识点”不受影响。</p></div></div>
+        ${info.edited.length ? `<div class="builtin-list">${editedRows}</div>` : `<div class="builtin-empty">没有修改过的内置考点。</div>`}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 修改或删除内置考点只影响这台设备上的显示；原始内容始终保留，可恢复。编辑文字后，原来在该考点上做的荧光笔 / 行内笔记可能错位，建议保存后检查。</div>
+      <footer class="home-foot"><span>${U.icon('settings')} 法研 · 内置考点管理</span><span>原始内容保留于本地，可随时恢复默认。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function builtinBind(container) {
+    const rerender = () => rerenderAdd();
+    container.querySelectorAll('[data-builtin-restore]').forEach((b) => b.addEventListener('click', () => {
+      S.restoreBuiltInTopic(b.dataset.builtinRestore);
+      if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+      U.toast('已恢复默认');
+      rerender();
+    }));
+    container.querySelector('[data-builtin-restore-all]')?.addEventListener('click', () => {
+      U.confirm({
+        title: '全部恢复默认？', message: '所有已删除 / 已修改的内置考点都会回到最初内容；你的“我的知识点”、笔记、收藏与掌握度不受影响（收藏/笔记对应考点恢复后仍保留）。', confirmText: '全部恢复', danger: true,
+        onConfirm() { S.restoreAllBuiltInTopics(); if (F.app && F.app.refreshChrome) F.app.refreshChrome(); U.toast('内置考点已全部恢复默认'); rerender(); }
+      });
+    });
+  }
+
+  function rerenderAdd() {
+    const tab = S.__addTab || 'upload';
+    const root = document.getElementById('view') || document.querySelector('main');
+    // 直接重绘当前 #/add 页面
+    const container = root || document.body;
+    if (tab === 'builtin') { container.innerHTML = builtinHTML(); builtinBind(container); }
+    else { container.innerHTML = uploadAddHTML(); uploadBind(container); }
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: tab === 'builtin' ? '内置考点管理' : '上传笔记' });
+  }
+
   function renderAdd(container, ctx) {
-    container.innerHTML = addHTML();
-    if (ctx?.query?.tab === 'upload' || ctx?.query?.tab === 'builtin') {
-      const upload = ctx.query.tab === 'upload';
-      U.toast(upload ? '上传笔记将在第三批开放；现在可先手动添加知识点' : '内置考点编辑将在第三批开放；现在可用“添加知识点”', 'info');
+    const tab = ctx?.query?.tab === 'builtin' ? 'builtin' : 'upload';
+    S.__addTab = tab;
+    if (tab === 'builtin') {
+      container.innerHTML = builtinHTML();
+      builtinBind(container);
+      if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '内置考点管理' });
+    } else {
+      container.innerHTML = uploadAddHTML();
+      uploadBind(container);
+      if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '上传笔记' });
     }
-    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '添加知识点' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   F.views.library = { render: renderLibrary };
@@ -14904,7 +15786,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     // 我的笔记（每个考点一段；自动保存，不参与学习进度清空）
     const noteText = S.noteFor ? S.noteFor(t.id) : '';
     sections.push(detailSection(n++, '我的笔记', `<div class="my-note-box">
-      <div class="my-note-head"><span>${U.icon('edit')} 整段笔记：写给自己看的总结，只保存在本机</span><span class="note-status" data-note-status>${noteText ? '已保存' : '自动保存'}</span></div>
+      <div class="my-note-head"><span>${U.icon('edit')} 整段笔记</span><span class="note-status" data-note-status>${noteText ? '已保存' : '自动保存'}</span></div>
       <textarea class="textarea my-note-input" data-note-input data-note-topic="${esc(t.id)}" rows="4" placeholder="例如：这个考点和哪个易混点容易考？老师举了什么例子？一句话记下你的理解…（想对某一行单独批注，选中文字点“笔记”）">${esc(noteText)}</textarea>
       <div class="my-note-foot"><span class="note-tip">${U.icon('sparkle')} 选中正文文字，可加荧光笔、下划线或行内笔记</span><button type="button" class="link-btn note-clear" data-note-clear>清空整段笔记</button></div>
     </div>`));
@@ -14926,6 +15808,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           ${U.freqTag(t)}
           <span class="detail-chapter">${esc(t.chapter)}</span>
           ${t.custom ? '<span class="tag is-gold">我的知识点</span>' : ''}
+          ${t.edited ? '<span class="tag is-gold">已修改</span>' : ''}
           ${st === 'learning' ? '<span class="tag is-gold">学习中</span>' : ''}
         </div>
         <h2 class="detail-title">${esc(t.title)}</h2>
@@ -14936,9 +15819,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <button type="button" class="btn btn-sm btn-secondary favorite-btn ${fav ? 'is-on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${fav}">${U.icon('star')} ${fav ? '已收藏' : '收藏'}</button>
           <button type="button" class="btn btn-sm ${tv.annotateMode ? 'btn-primary is-on' : 'btn-secondary'} annotate-toggle" data-annotate-toggle aria-pressed="${tv.annotateMode}">${tv.annotateMode ? `${U.icon('x')} 退出批注` : `${U.icon('edit')} 划重点 / 笔记`}</button>
           <button type="button" class="btn btn-sm btn-ghost" data-jump-note>${U.icon('edit')} 整段笔记</button>
-          ${t.custom
-            ? `<button type="button" class="btn btn-sm btn-ghost" data-edit-custom="${esc(t.id)}">${U.icon('edit')} 编辑</button><button type="button" class="btn btn-sm btn-ghost" data-delete-custom="${esc(t.id)}">${U.icon('trash')} 删除</button>`
-            : `<a class="btn btn-sm btn-ghost" href="#/graph?topic=${encodeURIComponent(t.id)}">${U.icon('graph')} 在图谱中查看</a>`}
+          <button type="button" class="btn btn-sm btn-ghost" data-edit-custom="${esc(t.id)}">${U.icon('edit')} 编辑</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-delete-custom="${esc(t.id)}">${U.icon('trash')} 删除</button>
+          ${t.edited ? `<button type="button" class="btn btn-sm btn-ghost" data-restore-topic="${esc(t.id)}">${U.icon('refresh')} 恢复默认</button>` : ''}
+          ${t.custom ? '' : `<a class="btn btn-sm btn-ghost" href="#/graph?topic=${encodeURIComponent(t.id)}">${U.icon('graph')} 在图谱中查看</a>`}
         </div>
         ${tv.annotateMode ? `<div class="annotate-banner">${U.icon('edit')} <span><b>批注模式</b>：轻点任意句子 / 短语，选荧光笔、下划线或写笔记；行内笔记保存后，右上角出现小标记。不依赖系统选字，微信里也能用。</span><button type="button" class="btn btn-sm btn-secondary" data-annotate-exit>退出批注</button></div>` : ''}
         <div class="detail-metas">
@@ -15506,10 +16390,33 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       });
     });
     panel.querySelectorAll('[data-edit-custom]').forEach((btn) => {
-      btn.addEventListener('click', () => openTopicForm('edit', btn.dataset.editCustom));
+      btn.addEventListener('click', () => {
+        if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+        openTopicForm('edit', btn.dataset.editCustom);
+      });
     });
     panel.querySelectorAll('[data-delete-custom]').forEach((btn) => {
-      btn.addEventListener('click', () => deleteCustom(btn.dataset.deleteCustom));
+      btn.addEventListener('click', () => {
+        if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+        deleteTopic(btn.dataset.deleteCustom);
+      });
+    });
+    panel.querySelectorAll('[data-restore-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.restoreTopic;
+        const t = D.topicsById[id];
+        if (!t) return;
+        U.confirm({
+          title: '恢复这个内置考点的默认内容？', message: `「${t.title}」的所有修改会移除，回到最初内容；你的收藏、掌握度、笔记与划线保留。`, confirmText: '恢复默认', danger: true,
+          onConfirm() {
+            S.restoreBuiltInTopic(id);
+            if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+            draw();
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            U.toast('已恢复默认内容');
+          }
+        });
+      });
     });
   }
 
@@ -15518,20 +16425,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const editing = mode === 'edit' && id;
     const t = editing ? D.topicsById[id] : null;
     if (editing && !t) { U.toast('这个知识点不存在了', 'err'); return; }
+    const isBuiltin = !!(editing && t && !t.custom);
     const subjectOptions = D.subjects.map((s) => `<option value="${esc(s.id)}" ${(t ? t.subject : tv.subject !== 'all' ? tv.subject : 'criminal') === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
     const chapterList = [...new Set(D.topics.filter((x) => !x.custom).map((x) => x.chapter))];
     const initialFav = editing ? S.isFavorite(id) : true;
     const keyPointsText = editing ? (t.keyPoints || []).join('\n') : '';
     const modal = U.openModal({
-      label: editing ? '编辑知识点' : '添加知识点',
+      label: editing ? (isBuiltin ? '编辑内置考点' : '编辑知识点') : '添加知识点',
       className: 'modal-topic-form',
       html: `<div class="modal-head">
-          <div><h2>${editing ? '编辑我的知识点' : '添加一个知识点'}</h2><p>${editing ? '修改后会同步更新考点库、收藏与背诵卡片。' : '把老师讲义、真题笔记或自己的总结，收进同一套体系。'}</p></div>
+          <div><h2>${editing ? (isBuiltin ? '编辑内置考点' : '编辑我的知识点') : '添加一个知识点'}</h2><p>${editing ? '修改后会同步更新考点库、收藏与背诵卡片。' : '把老师讲义、真题笔记或自己的总结，收进同一套体系。'}</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body topic-form-body">
           <div class="settings-grid">
-            <div class="field"><label class="field-label" for="ctSubject">所属学科</label><select id="ctSubject" class="select">${subjectOptions}</select></div>
+            <div class="field"><label class="field-label" for="ctSubject">所属学科</label><select id="ctSubject" class="select" ${isBuiltin ? 'disabled' : ''}>${subjectOptions}</select></div>
             <div class="field"><label class="field-label" for="ctChapter">章节 / 专题</label><input id="ctChapter" class="input" type="text" maxlength="20" list="ctChapters" placeholder="我的补充" value="${esc(editing ? t.chapter : '我的补充')}" /><datalist id="ctChapters">${chapterList.map((c) => `<option value="${esc(c)}"></option>`).join('')}</datalist></div>
           </div>
           <div class="field"><label class="field-label" for="ctTitle">标题 <em>*</em></label><input id="ctTitle" class="input" type="text" maxlength="50" placeholder="如：好意同乘的归责规则" value="${esc(editing ? t.title : '')}" /></div>
@@ -15544,7 +16452,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <div class="field"><label class="field-label" for="ctBasis">法条 / 依据</label><input id="ctBasis" class="input" type="text" maxlength="160" placeholder="如：《民法典》第 1217 条；或课程讲义" value="${esc(editing ? t.basis : '')}" /></div>
           <div class="field"><label class="field-label" for="ctTips">考法提醒 / 备注</label><textarea id="ctTips" class="textarea" rows="2" maxlength="200" placeholder="选填：容易怎么考、容易错在哪里。">${esc(editing ? t.examTips : '')}</textarea></div>
           <label class="check-line"><input type="checkbox" id="ctFav" ${initialFav ? 'checked' : ''} /><span>${editing ? '保留在收藏中' : '保存后加入收藏'}</span></label>
-          <div class="notice">${U.icon('info')} 自定义知识点会进入考点库、收藏与背诵抽背；不会改变原有图谱骨架与章节编号。</div>
+          <div class="notice">${U.icon('info')} ${isBuiltin ? '修改内置考点只影响这台设备上的显示，原始内容保留；可在“知识库 → 上传笔记 → 内置考点管理”恢复默认。修改文字后，原有划线 / 行内笔记可能错位，建议保存后检查。' : '自定义知识点会进入考点库、收藏与背诵抽背；不会改变原有图谱骨架与章节编号。'}</div>
         </div>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" data-cancel>取消</button>
@@ -15556,7 +16464,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         el.querySelector('[data-cancel]')?.addEventListener('click', () => close());
         el.querySelector('[data-save-topic]')?.addEventListener('click', () => {
           const title = el.querySelector('#ctTitle').value.trim();
-          const subject = el.querySelector('#ctSubject').value;
+          const subject = isBuiltin ? t.subject : el.querySelector('#ctSubject').value;
           if (title.length < 2) { U.toast('请先给知识点起个标题（至少 2 个字）', 'err'); el.querySelector('#ctTitle')?.focus(); return; }
           if (!D.subjectById[subject]) { U.toast('请选择所属学科', 'err'); return; }
           const keyPoints = el.querySelector('#ctKeyPoints').value.split(/\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 8);
@@ -15574,7 +16482,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             examTips: el.querySelector('#ctTips').value.trim()
           };
           let saved = null;
-          if (editing) saved = S.updateCustomTopic(id, payload);
+          if (editing) saved = isBuiltin ? S.editBuiltInTopic(id, payload) : S.updateCustomTopic(id, payload);
           else saved = S.addCustomTopic(payload);
           if (!saved) { U.toast('保存失败，请检查填写内容', 'err'); return; }
           const wantFav = el.querySelector('#ctFav').checked;
@@ -15594,31 +16502,35 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           U.replaceHash(tabHash('topics', `id=${encodeURIComponent(saved.id)}`));
           draw();
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-          U.toast(editing ? '知识点已更新' : '知识点已添加，并加入收藏');
+          U.toast(editing ? (isBuiltin ? '内置考点已更新；可在“内置考点管理”恢复默认' : '知识点已更新') : '知识点已添加，并加入收藏');
         });
       }
     });
     return modal;
   }
-  function deleteCustom(id) {
+  function deleteTopic(id) {
     const t = D.topicsById[id];
-    if (!t || !t.custom) return;
+    if (!t) return;
+    const isCustom = !!t.custom;
     U.confirm({
-      title: '删除这个知识点？',
-      message: `将删除「${t.title}」及其掌握度、背诵与收藏记录，此操作不可撤销。`,
-      confirmText: '删除知识点',
+      title: isCustom ? '删除这个知识点？' : '删除这个内置考点？',
+      message: isCustom
+        ? `将删除「${t.title}」及其掌握度、背诵与收藏记录，此操作不可撤销。`
+        : `将从考点库、搜索、图谱与短句背诵中隐藏「${t.title}」；收藏、掌握度、笔记与划线会保留。原始内容不会丢失，可在“知识库 → 上传笔记 → 内置考点管理”一键恢复。`,
+      confirmText: isCustom ? '删除知识点' : '删除并隐藏',
       danger: true,
       onConfirm() {
-        S.deleteCustomTopic(id);
+        if (isCustom) S.deleteCustomTopic(id);
+        else S.deleteBuiltInTopic(id);
         if (F.app && F.app.refreshChrome) F.app.refreshChrome();
-        const fallback = filteredTopics().find((x) => x.id !== id) || D.topics.find((x) => x.id !== id);
+        const fallback = isCustom ? (filteredTopics().find((x) => x.id !== id) || D.topics.find((x) => x.id !== id)) : (filteredTopics().find((x) => x.id !== id) || D.topics.find((x) => x.id !== id));
         tv.selectedId = fallback ? fallback.id : null;
         tv.showDetail = !!fallback;
         if (tv.status === 'mine' && !filteredTopics().length) tv.status = 'all';
         U.replaceHash(fallback ? tabHash('topics', `id=${encodeURIComponent(fallback.id)}`) : '#/topics');
         draw();
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        U.toast('知识点已删除');
+        U.toast(isCustom ? '知识点已删除' : '已删除并隐藏；可在“内置考点管理”恢复', 'info');
       }
     });
   }
@@ -16110,7 +17022,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function paperItemIds(paper) {
     const ids = [];
     (paper.plan || []).forEach((p) => {
-      const objs = D.objective.filter((q) => q.subject === p.subject);
+      const objs = D.objective.filter((q) => q.subject === p.subject && !q.custom);
       const singles = objs.filter((q) => q.type === 'single').slice(0, p.single || 0);
       const multis = objs.filter((q) => q.type === 'multi').slice(0, p.multi || 0);
       const subs = D.subjective.filter((q) => q.subject === p.subject).slice(0, p.subjective || 0);
@@ -16133,7 +17045,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     session: null,
     current: null,
     wrongFilter: 'all',
-    expandedWrong: null
+    expandedWrong: null,
+    upload: { editId: '', imageKey: '', imageData: '', removed: false, newImage: false }
   };
 
   /* ────────── 工具 ────────── */
@@ -16331,47 +17244,227 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         ${hubTile({ icon: '练', tone: 'accent', title: '刷题练习', desc: '今日 10 题 / 自选范围', meta: `作答 ${stats.attempts} · 正确率 ${stats.accuracy === null ? '—' : `${stats.accuracy}%`}`, href: '#/practice?tab=practice', badge })}
         ${hubTile({ icon: '模', tone: 'gold', title: '模考套卷', desc: '3 套仿真卷 · 交卷出分', meta: S.state.mockRecords.length ? `已做 ${S.state.mockRecords.length} 次` : '3 套 · 72 题', href: '#/practice?tab=mock', badge })}
         ${hubTile({ icon: '错', tone: 'green', title: '错题本', desc: '答错自动收录 · 掌握后移出', meta: `${stats.wrongTotal} 道待巩固`, href: '#/practice?tab=wrong', badge })}
-        ${hubTile({ icon: '库', tone: 'blue', title: '我的题库', desc: '自己上传 / 导入的题目', meta: '上传后在这里', href: '#/practice?tab=mine', badge: '后续' })}
-        ${hubTile({ icon: '上', tone: 'plum', title: '上传题目', desc: '拍照 + 手动编辑', meta: '第三批开放', href: '#/practice?tab=upload', badge: '后续' })}
+        ${hubTile({ icon: '库', tone: 'blue', title: '我的题库', desc: '拍照上传 / 自己录入的题目', meta: `${S.customQuestionsList().length} 道题`, href: '#/practice?tab=mine', badge })}
+        ${hubTile({ icon: '上', tone: 'plum', title: '上传题目', desc: '拍照 / 选图 + 手动编辑', meta: '存入我的题库 · 可练习', href: '#/practice?tab=upload', badge })}
       </section>
       <div class="hub-tip">${U.icon('info')} 错题本与模考记录都在本机；交卷后立即统计正确率、分科表现与掌握程度。</div>
       <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 刷题</span><span>题目为法硕联考风格仿真题，非官方真题；正确率按客观题作答统计。</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
   }
+  /* ────────── 我的题库 / 上传题目（拍照 + 手动编辑） ────────── */
+  async function hydrateQuestionImages(scope) {
+    if (!scope) return;
+    const els = scope.querySelectorAll('[data-q-image]');
+    for (const el of els) {
+      const key = el.dataset.qImage;
+      if (!key || el.dataset.loaded) continue;
+      el.dataset.loaded = '1';
+      try {
+        if (!F.media) throw new Error('no media');
+        const url = await F.media.get(key);
+        if (url) el.innerHTML = `<img src="${url}" alt="题目配图" loading="lazy">`;
+        else el.innerHTML = '<span class="q-photo-missing">图片未找到（可能本机图片数据已清理）</span>';
+      } catch (e) {
+        el.innerHTML = '<span class="q-photo-missing">图片读取失败</span>';
+      }
+    }
+  }
+  function customTypeLabel(q) {
+    return q.type === 'multi' ? '多选题' : '单选题';
+  }
+  function answerLetters(q) {
+    return q.type === 'multi' ? (q.answer || []).map((i) => LETTERS[i]).join('、') : LETTERS[Number(q.answer)] || '';
+  }
   function mineHTML() {
-    return `<div class="page hub-page">
-      ${U.pageHead({ eyebrow: '刷题 · 我的题库', title: '我的题库', desc: '自己上传/导入的题目会集中在这里；当前先保留入口，第三批实现上传与编辑。', actions: `<a class="btn btn-secondary btn-sm" href="#/practice">${U.icon('arrow-left')} 返回刷题</a>` })}
-      <div class="study-placeholder card">
-        <span class="placeholder-ico">库</span>
-        <h2 class="card-title">我的题库还是空的</h2>
-        <p class="card-sub">后续批次会把“拍照上传 + 手动编辑”的题目放进这里，并支持在刷题练习中按学科、题型抽题。</p>
-        <div class="placeholder-actions">
-          <a class="btn btn-primary" href="#/practice?tab=upload">了解上传题目 ${U.icon('arrow-right')}</a>
-          <a class="btn btn-secondary" href="#/practice?tab=practice">先去刷题练习</a>
+    const list = S.customQuestionsList().slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const cards = list.map((q) => `<article class="mine-q card" data-mine-q="${esc(q.id)}">
+      <div class="mine-q-head">
+        ${U.subjectPill(q.subject)}
+        <span class="q-type-tag">${esc(customTypeLabel(q))}</span>
+        <span class="tag is-gold">我的题库</span>
+        <span class="mine-q-time">${q.updatedAt ? `更新于 ${recordDate(q.updatedAt)}` : ''}</span>
+        <div class="mine-q-actions">
+          <a class="btn btn-sm btn-secondary" href="#/practice?tab=upload&id=${encodeURIComponent(q.id)}">${U.icon('edit')} 编辑</a>
+          <button type="button" class="btn btn-sm btn-ghost" data-mine-del="${esc(q.id)}">${U.icon('trash')} 删除</button>
         </div>
       </div>
-      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 我的题库</span><span>上传题目的识别与编辑在第三批开放。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+      ${q.imageKey ? `<div class="q-photo mine-q-photo" data-q-image="${esc(q.imageKey)}"></div>` : ''}
+      <h3 class="mine-q-stem">${esc(q.stem)}</h3>
+      <div class="mine-q-options">${q.options.map((o, i) => `<div class="mine-opt ${answerLetters(q).split('、').includes(LETTERS[i]) ? 'is-correct' : ''}"><b>${LETTERS[i]}</b><span>${esc(o)}</span></div>`).join('')}</div>
+      <details class="mine-detail"><summary>看答案与解析（${esc(answerLetters(q))}）</summary>
+        <div class="mine-detail-body">${q.explanation ? `<p><b>解析：</b>${esc(q.explanation)}</p>` : '<p class="muted">未填写解析</p>'}${q.basis ? `<p><b>依据：</b>${esc(q.basis)}</p>` : ''}</div>
+      </details>
+    </article>`).join('');
+    return `<div class="page hub-page mine-page">
+      ${U.pageHead({ eyebrow: '刷题 · 我的题库', title: '我的题库', desc: '拍照/选图 + 手动编辑的题目都集中在这里；可以随时编辑、删除，也可以直接用“我的题库”开始练习。', actions: `<a class="btn btn-primary btn-sm" href="#/practice?tab=upload">${U.icon('plus')} 上传题目</a><a class="btn btn-secondary btn-sm" href="#/practice">${U.icon('arrow-left')} 返回刷题</a>` })}
+      <div class="mine-summary card">
+        <div><b>共 ${list.length} 道题</b><span>${list.length ? '照片仅保存在本机浏览器（不上传服务器）；题目文字会随导出备份 / 同步码一起保存。' : '还没有自己的题目；拍一张题目照片，或手动录入一道题。'}</span></div>
+        <div class="mine-summary-actions">
+          ${list.length ? `<button type="button" class="btn btn-primary" data-mine-start>${U.icon('quiz')} 开始练我的题库（${list.length} 题）</button>` : ''}
+          <a class="btn btn-secondary" href="#/practice?tab=practice">去自由刷题</a>
+        </div>
+      </div>
+      ${list.length ? `<div class="mine-list">${cards}</div>` : `<div class="card mine-empty"><span class="placeholder-ico">库</span><h2 class="card-title">我的题库还是空的</h2><p class="card-sub">支持“拍照/选图 → 手动填写题干、选项、答案与解析 → 存进题库”。当前不做 OCR 自动识别，文字由你核对填写；拍好的题目图片会显示在题干上方。</p><div class="placeholder-actions"><a class="btn btn-primary" href="#/practice?tab=upload">${U.icon('plus')} 上传第一道题</a></div></div>`}
+      <div class="hub-tip">${U.icon('info')} 我的题库题目会同时进入“自由刷题”的客观题池（按学科 / 题型抽取）；模考套卷仍使用内置仿真卷，不混入自传题。错题也会自动进错题本。</div>
+      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 我的题库</span><span>题目文字随备份/同步码；照片仅本机保存。</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
   }
   function uploadHTML() {
-    return `<div class="page hub-page">
-      ${U.pageHead({ eyebrow: '刷题 · 上传题目', title: '上传题目', desc: '计划：拍照/选图 → 手动核对与编辑 → 存入我的题库；按你的顺序放在第三批实现。', actions: `<a class="btn btn-secondary btn-sm" href="#/practice">${U.icon('arrow-left')} 返回刷题</a>` })}
-      <div class="study-placeholder card">
-        <span class="placeholder-ico">上</span>
-        <h2 class="card-title">上传题目 · 第三批开放</h2>
-        <p class="card-sub">当前批次先把模块入口和“我的题库”位置留好。第三批会提供：拍照/相册选图、题干与选项手动编辑、答案与解析、学科/章节标注、保存后进入“我的题库”，并可在刷题练习中抽取。</p>
-        <div class="upload-steps">
-          <div><b>01</b> 拍照或选图（原图仅保存在本机）</div>
-          <div><b>02</b> 手动填写/核对题干、选项、答案与解析</div>
-          <div><b>03</b> 存进“我的题库”，按学科章节管理</div>
+    const existing = pv.upload && pv.upload.editId ? S.customQuestionsList().find((q) => q.id === pv.upload.editId) : null;
+    const e = existing || null;
+    const u = pv.upload || {};
+    const opts = [0, 1, 2, 3].map((i) => e?.options?.[i] || '');
+    const ans = new Set(e ? (Array.isArray(e.answer) ? e.answer.map(Number) : [Number(e.answer)]) : []);
+    return `<div class="page hub-page upload-page">
+      ${U.pageHead({ eyebrow: '刷题 · 上传题目', title: e ? '编辑题目' : '上传题目', desc: '拍照/选图 → 手动填写题干、选项、答案与解析 → 存入我的题库；保存后可直接练习。照片仅保存在本机浏览器。', actions: `<a class="btn btn-secondary btn-sm" href="#/practice?tab=mine">${U.icon('arrow-left')} 我的题库</a>` })}
+      <form class="upload-form card" data-upload-form autocomplete="off">
+        <div class="upload-photo-row">
+          <div class="upload-photo-box" data-q-preview>
+            ${u.imageKey && !u.removed ? `<div class="q-photo" data-q-image="${esc(u.imageKey)}"></div>` : `<span class="upload-photo-empty">${U.icon('camera')} 还没有题目照片<br><small>可只录入文字，不拍照</small></span>`}
+          </div>
+          <div class="upload-photo-actions">
+            <label class="btn btn-primary" for="qPhotoFile">${U.icon('camera')} 拍照 / 选择图片</label>
+            <input id="qPhotoFile" class="sr-only" type="file" accept="image/*" capture="environment" data-q-file>
+            <button type="button" class="btn btn-secondary" data-q-remove-photo ${u.imageKey && !u.removed ? '' : 'hidden'}>${U.icon('trash')} 移除照片</button>
+            <span class="upload-note">选图后会自动压缩并显示在上方；图片只存本机。</span>
+          </div>
         </div>
-        <div class="placeholder-actions">
-          <a class="btn btn-secondary" href="#/practice?tab=practice">先去刷题练习</a>
-          <a class="btn btn-ghost" href="#/practice?tab=mine">看我的题库</a>
+        <div class="upload-grid">
+          <div class="field"><label class="field-label" for="qSubject">学科 <em>*</em></label><select id="qSubject" class="select" data-q-subject>${D.subjects.map((s) => `<option value="${esc(s.id)}" ${(e ? e.subject : 'criminal') === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
+          <div class="field"><label class="field-label" for="qType">题型 <em>*</em></label><select id="qType" class="select" data-q-type><option value="single" ${(!e || e.type === 'single') ? 'selected' : ''}>单选题</option><option value="multi" ${e && e.type === 'multi' ? 'selected' : ''}>多选题</option></select></div>
         </div>
-      </div>
-      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 上传题目</span><span>先手动编辑，OCR/AI 自动识别后续再加。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+        <div class="field"><label class="field-label" for="qStem">题干 <em>*</em></label><textarea id="qStem" class="textarea" rows="3" maxlength="600" data-q-stem placeholder="输入或粘贴题干；拍照的题目请对照图片把题干打出来">${esc(e ? e.stem : '')}</textarea></div>
+        <div class="field"><label class="field-label">选项 <em>*</em><small>四个选项都要填；正确答案在下方勾选</small></label>
+          <div class="upload-opts">${[0, 1, 2, 3].map((i) => `<div class="upload-opt-row"><span class="upload-opt-letter">${LETTERS[i]}</span><input class="input" type="text" maxlength="200" data-q-opt="${i}" placeholder="选项 ${LETTERS[i]} 内容" value="${esc(opts[i])}"></div>`).join('')}</div>
+        </div>
+        <div class="field"><label class="field-label">正确答案 <em>*</em><small>单选勾 1 个；多选可勾多个</small></label>
+          <div class="upload-ans-row">${[0, 1, 2, 3].map((i) => `<label class="upload-ans-chip"><input type="checkbox" data-q-ans="${i}" ${ans.has(i) ? 'checked' : ''}><span>${LETTERS[i]}</span></label>`).join('')}</div>
+        </div>
+        <div class="field"><label class="field-label" for="qExplain">解析（选填）</label><textarea id="qExplain" class="textarea" rows="3" maxlength="1000" data-q-explain placeholder="为什么选它、其他选项错在哪">${esc(e ? e.explanation : '')}</textarea></div>
+        <div class="field"><label class="field-label" for="qBasis">依据 / 出处（选填）</label><input id="qBasis" class="input" type="text" maxlength="160" data-q-basis placeholder="如：《刑法》第 20 条；或课程讲义第 3 讲" value="${esc(e ? e.basis : '')}"></div>
+        <div class="upload-form-actions">
+          <button type="button" class="btn btn-ghost" data-q-cancel>取消</button>
+          <button type="submit" class="btn btn-primary btn-lg" data-q-save>${U.icon('check')} ${e ? '保存修改' : '保存到我的题库'}</button>
+        </div>
+        <div class="anno-hint">${U.icon('info')} 当前为“拍照 + 手动编辑”，不做 OCR/AI 自动识别；图片压缩后存在本机，题目文字进入题库与备份。保存后可在“我的题库”直接练习，也会进入自由刷题客观题池。</div>
+      </form>
+      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 上传题目</span><span>照片仅保存在本机；题目文字随导出/同步码。</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
+  }
+  function startMinePractice() {
+    const list = S.customQuestionsList();
+    if (!list.length) { U.toast('我的题库还是空的', 'info'); return; }
+    const s = createSessionFromIds(list.map((q) => q.id), { subject: 'all', qtype: 'objective', count: list.length });
+    if (!s) { U.toast('题目加载失败', 'err'); return; }
+    pv.session = s;
+    pv.current = blankCurrent();
+    pv.tab = 'practice';
+    draw();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function bindMine() {
+    rootEl.querySelector('[data-mine-start]')?.addEventListener('click', startMinePractice);
+    rootEl.querySelectorAll('[data-mine-del]').forEach((btn) => btn.addEventListener('click', () => {
+      const q = S.customQuestionsList().find((x) => x.id === btn.dataset.mineDel);
+      if (!q) return;
+      U.confirm({
+        title: '删除这道题？', message: `将删除“${q.stem.length > 26 ? `${q.stem.slice(0, 26)}…` : q.stem}”及其作答记录、错题记录${q.imageKey ? '与本机照片' : ''}；此操作不可撤销。`, confirmText: '删除题目', danger: true,
+        onConfirm() {
+          if (q.imageKey && F.media) F.media.del(q.imageKey).catch(() => {});
+          S.deleteCustomQuestion(q.id);
+          if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+          rootEl.innerHTML = mineHTML();
+          bindMine();
+          hydrateQuestionImages(rootEl);
+          U.toast('题目已删除', 'info');
+        }
+      });
+    }));
+    hydrateQuestionImages(rootEl);
+  }
+  function bindUpload() {
+    const form = rootEl.querySelector('[data-upload-form]');
+    if (!form) return;
+    const preview = rootEl.querySelector('[data-q-preview]');
+    const removeBtn = rootEl.querySelector('[data-q-remove-photo]');
+    const fileInput = rootEl.querySelector('[data-q-file]');
+    const setPreview = () => {
+      if (pv.upload.imageData) {
+        preview.innerHTML = `<img src="${pv.upload.imageData}" alt="题目照片预览">`;
+        if (removeBtn) removeBtn.hidden = false;
+      } else if (pv.upload.imageKey && !pv.upload.removed) {
+        preview.innerHTML = `<div class="q-photo" data-q-image="${esc(pv.upload.imageKey)}"></div>`;
+        if (removeBtn) removeBtn.hidden = false;
+        hydrateQuestionImages(preview);
+      } else {
+        preview.innerHTML = `<span class="upload-photo-empty">${U.icon('camera')} 还没有题目照片<br><small>可只录入文字，不拍照</small></span>`;
+        if (removeBtn) removeBtn.hidden = true;
+      }
+    };
+    fileInput?.addEventListener('change', async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type || '')) { U.toast('请选择图片文件', 'err'); fileInput.value = ''; return; }
+      U.toast('正在压缩图片…', 'info');
+      try {
+        const dataUrl = await F.media.compress(file, 1280, 0.82);
+        pv.upload.imageData = dataUrl;
+        pv.upload.imageKey = `qimg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
+        pv.upload.removed = false;
+        pv.upload.newImage = true;
+        setPreview();
+        U.toast('图片已就绪，记得填写题目文字');
+      } catch (e) {
+        U.toast(e.message || '图片处理失败，请换一张', 'err');
+      }
+      fileInput.value = '';
+    });
+    removeBtn?.addEventListener('click', () => {
+      if (pv.upload.imageKey) pv.upload.removed = true;
+      pv.upload.imageData = '';
+      pv.upload.imageKey = '';
+      pv.upload.newImage = false;
+      setPreview();
+    });
+    rootEl.querySelector('[data-q-cancel]')?.addEventListener('click', () => { location.hash = '#/practice?tab=mine'; });
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+      const subject = rootEl.querySelector('[data-q-subject]')?.value || '';
+      const type = rootEl.querySelector('[data-q-type]')?.value === 'multi' ? 'multi' : 'single';
+      const stem = (rootEl.querySelector('[data-q-stem]')?.value || '').trim();
+      const options = [0, 1, 2, 3].map((i) => (rootEl.querySelector(`[data-q-opt="${i}"]`)?.value || '').trim());
+      const ans = [0, 1, 2, 3].filter((i) => rootEl.querySelector(`[data-q-ans="${i}"]`)?.checked);
+      const explanation = (rootEl.querySelector('[data-q-explain]')?.value || '').trim();
+      const basis = (rootEl.querySelector('[data-q-basis]')?.value || '').trim();
+      if (stem.length < 2) { U.toast('请填写题干', 'err'); rootEl.querySelector('[data-q-stem]')?.focus(); return; }
+      if (options.some((o) => !o)) { U.toast('四个选项都要填写完整', 'err'); const idx = options.findIndex((o) => !o); rootEl.querySelector(`[data-q-opt="${idx}"]`)?.focus(); return; }
+      if (!ans.length) { U.toast('请勾选正确答案', 'err'); return; }
+      if (type === 'single' && ans.length !== 1) { U.toast('单选题只能勾 1 个正确答案；多选请把题型改成“多选题”', 'err'); return; }
+      if (type === 'multi' && ans.length < 1) { U.toast('多选题至少勾 1 个正确答案', 'err'); return; }
+      const editId = pv.upload.editId;
+      const old = editId ? S.customQuestionsList().find((q) => q.id === editId) : null;
+      const oldKey = old ? old.imageKey || '' : '';
+      let nextKey = '';
+      if (pv.upload.imageData) nextKey = pv.upload.imageKey || `qimg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;
+      else if (oldKey && !pv.upload.removed) nextKey = oldKey;
+      const payload = { subject, type, stem, options, answer: type === 'multi' ? ans.sort((a, b) => a - b) : ans[0], explanation, basis, imageKey: nextKey, difficulty: '自编' };
+      const saved = editId ? S.updateCustomQuestion(editId, payload) : S.addCustomQuestion(payload);
+      if (!saved) { U.toast('保存失败，请检查内容后重试', 'err'); return; }
+      // 图片写入/清理（IndexedDB）；失败时退回纯文字题
+      let imageFailed = false;
+      try {
+        if (pv.upload.imageData) await F.media.put(nextKey, pv.upload.imageData);
+        if (oldKey && oldKey !== nextKey && F.media) F.media.del(oldKey).catch(() => {});
+      } catch (e) {
+        imageFailed = true;
+        if (nextKey) S.updateCustomQuestion(saved.id, { imageKey: '' });
+      }
+      pv.upload = { editId: '', imageKey: '', imageData: '', removed: false, newImage: false };
+      if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+      U.toast(imageFailed ? '题目文字已保存；图片未能存入本机，请稍后重试' : (editId ? '题目已更新' : '已存入我的题库；可编辑、删除或开始练习'));
+      location.hash = '#/practice?tab=mine';
+    });
   }
 
   /* ────────── 模考题库（默认页） ────────── */
@@ -16695,6 +17788,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           ${topic ? `<span class="q-topic">${U.icon('target')} ${esc(topic.title)}</span>` : ''}
         </div>
         <h2 class="q-stem">${esc(q.stem)}</h2>
+        ${q.imageKey ? `<div class="q-photo" data-q-image="${esc(q.imageKey)}"></div>` : ''}
         ${body}
         <div class="q-actions">${actions}</div>
       </article>
@@ -17106,6 +18200,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       body.innerHTML = mockHTML();
       bindMock();
     }
+    hydrateQuestionImages(body);
     setPageLabel();
   }
   function draw() {
@@ -17137,7 +18232,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (q.tab === 'mine' || q.tab === 'upload') {
       pv.session = null;
       pv.current = null;
-      rootEl.innerHTML = q.tab === 'mine' ? mineHTML() : uploadHTML();
+      pv.tab = q.tab;
+      if (q.tab === 'mine') {
+        pv.upload = { editId: '', imageKey: '', imageData: '', removed: false, newImage: false };
+        rootEl.innerHTML = mineHTML();
+        bindMine();
+      } else {
+        const editId = q.id || '';
+        const ex = editId ? S.customQuestionsList().find((x) => x.id === editId) : null;
+        if (pv.upload.editId !== editId) {
+          pv.upload = { editId, imageKey: ex ? ex.imageKey || '' : '', imageData: '', removed: false, newImage: false };
+        }
+        rootEl.innerHTML = uploadHTML();
+        bindUpload();
+        hydrateQuestionImages(rootEl);
+      }
       if (F.app && F.app.setPage) F.app.setPage({ group: '刷题', label: q.tab === 'mine' ? '我的题库' : '上传题目' });
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
@@ -17173,6 +18282,476 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
 </script>
   <script>
+/* ── inlined: assets/js/views/recite.js ── */
+/* 法研 · 短句背诵：今日背诵 / 复习 / 背诵本（记忆曲线 1/3/7/14/30/60 天，连续 5 次记住=完全记熟） */
+(function () {
+  const F = (window.FAYAN = window.FAYAN || {});
+  const S = F.store;
+  const U = F.ui;
+  const D = F.DATA;
+  const NEW_GOAL = 10;
+
+  let rootEl = null;
+  let pv = { view: '', queue: [], revealed: false, extra: false, reviewTotal: 0, reviewDone: 0, bookFilter: 'all', bookSubject: 'all', bookQuery: '', bookLimit: 60 };
+
+  /* ────────── 短句库：从考点要点/易混自动拆 + 我的短句 ────────── */
+  function buildItems() {
+    const items = [];
+    // 我添加的短句排在最前：背诵本第一页可见，今日背诵也优先安排
+    (S.state.reciteCustom || []).forEach((c) => {
+      items.push({ id: c.id, kind: 'custom', custom: true, topicId: '', subject: 'custom', subjectName: '我添加的', front: c.front, answer: c.back, source: '背诵本 · 我添加的' });
+    });
+    (D.topics || []).forEach((t) => {
+      (t.keyPoints || []).forEach((kp, i) => {
+        if (!kp) return;
+        let front = `${t.title} · 要点 ${i + 1}`;
+        const m = String(kp).match(/^([^：:]{2,16})[：:]\s*\S/);
+        if (m) {
+          const label = m[1].replace(/^[（(]?[一二三四五六七八九十\d]+[）)、.．]?\s*/, '').trim();
+          if (label && label.length <= 14) front = `${t.title} · ${label}`;
+        }
+        items.push({ id: `rc-b-${t.id}-kp-${i}`, kind: 'point', topicId: t.id, subject: t.subject, subjectName: t.subjectName, front, answer: kp, source: t.title });
+      });
+      (t.pitfalls || []).forEach((p, i) => {
+        if (!p || !p.detail) return;
+        items.push({ id: `rc-b-${t.id}-pf-${i}`, kind: 'pitfall', topicId: t.id, subject: t.subject, subjectName: t.subjectName, front: `${t.title} · 易混：${p.title || '辨析'}`, answer: p.detail, source: t.title });
+      });
+    });
+    return items;
+  }
+  function computeStats(items = buildItems()) {
+    const prog = S.state.reciteProgress || {};
+    const today = S.todayStr();
+    let newCount = 0; let dueCount = 0; let learning = 0; let mastered = 0; let learnedToday = 0; let customCount = 0;
+    items.forEach((it) => {
+      if (it.custom) customCount += 1;
+      const p = prog[it.id];
+      if (!p) { newCount += 1; return; }
+      if (p.mastered) mastered += 1;
+      else {
+        learning += 1;
+        if (p.due && p.due <= today) dueCount += 1;
+      }
+      if (p.learnedAt === today) learnedToday += 1;
+    });
+    return { total: items.length, newCount, dueCount, learning, mastered, learnedToday, customCount, goal: NEW_GOAL };
+  }
+  function unlearnedSorted(items = buildItems()) {
+    const prog = S.state.reciteProgress || {};
+    const list = items.filter((it) => !prog[it.id]);
+    return [...list.filter((it) => it.custom), ...list.filter((it) => !it.custom)];
+  }
+  function dueItems(items = buildItems()) {
+    const prog = S.state.reciteProgress || {};
+    const today = S.todayStr();
+    return items.filter((it) => {
+      const p = prog[it.id];
+      return p && !p.mastered && p.due && p.due <= today;
+    }).sort((a, b) => String(prog[a.id].due).localeCompare(String(prog[b.id].due)));
+  }
+  function nextDueDate(items = buildItems()) {
+    const prog = S.state.reciteProgress || {};
+    const today = S.todayStr();
+    const dates = items.map((it) => prog[it.id]).filter((p) => p && p.learnedAt && !p.mastered && p.due && p.due > today).map((p) => p.due).sort();
+    return dates[0] || '';
+  }
+  function dateCN(d) {
+    const dt = S.parseDate(d);
+    return dt ? `${dt.getMonth() + 1} 月 ${dt.getDate()} 日` : '';
+  }
+  function statusOf(it) {
+    const p = (S.state.reciteProgress || {})[it.id];
+    if (!p) return { key: 'new', label: '新', cls: '' };
+    if (p.mastered) return { key: 'mastered', label: '已记熟', cls: 'is-mastered' };
+    const today = S.todayStr();
+    if (p.due && p.due <= today) return { key: 'due', label: '待复习', cls: 'is-due' };
+    return { key: 'learning', label: `下次 ${dateCN(p.due) || '待定'}`, cls: 'is-learning' };
+  }
+  function reciteTabs(active) {
+    return `<nav class="recite-tabs" aria-label="背诵子页">
+      <a class="recite-tab ${active === 'learn' ? 'is-active' : ''}" href="#/review?view=learn">${U.icon('book')} 今日背诵</a>
+      <a class="recite-tab ${active === 'reviewbook' ? 'is-active' : ''}" href="#/review?view=reviewbook">${U.icon('refresh')} 复习</a>
+      <a class="recite-tab ${active === 'book' ? 'is-active' : ''}" href="#/review?view=book">${U.icon('bookmark')} 背诵本</a>
+    </nav>`;
+  }
+  function backReview() {
+    return `<a class="btn btn-secondary btn-sm" href="#/review">${U.icon('arrow-left')} 返回背诵</a>`;
+  }
+
+  /* ────────── 今日背诵 ────────── */
+  function learnHTML() {
+    const items = buildItems();
+    const st = computeStats(items);
+    const today = S.todayStr();
+    const usedGoal = Math.min(st.goal, st.learnedToday);
+    const pct = Math.min(100, Math.round((st.learnedToday / st.goal) * 100));
+    let body = '';
+    let queue = pv.queue;
+    if (pv.view !== 'learn') { queue = []; pv.queue = queue; }
+    if (!queue.length && !pv.learnDone && st.learnedToday < st.goal) {
+      queue = unlearnedSorted(items).slice(0, 10).map((it) => it.id);
+      pv.queue = queue;
+    }
+    const cur = queue.length ? items.find((it) => it.id === queue[0]) : null;
+    if (cur) {
+      body = `<section class="recite-card card" data-recite-card>
+        <div class="recite-card-top">
+          <span class="subject-pill">${U.esc(cur.subjectName)}</span>
+          <span class="recite-source">${U.esc(cur.source)}</span>
+          <span class="recite-kind">${cur.kind === 'pitfall' ? '易混辨析' : cur.kind === 'custom' ? '我的短句' : '核心要点'}</span>
+        </div>
+        <div class="recite-front" data-hl="recite-front">${U.esc(cur.front)}</div>
+        ${pv.revealed
+          ? `<div class="recite-answer" data-recite-answer><div class="recite-answer-label">答案 / 要点</div><div class="recite-answer-text">${U.esc(cur.answer)}</div></div>
+             <div class="recite-rate-row">
+               <button type="button" class="btn btn-secondary btn-lg recite-again" data-recite-learn="0">${U.icon('refresh')} 还没记住<small>放到本轮最后再背</small></button>
+               <button type="button" class="btn btn-primary btn-lg recite-know" data-recite-learn="2">${U.icon('check')} 背会了<small>加入复习，明天再见</small></button>
+             </div>`
+          : `<button type="button" class="btn btn-primary btn-lg recite-reveal" data-recite-reveal>${U.icon('book')} 显示答案</button>
+             <div class="recite-hint">${U.icon('info')} 先在心里回想，再看答案；背会的会进入复习队列，按 1 / 3 / 7 / 14 / 30 / 60 天安排，连续记住 5 次即“完全记熟”。</div>`}
+      </section>`;
+    } else {
+      const remaining = unlearnedSorted(items).length;
+      const due = dueItems(items).length;
+      body = `<section class="card recite-done" data-recite-done>
+        <span class="recite-done-ico">${U.icon('sparkle')}</span>
+        <h2>${st.learnedToday >= st.goal ? '今天的新学完成了' : (remaining ? '这一轮背完了' : '所有短句都学过了')}</h2>
+        <p>今日已背 <b>${st.learnedToday}</b> 条${st.learnedToday >= st.goal ? `（目标 ${st.goal} 条）` : ''}；已记熟 <b>${st.mastered}</b> 条，待复习 <b>${due}</b> 条，还有 <b>${remaining}</b> 条新短句。</p>
+        <div class="recite-done-actions">
+          ${remaining ? `<button type="button" class="btn btn-primary" data-recite-more>${U.icon('plus')} 再背 10 个</button>` : ''}
+          <a class="btn btn-secondary" href="#/review?view=reviewbook">${U.icon('refresh')} 去复习${due ? `（${due}）` : ''}</a>
+          <a class="btn btn-ghost" href="#/review?view=book">看背诵本</a>
+        </div>
+      </section>`;
+    }
+    return `<div class="page recite-page">
+      ${U.pageHead({ eyebrow: '背诵 · 今日背诵', title: '今日背诵', desc: '短句新学：每次最多 10 条；先回想，再看答案。背会的进入复习队列，不熟的放到本轮最后再背。', actions: backReview() })}
+      ${reciteTabs('learn')}
+      <div class="recite-progress-row">
+        <div class="recite-progress-copy"><b>今日已背 ${st.learnedToday} / ${st.goal} 条</b><span>${queue.length ? `本轮队列还剩 ${queue.length} 条` : '本轮已结束'} · 新短句剩 ${st.newCount} 条</span></div>
+        <div class="progress recite-progress"><span style="width:${pct}%"></span></div>
+      </div>
+      ${body}
+      <footer class="home-foot"><span>${U.icon('cards')} 法研 · 今日背诵</span><span>短句来自考点核心要点与易混辨析；可在背诵本自己添加。</span><span>背诵进度仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+
+  /* ────────── 复习 ────────── */
+  function reviewHTML() {
+    const items = buildItems();
+    const st = computeStats(items);
+    let queue = pv.queue;
+    const dueNow = dueItems(items);
+    if (pv.view !== 'reviewbook' && pv.view !== 'review') { queue = []; pv.queue = queue; }
+    if (!queue.length && dueNow.length) {
+      queue = dueNow.map((it) => it.id);
+      pv.queue = queue;
+      pv.reviewTotal = queue.length;
+      pv.reviewDone = 0;
+    }
+    const cur = queue.length ? items.find((it) => it.id === queue[0]) : null;
+    let body = '';
+    if (cur) {
+      const p = (S.state.reciteProgress || {})[cur.id] || {};
+      body = `<section class="recite-card card" data-recite-card>
+        <div class="recite-card-top">
+          <span class="subject-pill">${U.esc(cur.subjectName)}</span>
+          <span class="recite-source">${U.esc(cur.source)}</span>
+          <span class="recite-kind">${cur.kind === 'pitfall' ? '易混辨析' : cur.kind === 'custom' ? '我的短句' : '核心要点'}</span>
+          ${p.streak ? `<span class="recite-streak">连续记住 ${p.streak} / 5</span>` : ''}
+        </div>
+        <div class="recite-front" data-hl="recite-front">${U.esc(cur.front)}</div>
+        ${pv.revealed
+          ? `<div class="recite-answer" data-recite-answer><div class="recite-answer-label">答案 / 要点</div><div class="recite-answer-text">${U.esc(cur.answer)}</div></div>
+             <div class="recite-rate-row recite-rate-3">
+               <button type="button" class="btn btn-secondary btn-lg" data-recite-rate="0">${U.icon('x')} 忘记<small>明天再复习</small></button>
+               <button type="button" class="btn btn-secondary btn-lg" data-recite-rate="1">${U.icon('refresh')} 模糊<small>缩短间隔</small></button>
+               <button type="button" class="btn btn-primary btn-lg" data-recite-rate="2">${U.icon('check')} 记住<small>拉长间隔，连续 5 次记熟</small></button>
+             </div>`
+          : `<button type="button" class="btn btn-primary btn-lg recite-reveal" data-recite-reveal>${U.icon('book')} 显示答案</button>
+             <div class="recite-hint">${U.icon('info')} 先自己回想，再翻看要点；按真实情况评价“忘记 / 模糊 / 记住”，系统按记忆曲线安排下一次。</div>`}
+      </section>`;
+    } else if (pv.reviewTotal > 0) {
+      const next = nextDueDate(items);
+      const dueLeft = dueItems(items).length;
+      body = `<section class="card recite-done" data-recite-done>
+        <span class="recite-done-ico">${U.icon('sparkle')}</span>
+        <h2>本轮复习完成</h2>
+        <p>共复习 <b>${pv.reviewDone}</b> 条；已记熟 <b>${st.mastered}</b> 条，复习中 <b>${st.learning}</b> 条${dueLeft ? `，还有 <b>${dueLeft}</b> 条到期` : ''}。${next ? `下次到期：<b>${dateCN(next)}</b>。` : ''}</p>
+        <div class="recite-done-actions">
+          ${dueLeft ? `<button type="button" class="btn btn-primary" data-recite-review-again>${U.icon('refresh')} 继续复习</button>` : ''}
+          <a class="btn btn-secondary" href="#/review?view=learn">今日背诵</a>
+          <a class="btn btn-ghost" href="#/review?view=book">看背诵本</a>
+        </div>
+      </section>`;
+    } else {
+      const next = nextDueDate(items);
+      body = `<section class="card recite-done" data-recite-done>
+        <span class="recite-done-ico">${U.icon('check')}</span>
+        <h2>今天没有到期复习</h2>
+        <p>${next ? `下一次到期是 <b>${dateCN(next)}</b>。` : '先去今日背诵学几条新短句，背会的明天会出现在这里。'} 目前复习中 <b>${st.learning}</b> 条，已记熟 <b>${st.mastered}</b> 条。</p>
+        <div class="recite-done-actions">
+          <a class="btn btn-primary" href="#/review?view=learn">${U.icon('book')} 去今日背诵</a>
+          <a class="btn btn-secondary" href="#/review?view=book">看背诵本</a>
+        </div>
+      </section>`;
+    }
+    return `<div class="page recite-page">
+      ${U.pageHead({ eyebrow: '背诵 · 复习', title: '复习', desc: '按记忆曲线复习到期短句：忘记 → 明天重来；模糊 → 缩短间隔；记住 → 拉长间隔；连续记住 5 次即“完全记熟”。', actions: backReview() })}
+      ${reciteTabs('reviewbook')}
+      <div class="recite-progress-row">
+        <div class="recite-progress-copy"><b>${pv.reviewTotal ? `本轮已复习 ${pv.reviewDone} / ${pv.reviewTotal} 条` : `今日待复习 ${dueNow.length} 条`}</b><span>复习中 ${st.learning} 条 · 已记熟 ${st.mastered} 条 · 待到期 ${st.dueCount} 条</span></div>
+        <div class="progress recite-progress"><span style="width:${pv.reviewTotal ? Math.round((pv.reviewDone / pv.reviewTotal) * 100) : 0}%"></span></div>
+      </div>
+      ${body}
+      <footer class="home-foot"><span>${U.icon('refresh')} 法研 · 复习</span><span>记忆曲线：1 / 3 / 7 / 14 / 30 / 60 天；连续记住 5 次 = 完全记熟。</span><span>背诵进度仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+
+  /* ────────── 背诵本 ────────── */
+  function bookFiltered(items) {
+    const prog = S.state.reciteProgress || {};
+    const today = S.todayStr();
+    let list = items.slice();
+    if (pv.bookFilter === 'custom') list = list.filter((it) => it.custom);
+    else if (pv.bookFilter === 'new') list = list.filter((it) => !prog[it.id]);
+    else if (pv.bookFilter === 'learning') list = list.filter((it) => { const p = prog[it.id]; return p && !p.mastered; });
+    else if (pv.bookFilter === 'mastered') list = list.filter((it) => prog[it.id]?.mastered);
+    else if (pv.bookFilter === 'due') list = list.filter((it) => { const p = prog[it.id]; return p && !p.mastered && p.due && p.due <= today; });
+    if (pv.bookSubject !== 'all') list = list.filter((it) => it.subject === pv.bookSubject);
+    const q = (pv.bookQuery || '').trim().toLowerCase();
+    if (q) list = list.filter((it) => `${it.front} ${it.answer} ${it.source} ${it.subjectName}`.toLowerCase().includes(q));
+    return list;
+  }
+  function bookHTML() {
+    const items = buildItems();
+    const st = computeStats(items);
+    const list = bookFiltered(items);
+    const shown = list.slice(0, pv.bookLimit);
+    const subjects = [];
+    items.forEach((it) => { if (!subjects.some((s) => s.id === it.subject)) subjects.push({ id: it.subject, name: it.subjectName }); });
+    const prog = S.state.reciteProgress || {};
+    const rows = shown.map((it) => {
+      const p = prog[it.id] || null;
+      const stt = statusOf(it);
+      return `<div class="book-item ${stt.cls}" data-book-item="${U.esc(it.id)}">
+        <div class="book-main">
+          <div class="book-front"><span class="book-front-label">问</span><span>${U.esc(it.front)}</span></div>
+          <div class="book-back"><span class="book-back-label">答</span><span>${U.esc(it.answer)}</span></div>
+          <div class="book-meta"><span class="book-source">${U.esc(it.source)}</span><span class="book-status">${U.esc(stt.label)}</span>${p && p.lapses ? `<span>忘记 ${p.lapses} 次</span>` : ''}${it.custom ? '<span class="tag is-gold">我添加的</span>' : ''}</div>
+        </div>
+        <div class="book-actions">
+          ${it.custom ? `<button type="button" class="task-mini" data-book-edit="${U.esc(it.id)}" title="编辑短句" aria-label="编辑短句">${U.icon('edit')}</button><button type="button" class="task-mini" data-book-del="${U.esc(it.id)}" title="删除短句" aria-label="删除短句">${U.icon('trash')}</button>` : ''}
+          ${p && !p.mastered ? `<button type="button" class="btn btn-ghost btn-xs" data-book-master="${U.esc(it.id)}">标为记熟</button>` : ''}
+          ${p ? `<button type="button" class="btn btn-ghost btn-xs" data-book-reset="${U.esc(it.id)}">重置</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    const filterDefs = [['all', '全部', st.total], ['new', '新', st.newCount], ['learning', '复习中', st.learning], ['due', '待复习', st.dueCount], ['mastered', '已记熟', st.mastered], ['custom', '我添加的', st.customCount]];
+    return `<div class="page recite-page">
+      ${U.pageHead({ eyebrow: '背诵 · 背诵本', title: '背诵本', desc: '所有短句都在这里：新短句、复习中、已记熟；可自己添加短句、编辑或删除；也可把某条标为记熟或重置。', actions: `<button type="button" class="btn btn-primary btn-sm" data-book-add>${U.icon('plus')} 添加短句</button><a class="btn btn-secondary btn-sm" href="#/review">${U.icon('arrow-left')} 返回背诵</a>` })}
+      ${reciteTabs('book')}
+      <div class="recite-progress-row book-summary">
+        <div class="recite-progress-copy"><b>全部 ${st.total} 条 · 新 ${st.newCount} · 复习中 ${st.learning} · 已记熟 ${st.mastered}</b><span>我添加的 ${st.customCount} 条；${st.dueCount ? `今天有 ${st.dueCount} 条待复习` : '今天没有到期复习'}</span></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-book-reset-all>${U.icon('refresh')} 重置背诵进度</button>
+      </div>
+      <div class="book-toolbar card">
+        <div class="book-filters">
+          ${filterDefs.map(([k, n, c]) => `<button type="button" class="book-filter ${pv.bookFilter === k ? 'is-active' : ''}" data-book-filter="${k}">${n}<small>${c}</small></button>`).join('')}
+        </div>
+        <div class="book-search-row">
+          <input class="input" type="search" data-book-query placeholder="搜索短句 / 答案 / 考点…" value="${U.esc(pv.bookQuery)}" aria-label="搜索短句">
+          <select class="select" data-book-subject aria-label="按学科筛选">
+            <option value="all">全部学科</option>
+            ${subjects.map((s) => `<option value="${U.esc(s.id)}" ${pv.bookSubject === s.id ? 'selected' : ''}>${U.esc(s.name)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      ${list.length
+        ? `<div class="book-list">${rows}</div>
+           <div class="book-more-row">${list.length > shown.length
+             ? `<button type="button" class="btn btn-secondary" data-book-more>显示更多（还有 ${list.length - shown.length} 条）</button>`
+             : `<span class="book-all-shown">已显示全部 ${list.length} 条</span>`}</div>`
+        : `<div class="card book-empty">${U.icon('info')} 没有符合条件的短句。可以切换筛选 / 清空搜索，或点右上角“添加短句”自己写一条。</div>`}
+      <footer class="home-foot"><span>${U.icon('bookmark')} 法研 · 背诵本</span><span>短句含全部考点核心要点 / 易混辨析 + 我添加的；可以随时重背。</span><span>背诵进度仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+
+  /* ────────── 弹层：添加 / 编辑短句 ────────── */
+  function openBookForm(container, existing = null) {
+    const e = existing || null;
+    U.openModal({
+      label: e ? '编辑短句' : '添加短句',
+      className: 'modal-recite-form',
+      html: `<div class="modal-head">
+          <div><h2>${e ? '编辑我的短句' : '添加一条短句'}</h2><p>正面写问题 / 提示，背面写答案 / 要点；保存后会出现在“今日背诵”和“背诵本”。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body task-form-body">
+          <label class="anno-label" for="rcFront">正面（问题 / 提示）<em>*</em></label>
+          <textarea id="rcFront" class="textarea" rows="2" maxlength="160" data-recite-front placeholder="例如：正当防卫的起因条件是什么？">${U.esc(e ? e.front : '')}</textarea>
+          <label class="anno-label" for="rcBack">背面（答案 / 要点）<em>*</em></label>
+          <textarea id="rcBack" class="textarea" rows="4" maxlength="400" data-recite-back placeholder="例如：必须存在现实的不法侵害……">${U.esc(e ? e.back : '')}</textarea>
+          <div class="anno-hint">${U.icon('info')} 自己添加的短句会优先排进“今日背诵”；之后同样按记忆曲线进入复习。</div>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('edit')} 我的短句</span>
+          <div class="onb-actions"><button type="button" class="btn btn-ghost" data-close>取消</button><button type="button" class="btn btn-primary" data-recite-save>${U.icon('check')} 保存短句</button></div>
+        </div>`,
+      initialFocus: '[data-recite-front]',
+      onMount(el, close) {
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+        const save = () => {
+          const front = (el.querySelector('[data-recite-front]')?.value || '').trim();
+          const back = (el.querySelector('[data-recite-back]')?.value || '').trim();
+          if (!front || !back) { U.toast('正面和背面都要写', 'err'); el.querySelector(front ? '[data-recite-back]' : '[data-recite-front]')?.focus(); return; }
+          if (e) { if (!S.updateReciteCustom(e.id, front, back)) { U.toast('保存失败', 'err'); return; } } else {
+            if (!S.addReciteCustom(front, back)) { U.toast('保存失败', 'err'); return; }
+          }
+          close();
+          if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+          render(container, 'book');
+          U.toast(e ? '短句已更新' : '已添加短句；会出现在今日背诵与背诵本');
+        };
+        el.querySelector('[data-recite-save]')?.addEventListener('click', save);
+      }
+    });
+  }
+
+  /* ────────── 渲染与事件 ────────── */
+  function render(container, view) {
+    rootEl = container;
+    const v = ['learn', 'reviewbook', 'review', 'book'].includes(view) ? view : 'learn';
+    if (pv.view !== v) {
+      pv.view = v;
+      pv.queue = [];
+      pv.revealed = false;
+      pv.reviewTotal = 0;
+      pv.reviewDone = 0;
+      pv.bookLimit = 60;
+    }
+    draw();
+    if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: v === 'learn' ? '今日背诵' : v === 'book' ? '背诵本' : '复习' });
+  }
+
+  function draw() {
+    if (!rootEl) return;
+    const v = pv.view;
+    rootEl.innerHTML = v === 'learn' ? learnHTML() : v === 'book' ? bookHTML() : reviewHTML();
+    bind();
+  }
+
+  function bind() {
+    const q = (sel) => rootEl.querySelector(sel);
+    if (pv.view === 'learn') {
+      q('[data-recite-reveal]')?.addEventListener('click', () => { pv.revealed = true; draw(); });
+      rootEl.querySelectorAll('[data-recite-learn]').forEach((b) => b.addEventListener('click', () => {
+        const id = pv.queue[0];
+        if (!id) return;
+        const rate = Number(b.dataset.reciteLearn);
+        if (rate === 2) {
+          S.reciteLearn(id);
+          pv.queue.shift();
+          pv.revealed = false;
+          draw();
+          U.toast('已背会，加入复习：明天再见');
+        } else {
+          pv.queue.push(pv.queue.shift());
+          pv.revealed = false;
+          draw();
+          U.toast('已放到本轮最后，稍后再背');
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }));
+      q('[data-recite-more]')?.addEventListener('click', () => {
+        const items = buildItems();
+        pv.queue = unlearnedSorted(items).slice(0, 10).map((it) => it.id);
+        pv.extra = true;
+        pv.revealed = false;
+        pv.learnDone = false;
+        draw();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    } else if (pv.view === 'reviewbook' || pv.view === 'review') {
+      q('[data-recite-reveal]')?.addEventListener('click', () => { pv.revealed = true; draw(); });
+      rootEl.querySelectorAll('[data-recite-rate]').forEach((b) => b.addEventListener('click', () => {
+        const id = pv.queue[0];
+        if (!id) return;
+        const res = S.reciteRate(id, Number(b.dataset.reciteRate));
+        pv.queue.shift();
+        pv.reviewDone += 1;
+        pv.revealed = false;
+        draw();
+        if (res && res.mastered) U.toast('连续记住 5 次，已完全记熟；移出复习');
+        else if (res && res.due) U.toast(`已记录，下次复习：${dateCN(res.due)}`);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }));
+      q('[data-recite-review-again]')?.addEventListener('click', () => {
+        const dueNow = dueItems(buildItems());
+        pv.queue = dueNow.map((it) => it.id);
+        pv.reviewTotal = pv.queue.length;
+        pv.reviewDone = 0;
+        pv.revealed = false;
+        draw();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    } else if (pv.view === 'book') {
+      rootEl.querySelectorAll('[data-book-filter]').forEach((b) => b.addEventListener('click', () => {
+        pv.bookFilter = b.dataset.bookFilter;
+        pv.bookLimit = 60;
+        draw();
+      }));
+      q('[data-book-subject]')?.addEventListener('change', (e) => { pv.bookSubject = e.target.value || 'all'; pv.bookLimit = 60; draw(); });
+      q('[data-book-query]')?.addEventListener('input', (e) => {
+        pv.bookQuery = e.target.value || '';
+        pv.bookLimit = 60;
+        draw();
+        const inp = rootEl.querySelector('[data-book-query]');
+        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      });
+      q('[data-book-more]')?.addEventListener('click', () => { pv.bookLimit += 60; draw(); });
+      q('[data-book-add]')?.addEventListener('click', () => openBookForm(rootEl, null));
+      rootEl.querySelectorAll('[data-book-edit]').forEach((b) => b.addEventListener('click', () => {
+        const item = buildItems().find((it) => it.id === b.dataset.bookEdit);
+        const raw = (S.state.reciteCustom || []).find((c) => c.id === b.dataset.bookEdit);
+        if (raw) openBookForm(rootEl, raw);
+      }));
+      rootEl.querySelectorAll('[data-book-del]').forEach((b) => b.addEventListener('click', () => {
+        const raw = (S.state.reciteCustom || []).find((c) => c.id === b.dataset.bookDel);
+        if (!raw) return;
+        U.confirm({
+          title: '删除这条短句？', message: `“${raw.front.length > 30 ? `${raw.front.slice(0, 30)}…` : raw.front}”会从背诵本与复习队列移除；此操作不可撤销。`, confirmText: '删除短句', danger: true,
+          onConfirm() { S.deleteReciteCustom(raw.id); draw(); if (F.app && F.app.refreshChrome) F.app.refreshChrome(); U.toast('短句已删除', 'info'); }
+        });
+      }));
+      rootEl.querySelectorAll('[data-book-master]').forEach((b) => b.addEventListener('click', () => {
+        S.reciteMarkMastered(b.dataset.bookMaster);
+        draw();
+        if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+        U.toast('已标为完全记熟，移出复习');
+      }));
+      rootEl.querySelectorAll('[data-book-reset]').forEach((b) => b.addEventListener('click', () => {
+        S.resetReciteItem(b.dataset.bookReset);
+        draw();
+        if (F.app && F.app.refreshChrome) F.app.refreshChrome();
+        U.toast('已重置为“新”，可重新背', 'info');
+      }));
+      q('[data-book-reset-all]')?.addEventListener('click', () => {
+        U.confirm({
+          title: '重置全部背诵进度？', message: '所有短句会回到“新”，复习记录与“已记熟”状态清空；你自己添加的短句会保留。此操作不可撤销。', confirmText: '重置进度', danger: true,
+          onConfirm() { S.resetReciteProgress(); draw(); if (F.app && F.app.refreshChrome) F.app.refreshChrome(); U.toast('背诵进度已重置', 'info'); }
+        });
+      });
+    }
+  }
+
+  F.recite = { buildItems, computeStats, dueItems, nextDueDate, NEW_GOAL };
+  F.views = F.views || {};
+  F.views.recite = { render };
+})(window);
+
+</script>
+<script>
 /* ── inlined: assets/js/views/review.js ── */
 /* 法研 · 背诵计划：抽背卡、记忆节奏、待背分布与口诀速记 */
 (function () {
@@ -17493,16 +19072,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const ctx = currentContext();
     const trial = !!(F.access && !F.access.isLicensed());
     const badge = trial ? '完整版' : '';
+    const rs = F.recite && F.recite.computeStats ? F.recite.computeStats() : { learnedToday: 0, goal: 10, dueCount: 0, total: 0, customCount: 0 };
     return `<div class="page hub-page">
-      ${U.pageHead({ eyebrow: '训练', title: '背诵', desc: '大知识点抽背 + 短句背诵；点大卡片进入。短句背诵与记忆曲线复习在后续批次开放。' })}
+      ${U.pageHead({ eyebrow: '训练', title: '背诵', desc: '大知识点抽背 + 短句背诵；点大卡片进入。短句按记忆曲线安排复习，背会的自动进入复习，连续记住 5 次即完全记熟。' })}
       <section class="hub-grid cols-3" aria-label="背诵功能">
-        ${hubTile({ icon: '背', tone: 'accent', title: '今日背诵', desc: '短句新学 · 像不背单词', meta: '后续批次', href: '#/review?view=learn', badge: '后续' })}
-        ${hubTile({ icon: '复', tone: 'blue', title: '复习', desc: '按记忆曲线到期复习', meta: '后续批次', href: '#/review?view=reviewbook', badge: '后续' })}
-        ${hubTile({ icon: '本', tone: 'green', title: '背诵本', desc: '全部短句 + 自己添加', meta: '后续批次', href: '#/review?view=book', badge: '后续' })}
+        ${hubTile({ icon: '背', tone: 'accent', title: '今日背诵', desc: '短句新学 · 背会进复习', meta: `今日已背 ${rs.learnedToday} / ${rs.goal} 条`, href: '#/review?view=learn', badge })}
+        ${hubTile({ icon: '复', tone: 'blue', title: '复习', desc: '按记忆曲线到期复习', meta: rs.dueCount ? `待复习 ${rs.dueCount} 条` : '今天已清空', href: '#/review?view=reviewbook', badge })}
+        ${hubTile({ icon: '本', tone: 'green', title: '背诵本', desc: '全部短句 + 自己添加', meta: `共 ${rs.total} 条 · 我添加 ${rs.customCount}`, href: '#/review?view=book', badge })}
         ${hubTile({ icon: '卡', tone: 'gold', title: '抽背卡', desc: '大知识点翻背 · 自评掌握', meta: `今日已背 ${ctx.doneRaw} / ${ctx.goal} 张`, href: '#/review?view=cards', badge })}
         ${hubTile({ icon: '诀', tone: 'plum', title: '口诀', desc: '高频口诀速记', meta: '点击进考点', href: '#/review?view=mnemonic', badge })}
       </section>
-      <div class="hub-tip">${U.icon('info')} 抽背卡适合“大知识点整块回忆”；短句背诵适合“细碎考点反复记”。两者分开，不混在一起。</div>
+      <div class="hub-tip">${U.icon('info')} 抽背卡适合“大知识点整块回忆”；短句背诵适合“细碎考点反复记”。两者分开，不混在一起；短句库来自核心要点与易混辨析，可在背诵本自己添加。</div>
       <footer class="home-foot"><span>${U.icon('cards')} 法研 · 背诵</span><span>复习间隔按真实感受动态调整；不要求一次背完。</span><span>学习数据仅保存在本机浏览器。</span></footer>
     </div>`;
   }
@@ -17557,7 +19137,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       return;
     }
     if (q.view === 'mnemonic') { renderMnemonic(container); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
-    if (q.view === 'learn' || q.view === 'reviewbook' || q.view === 'book') {
+    if (q.view === 'learn' || q.view === 'reviewbook' || q.view === 'review' || q.view === 'book') {
+      if (F.views.recite) {
+        F.views.recite.render(container, q.view);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
       container.innerHTML = placeholderHTML(q.view);
       if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: q.view === 'learn' ? '今日背诵' : q.view === 'book' ? '背诵本' : '复习' });
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -18163,7 +19748,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、规划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
     { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
     { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑选中文字直接划重点；手机可长按选字，再点系统菜单的“复制/拷贝”，就会弹出划重点/笔记面板（系统菜单盖不住，只能借它触发）；也可点“划重点 / 笔记”后轻点句子。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
-    { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目。背诵：抽背卡保留大知识点翻背；短句背诵与记忆曲线复习在后续批次加入。' },
+    { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目（拍照 + 手动编辑）。背诵：抽背卡保留大知识点翻背；短句背诵按记忆曲线安排今日背诵 / 复习 / 背诵本。' },
     { icon: '数', eyebrow: '05 / 05', title: '数据在你手里', text: '学习记录保存在本机浏览器，关闭重开不清零，每个买家互不影响。换设备用“我的 → 跨设备同步码”手动搬家；右上角“?”随时再看这份帮助。' }
   ];
 
@@ -18250,7 +19835,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <div><b>学习台</b><span>今日任务、学习进度、每日打卡、继续学习；顶部是倒计时与阶段</span></div>
               <div><b>知识库</b><span>考点精讲、知识图谱、收藏夹、笔记与划线、资料库（法条/案例/模板）、添加知识点</span></div>
               <div><b>刷题</b><span>刷题练习、模考套卷、错题本、我的题库、上传题目</span></div>
-              <div><b>背诵</b><span>抽背卡（大知识点翻背）、背诵/复习/背诵本（短句记忆曲线，后续批次）、口诀</span></div>
+              <div><b>背诵</b><span>抽背卡（大知识点翻背）、今日背诵 / 复习 / 背诵本（短句记忆曲线）、口诀</span></div>
               <div><b>规划</b><span>考情档案、阶段计划、择校参考；本周计划在“学习台 → 今日任务”下方</span></div>
               <div><b>我的</b><span>完整版授权、跨设备同步码、学习数据与备份、教程与帮助、偏好设置</span></div>
             </div>
@@ -18292,9 +19877,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <h3>${U.icon('cards')} 背诵与刷题</h3>
             <ul>
               <li><b>抽背卡</b>：保留大知识点翻背；先自己复述，再翻看要点；生疏 1 天、模糊 3 天、记住 7 天起，逐步拉长。</li>
-              <li><b>短句背诵</b>：下一批加入“今日背诵 / 复习 / 背诵本”，像不背单词一样：背会进入复习，按记忆曲线直到完全记熟；背诵本可自己加短句。</li>
+              <li><b>短句背诵</b>：短句库来自各考点核心要点 + 易混辨析，每天最多新学 10 条；背会的进入复习，按 1 / 3 / 7 / 14 / 30 / 60 天安排；忘记 → 明天重来，模糊 → 缩短间隔，记住 → 拉长间隔；连续记住 5 次即“完全记熟”。背诵本可自己添加短句、编辑、删除、标为记熟或重置。</li>
               <li><b>刷题</b>：刷题练习可自选学科/题型/题量；模考 A/B/C；错题本可重练、可“已掌握移出”。</li>
-              <li><b>拍照上传题目</b>：当前批次先做入口，后续批次提供“拍照 + 手动编辑”入库；OCR/AI 再后面。</li>
+              <li><b>拍照上传题目</b>：拍照 / 选图后手动填写题干、四个选项、正确答案、解析与依据，保存到“我的题库”；可编辑、删除，也可直接从我的题库开始练习（照片仅存本机，题目文字随备份/同步码；暂不做 OCR 自动识别）。</li>
+              <li><b>上传笔记 / 内置考点</b>：粘贴或上传 .txt/.md 笔记，按标题与要点自动拆成知识点草稿，核对后保存；内置考点可在详情页编辑或删除（隐藏），在“知识库 → 上传笔记 → 内置考点管理”可恢复默认。</li>
             </ul>
           </section>
           <section class="help-section" id="help-data">
@@ -18312,7 +19898,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
               <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
               <div><b>微信/手机里长按选字做不了笔记？</b><span>系统选字菜单是系统级浮层，网页盖不住，也去不掉。两种办法：① 长按选好字后，点系统菜单的“复制/拷贝”，就会弹出我们的划重点/笔记面板（文字也会复制）；② 点“划重点 / 笔记”轻点句子，不弹系统菜单。</span></div>
-              <div><b>为什么今天任务几项 / 题量不一样？</b><span>系统按你在“调整安排”里设置的每天分钟数、休息日、侧重点与模考日自动排：例如 30 分钟只排抽背 + 少量刷题，60 分钟加精读，90 分钟起加错题/笔记，150 分钟起精读 2 个考点；题量按分钟估算并取整到 5 的倍数。也可以自己删改或添加任务。</span></div>
+              <div><b>为什么今天任务几项 / 题量不一样？</b><span>系统按你在“调整安排”里输入的小时数、休息日、侧重点与自选模考日自动排：30 分钟（0.5 小时）只排抽背 + 少量刷题，1 小时加精读，1.5 小时起加错题，2 小时起加笔记，2.5 小时起精读 2 个考点；题量按分钟估算并取整到 5 的倍数。也可以自己删改或添加任务。</span></div>
               <div><b>本周计划和今日任务有什么区别？</b><span>今日任务是每天要做的（按每日安排生成）；本周计划是“本周要完成的任务”，按自然周保存，不固定每天科目，可自由添加/勾选/编辑，放在今日任务页下方。</span></div>
               <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
               <div><b>激活码能换设备吗？</b><span>可以，同一激活码可重新输入；手机和电脑都可激活，各自数据独立。</span></div>
@@ -18525,7 +20111,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       sidebar: `
         <div class="side-brand">
           <a class="brand" href="#/home" aria-label="法研 · 返回学习总览">
-            <span class="seal brand-seal" aria-hidden="true">法</span>
+            <span class="seal brand-seal" aria-hidden="true">研</span>
             <span class="brand-text">
               <span class="brand-name">法研</span>
               <span class="brand-sub">法学考研 · 知识体系</span>
@@ -18553,7 +20139,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       `,
       topbar: `
         <a class="topbar-brand" href="#/home" aria-label="法研首页">
-          <span class="seal seal-sm" aria-hidden="true">法</span><span>法研</span>
+          <span class="seal seal-sm" aria-hidden="true">研</span><span>法研</span>
         </a>
         <div class="topbar-context" aria-hidden="true">
           <span class="topbar-group" id="topGroup">学习</span>
@@ -18594,7 +20180,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const info = A.licenseInfo();
     const bar = document.getElementById('trialBar');
     const side = document.getElementById('sideLicense');
-    const wm = document.getElementById('buyerWatermark');
     if (bar) {
       bar.hidden = licensed;
       bar.innerHTML = licensed ? '' : A.trialBarHTML();
@@ -18603,10 +20188,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       side.innerHTML = licensed
         ? `<button type="button" class="side-license is-licensed" data-action="open-license">${U.icon('check')} 已授权 · ${U.esc(info.n)}</button>`
         : `<button type="button" class="side-license" data-action="open-license">${U.icon('lock')} 试看版 · 激活完整版</button>`;
-    }
-    if (wm) {
-      wm.hidden = !licensed;
-      wm.textContent = licensed ? `授权给 ${info.n} · 仅供本人使用` : '';
     }
     document.documentElement.dataset.license = licensed ? 'full' : 'trial';
   }
@@ -19117,7 +20698,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       initialFocus: '[data-track].is-active',
       html: `<div class="onb-aside">
           <a class="brand" href="#/home" aria-label="法研">
-            <span class="seal" aria-hidden="true">法</span>
+            <span class="seal" aria-hidden="true">研</span>
             <span class="brand-text"><span class="brand-name">法研</span><span class="brand-sub">法学考研 · 知识体系</span></span>
           </a>
           <div class="onb-quote-wrap">
