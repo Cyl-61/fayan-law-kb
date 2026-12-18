@@ -2413,11 +2413,366 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 </style>
   <style>
+/* ── inlined: assets/css/hub.css ── */
+/* 法研 v2 · 模块首页大卡片 / 学习台子页 / 知识库子页 / 我的 / 教程帮助 / 笔记划线 */
+
+/* ── 顶栏：帮助 + 我的 ── */
+.help-btn { font-size: 0; }
+.help-btn .icon { width: 19px; height: 19px; }
+.me-link { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink-2); font-size: 13.5px; text-decoration: none; transition: border-color .18s, color .18s; white-space: nowrap; }
+.me-link:hover, .me-link.is-active { border-color: color-mix(in srgb, var(--accent) 44%, var(--line)); color: var(--accent); }
+.me-avatar-sm { width: 27px; height: 27px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #2E4057; color: #F4E7C8; font-family: var(--font-serif); font-size: 13px; font-weight: 700; }
+.me-link.is-active .me-avatar-sm { background: var(--accent); color: #fff; }
+
+/* ── 模块大卡片首页 ── */
+.hub-page .page-head { margin-bottom: 22px; }
+.hub-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: center; margin-bottom: 20px; padding: 28px 32px; border-radius: 24px; border: 1px solid var(--line-soft); background: radial-gradient(120% 130% at 100% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 55%), linear-gradient(135deg, var(--card), color-mix(in srgb, var(--card) 78%, var(--accent-soft))); box-shadow: var(--shadow-sm); overflow: hidden; }
+.hub-hero::after { content: "法"; position: absolute; right: 36%; bottom: -70px; font-family: var(--font-serif); font-size: 240px; color: color-mix(in srgb, var(--accent) 5%, transparent); line-height: 1; pointer-events: none; }
+.hub-hero-main { position: relative; z-index: 1; min-width: 0; }
+.hub-hero .hero-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.hub-hero .hero-title { margin: 12px 0 0; font-family: var(--font-serif); font-size: clamp(34px, 4vw, 46px); font-weight: 700; line-height: 1.28; letter-spacing: -.01em; }
+.hub-hero .hero-lead { margin: 12px 0 0; max-width: 48ch; }
+.hub-hero .hero-actions { margin-top: 18px; }
+.hub-hero .hero-meta { margin-top: 14px; }
+.hub-hero-side { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.hub-hero-stat { padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--card) 86%, transparent); border: 1px solid var(--line-soft); backdrop-filter: blur(6px); }
+.hub-hero-stat span { display: block; font-size: 12.5px; color: var(--ink-3); letter-spacing: .04em; }
+.hub-hero-stat b { display: block; margin-top: 3px; font-family: var(--font-num); font-size: 30px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+.hub-hero-stat b i { font-style: normal; font-size: 14px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.hub-hero-stat small { display: block; margin-top: 5px; font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+.hub-grid { display: grid; gap: 16px; align-items: stretch; }
+.hub-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hub-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub-tile { position: relative; display: flex; flex-direction: column; min-height: 188px; padding: 22px 22px 16px; border-radius: 20px; border: 1px solid var(--line-soft); background: var(--card); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease); overflow: hidden; }
+.hub-tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--gold) 52%, var(--line)); box-shadow: var(--shadow-md); }
+.hub-tile-ico { width: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-serif); font-size: 23px; font-weight: 700; margin-bottom: 14px; }
+.hub-tile.tone-green .hub-tile-ico { background: var(--green-soft, #E9F0EA); color: var(--green, #4F7457); }
+.hub-tile.tone-blue .hub-tile-ico { background: var(--subj-soft, #E8EEF5); color: #355D88; }
+.hub-tile.tone-gold .hub-tile-ico { background: color-mix(in srgb, var(--gold) 15%, var(--card)); color: #977233; }
+.hub-tile.tone-plum .hub-tile-ico { background: #F0E9F1; color: #755380; }
+.hub-tile-copy { display: flex; flex-direction: column; gap: 6px; }
+.hub-tile-title { font-family: var(--font-serif); font-size: 23px; font-weight: 700; line-height: 1.35; letter-spacing: .01em; }
+.hub-tile-desc { color: var(--ink-2); line-height: 1.75; }
+.hub-tile-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 8px; }
+.hub-tile-meta { color: var(--ink-3); margin-right: auto; }
+.hub-tile-badge { position: absolute; right: 16px; top: 16px; padding: 2px 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold) 14%, var(--card)); color: #977233; font-size: 13px; line-height: 1.6; }
+.hub-tile-go { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); flex: none; transition: .18s; }
+.hub-tile-go .icon { width: 15px; height: 15px; }
+.hub-tile:hover .hub-tile-go { border-color: var(--accent); color: var(--accent); }
+.hub-tile.is-soon { border-style: dashed; }
+.hub-tile.is-soon .hub-tile-ico { opacity: .75; }
+.hub-tip { display: flex; align-items: flex-start; gap: 7px; margin-top: 18px; padding: 12px 15px; border-radius: 13px; border: 1px dashed var(--line); background: color-mix(in srgb, var(--card) 65%, transparent); color: var(--ink-3); font-size: 13.5px; line-height: 1.75; }
+.hub-tip .icon { width: 15px; height: 15px; flex: none; margin-top: 3px; color: var(--gold); }
+
+/* ── 学习台子页 ── */
+.study-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr); gap: 16px; align-items: start; }
+.study-card { padding: 24px 26px; }
+.study-side { padding: 22px 22px; position: sticky; top: calc(var(--topbar-h) + 18px); }
+.head-count { font-family: var(--font-num); font-size: 15px; color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+.study-card .task-list { margin-top: 12px; }
+.study-card .task-row { padding: 13px 2px; }
+.task-foot { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line-soft); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.task-progress { flex: 1; min-width: 220px; display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; align-items: center; }
+.task-progress > span { font-size: 13px; color: var(--ink-3); }
+.task-progress > b { font-family: var(--font-num); font-size: 17px; color: var(--ink); }
+.task-progress .progress { grid-column: 1 / -1; height: 6px; }
+.task-progress small { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+.study-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.study-steps { margin: 12px 0 16px; padding: 0; list-style: none; counter-reset: ss; display: flex; flex-direction: column; gap: 12px; }
+.study-steps li { position: relative; padding-left: 34px; }
+.study-steps li::before { counter-increment: ss; content: counter(ss); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-num); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.study-steps b { display: block; font-size: 15px; color: var(--ink); }
+.study-steps span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-3); line-height: 1.7; }
+.study-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.study-two-col > .card { padding: 22px 24px; }
+.study-page .overview-strip { margin-bottom: 16px; }
+.checkin-card { padding: 26px 28px; }
+.checkin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.checkin-days { display: flex; align-items: baseline; gap: 4px; margin: 2px 0 2px; }
+.checkin-days b { font-family: var(--font-num); font-size: 58px; font-weight: 600; line-height: 1; color: var(--ink); }
+.checkin-days span { color: var(--ink-3); font-size: 15px; }
+.checkin-week { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line-soft); }
+.checkin-dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.checkin-day { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 4px 8px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.checkin-day small { font-size: 13px; color: var(--ink-3); }
+.checkin-day b { font-family: var(--font-num); font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.checkin-day.is-active { background: color-mix(in srgb, var(--green) 9%, var(--card)); border-color: color-mix(in srgb, var(--green) 30%, var(--line)); }
+.checkin-day.is-today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.checkin-metrics { display: flex; flex-direction: column; gap: 12px; margin: 10px 0 16px; }
+.checkin-metrics > div { padding: 12px 14px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.checkin-metrics span { display: block; font-size: 13px; color: var(--ink-3); }
+.checkin-metrics b { display: block; margin-top: 2px; font-family: var(--font-num); font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.checkin-metrics b i { font-style: normal; font-family: var(--font-sans); font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.checkin-metrics small { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-3); }
+
+/* ── 占位 / 上传 ── */
+.study-placeholder { padding: 34px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.study-placeholder .placeholder-ico { width: 56px; height: 56px; border-radius: 17px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+.study-placeholder .card-title { font-size: 25px !important; }
+.study-placeholder .card-sub { max-width: 620px; margin: 8px auto 0; }
+.placeholder-actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 20px; }
+.upload-steps { display: grid; gap: 8px; text-align: left; margin: 18px auto 0; max-width: 520px; padding: 14px 16px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.upload-steps div { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.upload-steps b { font-family: var(--font-num); font-size: 12px; color: var(--gold); padding-top: 3px; }
+
+/* ── 知识库子页：收藏夹 / 笔记划线 ── */
+.sub-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.fav-list, .note-list { display: flex; flex-direction: column; gap: 12px; }
+.fav-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line-soft); background: var(--card); box-shadow: var(--shadow-sm); }
+.fav-main { min-width: 0; }
+.fav-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 7px; }
+.fav-title { display: inline-block; font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.fav-title:hover { color: var(--accent); }
+.fav-summary { margin: 7px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.8; max-width: 70ch; }
+.fav-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 9px; font-size: 13px; color: var(--ink-3); }
+.fav-flag { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); }
+.fav-flag .icon { width: 14px; height: 14px; }
+.fav-actions { display: flex; flex-direction: column; gap: 7px; flex: none; }
+.fav-card.is-locked { opacity: .88; }
+.notes-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; padding: 12px 16px; border-radius: 13px; background: var(--card); border: 1px solid var(--line-soft); font-size: 14px; color: var(--ink-2); }
+.notes-summary b { color: var(--ink); }
+.notes-summary-tip { color: var(--ink-3); font-size: 13.5px; }
+.notes-section { margin-top: 22px; }
+.notes-section > .section-label { margin-bottom: 10px; }
+.note-card, .mark-card { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line-soft); background: var(--card); box-shadow: var(--shadow-sm); }
+.note-head { min-width: 0; }
+.note-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.note-date { font-size: 13px; color: var(--ink-3); }
+.note-title { display: inline-block; font-family: var(--font-serif); font-size: 21px; font-weight: 700; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.note-title:hover { color: var(--accent); }
+.note-open { display: inline-flex; align-items: center; gap: 2px; font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--accent); margin-left: 6px; white-space: nowrap; vertical-align: middle; }
+.note-open .icon { width: 13px; height: 13px; vertical-align: -2px; }
+.note-text { margin: 9px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--card-2); color: var(--ink-2); font-size: 15.5px; line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
+.note-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.mark-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.mark-chip { padding: 4px 9px; border-radius: 7px; font-size: 14px; line-height: 1.65; color: var(--ink); }
+.mark-chip.hl-yellow { background: #F8E6A0; }
+.mark-chip.hl-green { background: #D6ECCB; }
+.mark-chip.hl-blue { background: #D2E4F7; }
+.mark-chip.hl-pink { background: #F6D0DB; }
+.mark-chip.hl-ul { background: transparent; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.mark-more { align-self: center; font-size: 13px; color: var(--ink-3); }
+
+/* ── 我的 ── */
+.me-profile { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 26px; margin-bottom: 16px; }
+.me-profile-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.me-avatar { width: 58px; height: 58px; border-radius: 18px; background: #2E4057; color: #F4E7C8; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 25px; font-weight: 700; flex: none; }
+.me-name { font-family: var(--font-serif); font-size: 24px; font-weight: 700; line-height: 1.3; }
+.me-sub { margin-top: 3px; font-size: 13.5px; color: var(--ink-3); line-height: 1.6; }
+.me-profile-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; text-align: right; }
+.me-status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 99px; background: var(--card-2); border: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+.me-status.is-on { background: color-mix(in srgb, var(--gold) 13%, var(--card)); border-color: color-mix(in srgb, var(--gold) 42%, var(--line)); color: #8F6D2C; }
+.me-status .icon { width: 14px; height: 14px; }
+.me-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.me-tile { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 20px 22px; border: 1px solid var(--line-soft); border-radius: 19px; background: var(--card); color: var(--ink); text-align: left; cursor: pointer; font: inherit; box-shadow: var(--shadow-sm); transition: .18s; }
+.me-tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--gold) 50%, var(--line)); box-shadow: var(--shadow-md); }
+.me-tile-ico { width: 46px; height: 46px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-serif); font-size: 22px; font-weight: 700; }
+.me-tile-ico.tone-green { background: #E9F0EA; color: #4F7457; }
+.me-tile-ico.tone-blue { background: #E8EEF5; color: #355D88; }
+.me-tile-ico.tone-gold { background: #F6EEDC; color: #9A7433; }
+.me-tile-ico.tone-plum { background: #F0E9F1; color: #755380; }
+.me-tile-copy { display: flex; flex-direction: column; gap: 5px; }
+.me-tile-title { font-family: var(--font-serif); font-size: 21px; font-weight: 700; line-height: 1.35; }
+.me-tile-desc { color: var(--ink-2); line-height: 1.75; }
+.me-tile-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink-3); }
+.me-tile-foot .icon { width: 15px; height: 15px; }
+
+/* ── 刷题 / 背诵 / 计划 子页返回与占位 ── */
+.practice-subnav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.practice-subnav .tabs { margin-bottom: 0; flex: 1; min-width: 0; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.back-link:hover { border-color: var(--accent); color: var(--accent); }
+.back-link .icon { width: 14px; height: 14px; }
+.week-page { display: flex; flex-direction: column; gap: 16px; }
+.week-intro, .week-tips { padding: 22px 24px; }
+.week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.week-card { padding: 16px 17px; border-radius: 15px; border: 1px solid var(--line-soft); background: var(--card-2); }
+.week-card.is-rest { border-style: dashed; background: color-mix(in srgb, var(--gold) 5%, var(--card-2)); }
+.week-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+.week-card .week-day { font-family: var(--font-num); font-size: 14px; font-weight: 600; color: var(--accent); }
+.week-idx { font-family: var(--font-num); font-size: 12px; color: var(--ink-4); }
+.week-card b { display: block; font-size: 17px; color: var(--ink); }
+.week-card p { margin: 5px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.8; }
+.help-list { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.help-list li { color: var(--ink-2); font-size: 14.5px; line-height: 1.8; }
+
+/* ── 笔记与划线：详情内 ── */
+.detail-hint { display: flex; align-items: flex-start; gap: 5px; margin-top: 10px; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
+.detail-hint .icon { width: 14px; height: 14px; flex: none; margin-top: 3px; color: var(--gold); }
+.my-note-box { padding: 16px 17px; border-radius: 15px; border: 1px solid var(--line-soft); background: var(--card-2); }
+.my-note-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; font-size: 13.5px; color: var(--ink-3); }
+.my-note-head > span:first-child { display: inline-flex; align-items: center; gap: 5px; }
+.my-note-head .icon { width: 14px; height: 14px; color: var(--gold); }
+.note-status { padding: 1px 8px; border-radius: 99px; background: var(--card); border: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-3); }
+.my-note-input { width: 100%; min-height: 104px; font-size: 15.5px; line-height: 1.85; background: var(--card); resize: vertical; }
+.my-note-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 9px; }
+.note-tip { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-3); }
+.note-tip .icon { width: 13px; height: 13px; color: var(--gold); }
+.note-clear { color: var(--ink-3) !important; font-size: 13px !important; }
+.note-clear:hover { color: var(--accent) !important; }
+.hl { color: inherit; border-radius: 3px; padding: 0 1px; }
+mark.hl { background: transparent; }
+mark.hl-yellow { background: #F8E6A0; }
+mark.hl-green { background: #D6ECCB; }
+mark.hl-blue { background: #D2E4F7; }
+mark.hl-pink { background: #F6D0DB; }
+.hl-ul { background: transparent; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hl-bar { position: fixed; z-index: 80; display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 14px; background: var(--ink); color: #fff; box-shadow: 0 12px 34px rgba(20, 14, 8, .3); }
+.hl-bar[hidden] { display: none; }
+.hl-bar-label { font-size: 13px; color: rgba(255, 255, 255, .72); margin: 0 2px 0 4px; white-space: nowrap; }
+.hl-bar button { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .1); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.hl-bar button:hover { background: rgba(255, 255, 255, .22); }
+.hl-dot { width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 600; color: #3A2E1F; }
+.hl-dot-yellow { background: #F8E6A0; }
+.hl-dot-green { background: #D6ECCB; }
+.hl-dot-blue { background: #D2E4F7; }
+.hl-dot-pink { background: #F6D0DB; }
+.hl-dot-ul { background: #fff; color: #A43F30; text-decoration: underline; text-decoration-thickness: 2px; }
+.hl-dot-clear { background: transparent; color: #fff; font-size: 13px; border: 1px solid rgba(255, 255, 255, .35); }
+.hl-bar .hl-clear { background: transparent; }
+
+/* ── 教程 / 帮助 ── */
+.modal-tutorial { width: min(880px, 100%); }
+.modal-tutorial .modal-body { padding-top: 6px; }
+.tut-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: center; }
+.tut-visual { padding: 16px; border-radius: 18px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.tut-nav-demo { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.tut-nav-demo span { padding: 4px 8px; border-radius: 8px; background: var(--card); border: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-3); }
+.tut-nav-demo span.on { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); color: var(--accent); font-weight: 600; }
+.tut-tiles-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tut-tiles-demo i { height: 46px; border-radius: 9px; background: var(--card); border: 1px solid var(--line-soft); display: block; }
+.tut-tiles-demo i:nth-child(1), .tut-tiles-demo i:nth-child(4) { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
+.tut-note { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); line-height: 1.6; }
+.tut-ico { width: 54px; height: 54px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-family: var(--font-serif); font-size: 26px; font-weight: 700; }
+.tut-eyebrow { margin-top: 14px; font-size: 13px; letter-spacing: .08em; color: var(--gold); font-weight: 600; }
+.tut-title { margin: 5px 0 0; font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.35; }
+.tut-text { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.95; }
+.tut-dots { display: flex; gap: 6px; margin-top: 18px; }
+.tut-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong, var(--line)); }
+.tut-dots span.is-on { background: var(--accent); width: 20px; border-radius: 99px; }
+.modal-help { width: min(860px, 100%); }
+.help-body { display: flex; flex-direction: column; gap: 18px; }
+.help-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.help-top-note { font-size: 13px; color: var(--ink-3); }
+.help-toc { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-radius: 13px; background: var(--card-2); border: 1px solid var(--line-soft); position: sticky; top: 0; z-index: 2; }
+.help-toc a { font-size: 13px; color: var(--ink-2); text-decoration: none; padding: 4px 9px; border-radius: 99px; background: var(--card); border: 1px solid var(--line-soft); }
+.help-toc a:hover { color: var(--accent); border-color: var(--accent); }
+.help-section { scroll-margin-top: 64px; }
+.help-section h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-family: var(--font-serif); font-size: 21px; font-weight: 700; }
+.help-section h3 .icon { width: 18px; height: 18px; color: var(--gold); }
+.help-section ul, .help-section ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.help-section li { color: var(--ink-2); font-size: 14.5px; line-height: 1.85; }
+.help-section li b { color: var(--ink); }
+.help-table { display: flex; flex-direction: column; gap: 7px; }
+.help-table > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; padding: 9px 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line-soft); font-size: 14px; line-height: 1.75; }
+.help-table b { color: var(--ink); font-family: var(--font-serif); font-size: 15px; }
+.help-table span { color: var(--ink-2); }
+.help-tip { margin: 9px 0 0; color: var(--ink-3); font-size: 13px; line-height: 1.7; }
+.help-steps { padding-left: 0 !important; list-style: none; counter-reset: hs; }
+.help-steps li { position: relative; padding-left: 34px; }
+.help-steps li::before { counter-increment: hs; content: counter(hs); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-num); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.help-faq { display: flex; flex-direction: column; gap: 8px; }
+.help-faq > div { padding: 10px 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.help-faq b { display: block; font-size: 14.5px; color: var(--ink); }
+.help-faq span { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-2); line-height: 1.75; }
+
+/* ── 响应式 ── */
+@media (max-width: 1240px) {
+  .hub-hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; padding: 24px 26px; }
+  .hub-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .study-grid, .study-two-col { grid-template-columns: 1fr; }
+  .study-side { position: static; }
+  .hub-hero { grid-template-columns: 1fr; }
+  .hub-hero-side { flex-direction: row; }
+  .hub-hero-stat { flex: 1; }
+  .me-grid { grid-template-columns: 1fr; }
+  .me-profile-side { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 680px) {
+  .topbar-actions { gap: 5px; }
+  .me-link { padding: 4px 8px 4px 4px; font-size: 12.5px; gap: 4px; }
+  .me-avatar-sm { width: 24px; height: 24px; font-size: 12px; }
+  .me-link-text { display: none; }
+  .hub-hero { padding: 17px 15px 15px; border-radius: 18px; gap: 8px; }
+  .hub-hero .hero-title { font-size: 29px; margin-top: 7px; line-height: 1.3; }
+  .hub-hero .hero-lead { display: none; }
+  .hub-page { padding-bottom: 30px; }
+  .hub-hero .hero-actions { margin-top: 12px; gap: 8px; }
+  .hub-hero .hero-actions .btn { height: 42px; padding: 0 16px; font-size: 15px; }
+  .hub-hero .hero-meta { margin-top: 10px; font-size: 13px; }
+  .hub-hero-side { display: none; }
+  .hub-page .page-head { margin-bottom: 14px; }
+  .hub-page .page-head .page-desc { font-size: 14px !important; line-height: 1.7; }
+  .hub-grid.cols-2, .hub-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .hub-tile { min-height: 128px; padding: 12px 11px 9px; border-radius: 15px; }
+  .hub-tile-ico { width: 36px; height: 36px; border-radius: 11px; font-size: 18px; margin-bottom: 8px; }
+  .hub-tile-title { font-size: 18px; line-height: 1.3; }
+  .hub-tile-desc { font-size: 13px !important; line-height: 1.55 !important; }
+  .hub-tile-foot { padding-top: 6px; gap: 4px; }
+  .hub-tile-meta { font-size: 12.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hub-tile-go { width: 24px; height: 24px; }
+  .hub-tile-go .icon { width: 12px; height: 12px; }
+  .hub-tile-badge { right: 8px; top: 8px; font-size: 11px; padding: 1px 6px; }
+  .hub-tip { font-size: 13px; padding: 10px 12px; }
+  .study-card, .study-two-col > .card, .checkin-card { padding: 17px 15px; }
+  .task-foot { align-items: flex-start; flex-direction: column; }
+  .task-progress { width: 100%; }
+  .study-quick { width: 100%; }
+  .study-quick .btn { flex: 1 1 auto; justify-content: center; }
+  .checkin-days b { font-size: 48px; }
+  .checkin-dots { gap: 3px; }
+  .checkin-day { padding: 7px 2px 6px; border-radius: 10px; }
+  .checkin-day small { font-size: 11.5px; }
+  .checkin-day b { font-size: 11.5px; }
+  .fav-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
+  .fav-actions { flex-direction: row; flex-wrap: wrap; }
+  .fav-title { font-size: 20px; }
+  .fav-summary { font-size: 14.5px; }
+  .note-card, .mark-card { padding: 16px; }
+  .note-title { font-size: 19px; }
+  .note-text { font-size: 15px; padding: 10px 12px; }
+  .me-profile { padding: 13px 14px; margin-bottom: 10px; gap: 10px; }
+  .me-avatar { width: 46px; height: 46px; border-radius: 14px; font-size: 20px; }
+  .me-name { font-size: 21px; }
+  .me-profile-side { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .me-grid { gap: 8px; }
+  .me-tile { flex-direction: row; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 15px; }
+  .me-tile-ico { width: 38px; height: 38px; border-radius: 11px; font-size: 18px; flex: none; }
+  .me-tile-copy { flex: 1; min-width: 0; gap: 0; }
+  .me-tile-title { font-size: 18px; }
+  .me-tile-desc { display: none; }
+  .me-tile-foot { margin: 0; padding: 0; flex: none; }
+  .me-tile-meta { display: none; }
+  .week-grid { grid-template-columns: 1fr; }
+  .week-card b { font-size: 16px; }
+  .week-card p { font-size: 14px; }
+  .practice-subnav { gap: 8px; }
+  .tut-body { grid-template-columns: 1fr; gap: 14px; }
+  .tut-visual { display: none; }
+  .tut-title { font-size: 23px; }
+  .tut-text { font-size: 15px; }
+  .modal-tutorial .modal-foot .onb-actions { flex-wrap: wrap; }
+  .help-toc { flex-wrap: nowrap; overflow-x: auto; }
+  .help-table > div { grid-template-columns: 1fr; gap: 2px; }
+  .help-section h3 { font-size: 19px; }
+  .help-section li { font-size: 14px; }
+  .my-note-head { font-size: 13px; }
+  .note-tip { font-size: 12.5px; }
+  .hl-bar { max-width: calc(100vw - 16px); gap: 3px; padding: 6px; }
+  .hl-bar-label { display: none; }
+  .hl-bar button { width: 32px; height: 32px; }
+  .hl-dot { width: 20px; height: 20px; }
+}
+
+</style>
+  <style>
 /* ── inlined: assets/css/typography.css ── */
 /* 法研 · 字号增强层（最后加载，统一放大正文/列表/元信息，改善阅读）
  * 目标：正文 15–16px；说明与元信息 12–13.5px；表格 13px；不再出现 9–10px 的可读内容。
  */
-body { font-size: 16px; }
+body { font-size: 17px; }
 
 /* 通用元信息、说明、标签最小字号 */
 [class*="-meta"],
@@ -2436,293 +2791,320 @@ body { font-size: 16px; }
 [class*="-style"],
 [class*="-output"],
 [class*="-month"],
-[class*="-idx"] { font-size: 12.5px !important; line-height: 1.65 !important; }
+[class*="-idx"] { font-size: 14px !important; line-height: 1.65 !important; }
 [class*="-desc"],
-[class*="-sub"] { font-size: 13.5px !important; line-height: 1.8 !important; }
+[class*="-sub"] { font-size: 14.5px !important; line-height: 1.8 !important; }
 .tag,
-.freq-tag { font-size: 12px !important; }
+.freq-tag { font-size: 13.5px !important; }
 
 /* 外壳 */
-.brand-sub { font-size: 11.5px !important; }
-.nav-label { font-size: 11.5px !important; }
-.nav-link { font-size: 15px !important; }
-.nav-count { font-size: 12.5px !important; }
-.side-target-top .eyebrow { font-size: 11px !important; }
-.side-target-edit, .side-target-track, .side-target-count { font-size: 12.5px !important; }
-.side-target-school { font-size: 12px !important; }
-.side-foot-note, .side-license { font-size: 12px !important; }
-.topbar-context { font-size: 13.5px !important; }
-.search-trigger { font-size: 14px !important; }
-.search-trigger kbd { font-size: 11px !important; }
-.bottom-link { font-size: 11.5px !important; }
-.trial-bar-inner { font-size: 13px !important; }
-.trial-text { font-size: 12.5px !important; }
-.trial-tag { font-size: 11.5px !important; }
-.trial-actions .btn { font-size: 12.5px !important; }
+.brand-sub { font-size: 13px !important; }
+.nav-label { font-size: 13px !important; }
+.nav-link { font-size: 16px !important; }
+.nav-count { font-size: 14px !important; }
+.side-target-top .eyebrow { font-size: 13px !important; }
+.side-target-edit, .side-target-track, .side-target-count { font-size: 14px !important; }
+.side-target-school { font-size: 13.5px !important; }
+.side-foot-note, .side-license { font-size: 13.5px !important; }
+.topbar-context { font-size: 14.5px !important; }
+.search-trigger { font-size: 15px !important; }
+.search-trigger kbd { font-size: 13px !important; }
+.bottom-link { font-size: 13px !important; }
+.trial-bar-inner { font-size: 14px !important; }
+.trial-text { font-size: 14px !important; }
+.trial-tag { font-size: 13px !important; }
+.trial-actions .btn { font-size: 14px !important; }
 
 /* 通用控件 */
-.btn { font-size: 14px; }
-.btn-sm { font-size: 13px !important; }
-.btn-lg { font-size: 15px !important; }
-.input, .textarea, select.input { font-size: 14px !important; }
-.field-label { font-size: 12.5px !important; }
-.field-hint { font-size: 12px !important; }
-.eyebrow, .page-eyebrow, .section-label { font-size: 12px !important; }
-.card-title { font-size: 21px; }
-.card-sub { font-size: 14px !important; line-height: 1.75 !important; }
-.page-desc { font-size: 15.5px !important; line-height: 1.85 !important; }
-.empty-state p { font-size: 14px !important; line-height: 1.8 !important; }
-.notice { font-size: 13px !important; line-height: 1.8 !important; }
-.toast { font-size: 14px !important; }
-.modal-head p { font-size: 13.5px !important; line-height: 1.75 !important; }
-.confirm-body p { font-size: 14px !important; }
-.data-note { font-size: 12.5px !important; }
-.link-btn { font-size: 13px !important; }
-.home-foot { font-size: 12px !important; }
+.btn { font-size: 15px; }
+.btn-sm { font-size: 14px !important; }
+.btn-lg { font-size: 16px !important; }
+.input, .textarea, select.input { font-size: 15px !important; }
+.field-label { font-size: 14px !important; }
+.field-hint { font-size: 13.5px !important; }
+.eyebrow, .page-eyebrow, .section-label { font-size: 13.5px !important; }
+.card-title { font-size: 22px; }
+.card-sub { font-size: 15px !important; line-height: 1.75 !important; }
+.page-desc { font-size: 16.5px !important; line-height: 1.85 !important; }
+.empty-state p { font-size: 15px !important; line-height: 1.8 !important; }
+.notice { font-size: 14px !important; line-height: 1.8 !important; }
+.toast { font-size: 15px !important; }
+.modal-head p { font-size: 14.5px !important; line-height: 1.75 !important; }
+.confirm-body p { font-size: 15px !important; }
+.data-note { font-size: 14px !important; }
+.link-btn { font-size: 14px !important; }
+.home-foot { font-size: 13.5px !important; }
 
 /* 首页 */
-.hero-lead { font-size: 16.5px !important; line-height: 1.9 !important; }
-.hero-chip { font-size: 12.5px !important; }
-.hero-phase { font-size: 12px !important; }
-.hero-meta, .hero-edit { font-size: 12.5px !important; }
-.hero-panel-eyebrow { font-size: 11.5px !important; }
-.hero-panel-count { font-size: 12.5px !important; }
-.task-title { font-size: 15px !important; }
-.task-desc { font-size: 12.5px !important; line-height: 1.6 !important; }
-.task-go { font-size: 12.5px !important; }
-.hero-panel-foot { font-size: 12.5px !important; }
-.metric-label { font-size: 12.5px !important; }
-.metric-sub { font-size: 12.5px !important; line-height: 1.65 !important; }
-.subject-line { font-size: 15.5px !important; }
-.subject-count { font-size: 12px !important; }
-.subject-pct { font-size: 13px !important; }
-.mini-title { font-size: 15px !important; }
-.mini-meta { font-size: 12px !important; }
-.phase-copy b { font-size: 14px !important; }
-.phase-copy small { font-size: 12px !important; }
-.phase-now { font-size: 11.5px !important; }
-.home-foot { font-size: 12px !important; }
+.hero-lead { font-size: 17.5px !important; line-height: 1.9 !important; }
+.hero-chip { font-size: 14px !important; }
+.hero-phase { font-size: 13.5px !important; }
+.hero-meta, .hero-edit { font-size: 14px !important; }
+.hero-panel-eyebrow { font-size: 13px !important; }
+.hero-panel-count { font-size: 14px !important; }
+.task-title { font-size: 16px !important; }
+.task-desc { font-size: 14px !important; line-height: 1.6 !important; }
+.task-go { font-size: 14px !important; }
+.hero-panel-foot { font-size: 14px !important; }
+.metric-label { font-size: 14px !important; }
+.metric-sub { font-size: 14px !important; line-height: 1.65 !important; }
+.subject-line { font-size: 16.5px !important; }
+.subject-count { font-size: 13.5px !important; }
+.subject-pct { font-size: 14px !important; }
+.mini-title { font-size: 16px !important; }
+.mini-meta { font-size: 13.5px !important; }
+.phase-copy b { font-size: 15px !important; }
+.phase-copy small { font-size: 13.5px !important; }
+.phase-now { font-size: 13px !important; }
+.home-foot { font-size: 13.5px !important; }
 
 /* 考点列表与详情 */
-.subject-pill-btn { font-size: 12.5px !important; }
-.subject-pill-btn i { font-size: 11px !important; }
-.tab { font-size: 14.5px !important; }
-.tab-badge { font-size: 11.5px !important; }
-.chip-toggle { font-size: 12px !important; }
-.chip-toggle i { font-size: 11px !important; }
-.list-summary { font-size: 12px !important; }
-.filter-label { font-size: 11.5px !important; }
-.filter-chip { font-size: 12px !important; }
-.topic-group-head { font-size: 16px !important; }
-.tg-count { font-size: 12px !important; }
+.subject-pill-btn { font-size: 14px !important; }
+.subject-pill-btn i { font-size: 13px !important; }
+.tab { font-size: 15.5px !important; }
+.tab-badge { font-size: 13px !important; }
+.chip-toggle { font-size: 13.5px !important; }
+.chip-toggle i { font-size: 13px !important; }
+.list-summary { font-size: 13.5px !important; }
+.filter-label { font-size: 13px !important; }
+.filter-chip { font-size: 13.5px !important; }
+.topic-group-head { font-size: 17px !important; }
+.tg-count { font-size: 13.5px !important; }
 .topic-row { padding-top: 9px !important; padding-bottom: 9px !important; }
-.tr-title { font-size: 15px !important; line-height: 1.5 !important; }
-.tr-meta { font-size: 12px !important; line-height: 1.6 !important; }
-.tr-char { width: 28px !important; height: 28px !important; font-size: 12.5px !important; }
-.tr-lock-tag { font-size: 10.5px !important; }
-.detail-title { font-size: 34px !important; }
-.detail-summary { font-size: 16px !important; line-height: 1.9 !important; }
-.detail-metas { font-size: 12.5px !important; line-height: 1.7 !important; }
-.ds-title { font-size: 19px !important; }
-.key-points li { font-size: 16px !important; line-height: 1.95 !important; }
-.pitfall-head b { font-size: 14.5px !important; }
-.pitfall p, .example-box p { font-size: 14.5px !important; line-height: 1.85 !important; }
-.framework-list li { font-size: 16px !important; line-height: 1.9 !important; }
-.exam-tips { font-size: 15px !important; line-height: 1.9 !important; }
-.basis-line { font-size: 14.5px !important; line-height: 1.85 !important; }
-.basis-note { font-size: 13px !important; line-height: 1.8 !important; }
-.mnemonic-text { font-size: 18px !important; }
-.related-chip { font-size: 13px !important; }
-.inline-ref { font-size: 13px !important; }
-.detail-nav-btn b { font-size: 14px !important; }
-.detail-nav-btn .dn-label { font-size: 12px !important; }
-.paywall-title { font-size: 24px !important; }
-.paywall-desc { font-size: 14.5px !important; line-height: 1.85 !important; }
-.paywall-points li { font-size: 14px !important; line-height: 1.75 !important; }
-.paywall-note { font-size: 12px !important; }
-.locked-points li { font-size: 14px !important; }
-.locked-free-links .inline-ref { font-size: 13px !important; }
+.tr-title { font-size: 16px !important; line-height: 1.5 !important; }
+.tr-meta { font-size: 13.5px !important; line-height: 1.6 !important; }
+.tr-char { width: 28px !important; height: 28px !important; font-size: 14px !important; }
+.tr-lock-tag { font-size: 13px !important; }
+.detail-title { font-size: 36px !important; }
+.detail-summary { font-size: 17px !important; line-height: 1.9 !important; }
+.detail-metas { font-size: 14px !important; line-height: 1.7 !important; }
+.ds-title { font-size: 20px !important; }
+.key-points li { font-size: 17px !important; line-height: 1.95 !important; }
+.pitfall-head b { font-size: 15.5px !important; }
+.pitfall p, .example-box p { font-size: 15.5px !important; line-height: 1.85 !important; }
+.framework-list li { font-size: 17px !important; line-height: 1.9 !important; }
+.exam-tips { font-size: 16px !important; line-height: 1.9 !important; }
+.basis-line { font-size: 15.5px !important; line-height: 1.85 !important; }
+.basis-note { font-size: 14px !important; line-height: 1.8 !important; }
+.mnemonic-text { font-size: 19px !important; }
+.related-chip { font-size: 14px !important; }
+.inline-ref { font-size: 14px !important; }
+.detail-nav-btn b { font-size: 15px !important; }
+.detail-nav-btn .dn-label { font-size: 13.5px !important; }
+.paywall-title { font-size: 25px !important; }
+.paywall-desc { font-size: 15.5px !important; line-height: 1.85 !important; }
+.paywall-points li { font-size: 15px !important; line-height: 1.75 !important; }
+.paywall-note { font-size: 13.5px !important; }
+.locked-points li { font-size: 15px !important; }
+.locked-free-links .inline-ref { font-size: 14px !important; }
 
 /* 知识图谱侧栏与大纲 */
-.graph-crumb, .graph-crumb-back, .graph-crumb-link { font-size: 13px !important; }
-.graph-side-title { font-size: 23px !important; }
-.graph-side-desc { font-size: 14.5px !important; line-height: 1.85 !important; }
-.graph-guide span { font-size: 12px !important; }
-.graph-side-tip, .graph-legend, .graph-side-stats { font-size: 12px !important; }
-.gsr-line b { font-size: 14px !important; }
-.gsr-line span, .gsr-count { font-size: 12px !important; }
-.side-chapter-main b, .side-topic-main b { font-size: 14px !important; }
-.side-chapter-main small, .side-topic-main small { font-size: 12px !important; }
-.side-label { font-size: 12px !important; }
-.side-keypoints li { font-size: 13.5px !important; line-height: 1.8 !important; }
-.sri-title { font-size: 13.5px !important; }
-.outline-desc, .outline-intro { font-size: 13px !important; line-height: 1.8 !important; }
-.outline-topic-main b { font-size: 13.5px !important; }
-.outline-topic-main small, .outline-chapter-desc { font-size: 12px !important; }
-.outline-chapter-name { font-size: 14px !important; }
-.outline-chapter-count, .outline-subject-copy small { font-size: 12px !important; }
+.graph-crumb, .graph-crumb-back, .graph-crumb-link { font-size: 14px !important; }
+.graph-side-title { font-size: 24px !important; }
+.graph-side-desc { font-size: 15.5px !important; line-height: 1.85 !important; }
+.graph-guide span { font-size: 13.5px !important; }
+.graph-side-tip, .graph-legend, .graph-side-stats { font-size: 13.5px !important; }
+.gsr-line b { font-size: 15px !important; }
+.gsr-line span, .gsr-count { font-size: 13.5px !important; }
+.side-chapter-main b, .side-topic-main b { font-size: 15px !important; }
+.side-chapter-main small, .side-topic-main small { font-size: 13.5px !important; }
+.side-label { font-size: 13.5px !important; }
+.side-keypoints li { font-size: 14.5px !important; line-height: 1.8 !important; }
+.sri-title { font-size: 14.5px !important; }
+.outline-desc, .outline-intro { font-size: 14px !important; line-height: 1.8 !important; }
+.outline-topic-main b { font-size: 14.5px !important; }
+.outline-topic-main small, .outline-chapter-desc { font-size: 13.5px !important; }
+.outline-chapter-name { font-size: 15px !important; }
+.outline-chapter-count, .outline-subject-copy small { font-size: 13.5px !important; }
 
 /* 刷题 / 模考 / 错题 */
-.quiz-index { font-size: 12.5px !important; }
-.quiz-index b { font-size: 15px !important; }
-.quiz-config { font-size: 12px !important; }
-.quiz-timer { font-size: 13px !important; }
-.q-type-tag, .q-diff, .q-topic { font-size: 11.5px !important; }
+.quiz-index { font-size: 14px !important; }
+.quiz-index b { font-size: 16px !important; }
+.quiz-config { font-size: 13.5px !important; }
+.quiz-timer { font-size: 14px !important; }
+.q-type-tag, .q-diff, .q-topic { font-size: 13px !important; }
 .q-stem { font-size: clamp(19px, 2.2vw, 23px) !important; line-height: 1.65 !important; }
-.q-material-label { font-size: 11px !important; }
-.q-material p { font-size: 15px !important; line-height: 1.95 !important; }
-.opt-text { font-size: 15.5px !important; line-height: 1.8 !important; }
-.opt-letter { font-size: 14px !important; }
-.feedback-head b { font-size: 15px !important; }
-.feedback-head small { font-size: 12.5px !important; }
-.feedback-label { font-size: 11.5px !important; }
-.feedback-row p { font-size: 14px !important; line-height: 1.85 !important; }
-.quiz-hint, .subjective-hint, .subjective-note { font-size: 12px !important; }
-.reference-block > p { font-size: 14px !important; line-height: 1.9 !important; }
-.points-block li { font-size: 14px !important; line-height: 1.85 !important; }
-.reference-basis { font-size: 12px !important; }
-.self-rate-copy b { font-size: 14.5px !important; }
-.self-rate-copy span { font-size: 12px !important; }
-.wrong-stem { font-size: 16px !important; line-height: 1.75 !important; }
-.wrong-opt { font-size: 14.5px !important; }
-.wrong-opt em { font-size: 11px !important; }
-.wrong-topic-link { font-size: 12px !important; }
-.wrong-toggle { font-size: 12.5px !important; }
-.wrong-answer-row { font-size: 12.5px !important; }
-.wrong-answer-row b { font-size: 13px !important; }
-.wrong-explain p, .wrong-reference p, .wrong-points li { font-size: 14px !important; line-height: 1.85 !important; }
-.wrong-basis { font-size: 12px !important; }
-.result-kicker { font-size: 11.5px !important; }
-.result-desc { font-size: 14px !important; line-height: 1.8 !important; max-width: 620px !important; }
-.rm-label, .rm-sub { font-size: 11.5px !important; }
-.result-section-title { font-size: 19px !important; }
-.result-section-title span { font-size: 11.5px !important; }
-.result-mastery-row, .result-wrong-item { font-size: 13.5px !important; }
-.mock-desc, .builder-desc, .practice-tips, .mastery-legend { font-size: 13px !important; line-height: 1.8 !important; }
-.mock-last { font-size: 12.5px !important; }
-.mock-comp { font-size: 12.5px !important; }
-.mock-sub { font-size: 12.5px !important; }
-.mastery-row { font-size: 13.5px !important; }
-.mastery-sub { font-size: 12px !important; }
+.q-material-label { font-size: 13px !important; }
+.q-material p { font-size: 16px !important; line-height: 1.95 !important; }
+.opt-text { font-size: 16.5px !important; line-height: 1.8 !important; }
+.opt-letter { font-size: 15px !important; }
+.feedback-head b { font-size: 16px !important; }
+.feedback-head small { font-size: 14px !important; }
+.feedback-label { font-size: 13px !important; }
+.feedback-row p { font-size: 15px !important; line-height: 1.85 !important; }
+.quiz-hint, .subjective-hint, .subjective-note { font-size: 13.5px !important; }
+.reference-block > p { font-size: 15px !important; line-height: 1.9 !important; }
+.points-block li { font-size: 15px !important; line-height: 1.85 !important; }
+.reference-basis { font-size: 13.5px !important; }
+.self-rate-copy b { font-size: 15.5px !important; }
+.self-rate-copy span { font-size: 13.5px !important; }
+.wrong-stem { font-size: 17px !important; line-height: 1.75 !important; }
+.wrong-opt { font-size: 15.5px !important; }
+.wrong-opt em { font-size: 13px !important; }
+.wrong-topic-link { font-size: 13.5px !important; }
+.wrong-toggle { font-size: 14px !important; }
+.wrong-answer-row { font-size: 14px !important; }
+.wrong-answer-row b { font-size: 14px !important; }
+.wrong-explain p, .wrong-reference p, .wrong-points li { font-size: 15px !important; line-height: 1.85 !important; }
+.wrong-basis { font-size: 13.5px !important; }
+.result-kicker { font-size: 13px !important; }
+.result-desc { font-size: 15px !important; line-height: 1.8 !important; max-width: 620px !important; }
+.rm-label, .rm-sub { font-size: 13px !important; }
+.result-section-title { font-size: 20px !important; }
+.result-section-title span { font-size: 13px !important; }
+.result-mastery-row, .result-wrong-item { font-size: 14.5px !important; }
+.mock-desc, .builder-desc, .practice-tips, .mastery-legend { font-size: 14px !important; line-height: 1.8 !important; }
+.mock-last { font-size: 14px !important; }
+.mock-comp { font-size: 14px !important; }
+.mock-sub { font-size: 14px !important; }
+.mastery-row { font-size: 14.5px !important; }
+.mastery-sub { font-size: 13.5px !important; }
 
 /* 背诵 */
-.review-toolbar-note { font-size: 12.5px !important; }
-.review-toolbar-note b { font-size: 14px !important; }
-.fc-kicker, .fc-eyebrow { font-size: 12px !important; }
-.fc-prompt { font-size: 15.5px !important; line-height: 1.9 !important; max-width: 560px !important; }
-.fc-summary { font-size: 15px !important; line-height: 1.9 !important; }
-.fc-points li { font-size: 16px !important; line-height: 1.9 !important; }
-.fc-hint, .fc-tip, .fc-rate-note, .rs-note { font-size: 12.5px !important; line-height: 1.7 !important; }
-.fc-rate-head b { font-size: 14.5px !important; }
-.fc-rate-head span { font-size: 12px !important; }
-.rate-btn b { font-size: 15px !important; }
-.rate-btn span { font-size: 12px !important; }
-.rs-progress-title { font-size: 13.5px !important; }
-.due-subject { font-size: 13px !important; }
-.mnemonic-card { font-size: 15.5px !important; line-height: 1.85 !important; }
-.review-side .side-label { font-size: 12px !important; }
+.review-toolbar-note { font-size: 14px !important; }
+.review-toolbar-note b { font-size: 15px !important; }
+.fc-kicker, .fc-eyebrow { font-size: 13.5px !important; }
+.fc-prompt { font-size: 16.5px !important; line-height: 1.9 !important; max-width: 560px !important; }
+.fc-summary { font-size: 16px !important; line-height: 1.9 !important; }
+.fc-points li { font-size: 17px !important; line-height: 1.9 !important; }
+.fc-hint, .fc-tip, .fc-rate-note, .rs-note { font-size: 14px !important; line-height: 1.7 !important; }
+.fc-rate-head b { font-size: 15.5px !important; }
+.fc-rate-head span { font-size: 13.5px !important; }
+.rate-btn b { font-size: 16px !important; }
+.rate-btn span { font-size: 13.5px !important; }
+.rs-progress-title { font-size: 14.5px !important; }
+.due-subject { font-size: 14px !important; }
+.mnemonic-card { font-size: 16.5px !important; line-height: 1.85 !important; }
+.review-side .side-label { font-size: 13.5px !important; }
 
 /* 备考规划 */
-.track-card-top b { font-size: 15px !important; }
-.track-code, .track-elig, .track-style { font-size: 12px !important; }
-.paper-code, .paper-meta, .paper-part { font-size: 12px !important; }
-.paper-part i { font-size: 11px !important; }
-.paper-name { font-size: 17px !important; }
-.paper-note { font-size: 12.5px !important; line-height: 1.7 !important; }
-.score-table th { font-size: 12px !important; padding: 8px 7px !important; }
-.score-table td { font-size: 13px !important; padding: 8px 7px !important; line-height: 1.65 !important; }
-.score-table td small { font-size: 11.5px !important; }
-.timeline-month { font-size: 13px !important; }
-.timeline-idx { font-size: 11px !important; }
-.timeline-card h3 { font-size: 14.5px !important; }
-.timeline-card p { font-size: 13px !important; line-height: 1.8 !important; }
-.timeline-tips li { font-size: 12px !important; line-height: 1.7 !important; }
-.phase-auto-note { font-size: 12px !important; }
-.phase-badge { font-size: 12px !important; }
-.phase-kicker { font-size: 11.5px !important; }
-.phase-goal { font-size: 13.5px !important; line-height: 1.8 !important; }
-.phase-prog-text { font-size: 12px !important; }
-.phase-desc { font-size: 13px !important; line-height: 1.8 !important; }
-.plan-task-text { font-size: 14px !important; line-height: 1.8 !important; }
-.phase-output { font-size: 12.5px !important; line-height: 1.75 !important; }
-.week-day { font-size: 12px !important; }
-.week-row b { font-size: 14px !important; }
-.week-row p { font-size: 12.5px !important; line-height: 1.7 !important; }
-.plan-note b { font-size: 13.5px !important; }
-.plan-note p { font-size: 13px !important; line-height: 1.8 !important; }
-.criteria-num { font-size: 11.5px !important; }
-.criteria-card h3 { font-size: 14.5px !important; }
-.criteria-q { font-size: 13px !important; line-height: 1.7 !important; }
-.criteria-d { font-size: 12.5px !important; line-height: 1.8 !important; }
-.school-city, .school-tags .tag { font-size: 12px !important; }
-.school-strengths { font-size: 13px !important; line-height: 1.8 !important; min-height: 42px !important; }
-.school-note { font-size: 12px !important; line-height: 1.6 !important; }
-.target-btn { font-size: 12.5px !important; }
+.track-card-top b { font-size: 16px !important; }
+.track-code, .track-elig, .track-style { font-size: 13.5px !important; }
+.paper-code, .paper-meta, .paper-part { font-size: 13.5px !important; }
+.paper-part i { font-size: 13px !important; }
+.paper-name { font-size: 18px !important; }
+.paper-note { font-size: 14px !important; line-height: 1.7 !important; }
+.score-table th { font-size: 13.5px !important; padding: 8px 7px !important; }
+.score-table td { font-size: 14px !important; padding: 8px 7px !important; line-height: 1.65 !important; }
+.score-table td small { font-size: 13px !important; }
+.timeline-month { font-size: 14px !important; }
+.timeline-idx { font-size: 13px !important; }
+.timeline-card h3 { font-size: 15.5px !important; }
+.timeline-card p { font-size: 14px !important; line-height: 1.8 !important; }
+.timeline-tips li { font-size: 13.5px !important; line-height: 1.7 !important; }
+.phase-auto-note { font-size: 13.5px !important; }
+.phase-badge { font-size: 13.5px !important; }
+.phase-kicker { font-size: 13px !important; }
+.phase-goal { font-size: 14.5px !important; line-height: 1.8 !important; }
+.phase-prog-text { font-size: 13.5px !important; }
+.phase-desc { font-size: 14px !important; line-height: 1.8 !important; }
+.plan-task-text { font-size: 15px !important; line-height: 1.8 !important; }
+.phase-output { font-size: 14px !important; line-height: 1.75 !important; }
+.week-day { font-size: 13.5px !important; }
+.week-row b { font-size: 15px !important; }
+.week-row p { font-size: 14px !important; line-height: 1.7 !important; }
+.plan-note b { font-size: 14.5px !important; }
+.plan-note p { font-size: 14px !important; line-height: 1.8 !important; }
+.criteria-num { font-size: 13px !important; }
+.criteria-card h3 { font-size: 15.5px !important; }
+.criteria-q { font-size: 14px !important; line-height: 1.7 !important; }
+.criteria-d { font-size: 14px !important; line-height: 1.8 !important; }
+.school-city, .school-tags .tag { font-size: 13.5px !important; }
+.school-strengths { font-size: 14px !important; line-height: 1.8 !important; min-height: 42px !important; }
+.school-note { font-size: 13.5px !important; line-height: 1.6 !important; }
+.target-btn { font-size: 14px !important; }
 
 /* 弹层 / 设置 / 同步码 / 授权 */
-.onb-quote-sub { font-size: 13.5px !important; }
-.onb-point, .onb-head p { font-size: 13.5px !important; }
-.onb-group-label { font-size: 12.5px !important; }
-.onb-group-label small { font-size: 12px !important; }
-.option-card b { font-size: 14px !important; }
-.option-card span { font-size: 12px !important; }
-.preset-chip { font-size: 13px !important; }
-.preset-chip small { font-size: 11px !important; }
-.onb-palette-name { font-size: 13px !important; }
-.onb-palette-desc { font-size: 11.5px !important; }
-.onb-foot-note { font-size: 12px !important; }
-.palette-pop-note, .palette-desc { font-size: 12px !important; }
-.settings-section-title { font-size: 13.5px !important; }
-.settings-license-row, .sync-box-copy b { font-size: 13px !important; }
-.sync-box-copy span { font-size: 12px !important; }
-.license-tab { font-size: 13px !important; }
-.license-input, .sync-code { font-size: 12px !important; }
-.license-error { font-size: 12.5px !important; }
-.license-hint, .buy-note { font-size: 12px !important; line-height: 1.75 !important; }
-.license-ok { font-size: 13px !important; }
-.license-grid span { font-size: 11.5px !important; }
-.license-grid b { font-size: 13.5px !important; }
-.buy-product { font-size: 20px !important; }
-.buy-price span { font-size: 12.5px !important; }
-.buy-steps div { font-size: 13px !important; }
-.buy-steps b { font-size: 11.5px !important; }
-.buy-row { font-size: 13px !important; }
-.buy-row span { font-size: 11.5px !important; }
-.sync-steps div { font-size: 13px !important; }
-.sync-steps b { font-size: 11.5px !important; }
-.paywall-eyebrow { font-size: 11.5px !important; }
-.paywall-panel.is-compact .paywall-title { font-size: 18px !important; }
-.paywall-panel.is-compact .paywall-desc { font-size: 13px !important; }
+.onb-quote-sub { font-size: 14.5px !important; }
+.onb-point, .onb-head p { font-size: 14.5px !important; }
+.onb-group-label { font-size: 14px !important; }
+.onb-group-label small { font-size: 13.5px !important; }
+.option-card b { font-size: 15px !important; }
+.option-card span { font-size: 13.5px !important; }
+.preset-chip { font-size: 14px !important; }
+.preset-chip small { font-size: 13px !important; }
+.onb-palette-name { font-size: 14px !important; }
+.onb-palette-desc { font-size: 13px !important; }
+.onb-foot-note { font-size: 13.5px !important; }
+.palette-pop-note, .palette-desc { font-size: 13.5px !important; }
+.settings-section-title { font-size: 14.5px !important; }
+.settings-license-row, .sync-box-copy b { font-size: 14px !important; }
+.sync-box-copy span { font-size: 13.5px !important; }
+.license-tab { font-size: 14px !important; }
+.license-input, .sync-code { font-size: 13.5px !important; }
+.license-error { font-size: 14px !important; }
+.license-hint, .buy-note { font-size: 13.5px !important; line-height: 1.75 !important; }
+.license-ok { font-size: 14px !important; }
+.license-grid span { font-size: 13px !important; }
+.license-grid b { font-size: 14.5px !important; }
+.buy-product { font-size: 21px !important; }
+.buy-price span { font-size: 14px !important; }
+.buy-steps div { font-size: 14px !important; }
+.buy-steps b { font-size: 13px !important; }
+.buy-row { font-size: 14px !important; }
+.buy-row span { font-size: 13px !important; }
+.sync-steps div { font-size: 14px !important; }
+.sync-steps b { font-size: 13px !important; }
+.paywall-eyebrow { font-size: 13px !important; }
+.paywall-panel.is-compact .paywall-title { font-size: 19px !important; }
+.paywall-panel.is-compact .paywall-desc { font-size: 14px !important; }
 
 /* 手机：略小一档，避免挤压与溢出 */
 @media (max-width: 680px) {
-  body { font-size: 15.5px; }
-  .hero-lead { font-size: 15.5px !important; }
-  .page-desc { font-size: 14.5px !important; }
-  .detail-title { font-size: 30px !important; }
-  .detail-summary, .key-points li, .framework-list li { font-size: 15.5px !important; }
-  .tr-title { font-size: 14.5px !important; }
-  .tr-meta { font-size: 11.5px !important; }
-  .q-stem { font-size: 19px !important; }
-  .opt-text { font-size: 15px !important; }
-  .fc-prompt { font-size: 15px !important; }
-  .fc-points li { font-size: 15.5px !important; }
-  .card-title { font-size: 20px !important; }
-  .card-sub { font-size: 13.5px !important; }
-  .paywall-title { font-size: 20px !important; }
-  .paywall-desc { font-size: 13.5px !important; }
-  .track-card-top b { font-size: 14px !important; }
-  .phase-goal, .phase-desc { font-size: 13px !important; }
-  .plan-task-text { font-size: 13.5px !important; }
-  .week-row b { font-size: 13.5px !important; }
-  .week-row p { font-size: 12.5px !important; }
-  .school-strengths { font-size: 12.5px !important; }
-  .school-note { font-size: 11.5px !important; }
-  .score-table th, .score-table td { font-size: 12px !important; }
-  .trial-bar-inner { font-size: 12px !important; }
-  .trial-text { font-size: 12px !important; }
-  .license-grid b { font-size: 13px !important; }
+  body { font-size: 16.5px; }
+  .hero-lead { font-size: 16.5px !important; }
+  .page-desc { font-size: 15.5px !important; }
+  .detail-title { font-size: 32px !important; }
+  .detail-summary, .key-points li, .framework-list li { font-size: 16.5px !important; }
+  .tr-title { font-size: 15.5px !important; }
+  .tr-meta { font-size: 13px !important; }
+  .q-stem { font-size: 20px !important; }
+  .opt-text { font-size: 16px !important; }
+  .fc-prompt { font-size: 16px !important; }
+  .fc-points li { font-size: 16.5px !important; }
+  .card-title { font-size: 21px !important; }
+  .card-sub { font-size: 14.5px !important; }
+  .paywall-title { font-size: 21px !important; }
+  .paywall-desc { font-size: 14.5px !important; }
+  .track-card-top b { font-size: 15px !important; }
+  .phase-goal, .phase-desc { font-size: 14px !important; }
+  .plan-task-text { font-size: 14.5px !important; }
+  .week-row b { font-size: 14.5px !important; }
+  .week-row p { font-size: 14px !important; }
+  .school-strengths { font-size: 14px !important; }
+  .school-note { font-size: 13px !important; }
+  .score-table th, .score-table td { font-size: 13.5px !important; }
+  .trial-bar-inner { font-size: 13.5px !important; }
+  .trial-text { font-size: 13.5px !important; }
+  .license-grid b { font-size: 14px !important; }
 }
+
+/* ── v2.1 最小字号兜底：所有可读文字不低于 13px ── */
+.brand-sub, .side-target-date, .side-target-label, .sidebar-foot, .nav-label,
+.tg-char, .tg-title, .detail-progress, .detail-chapter, .detail-back,
+.subject-char, .subject-pill, .ds-num, .fw-num, .inline-ref, .inline-ref b, .inline-ref span,
+.note-status, .rc-char, .related-chip, .related-chip b, .related-chip span,
+.framework-list .fw-num, .kicker, .eyebrow, .mini-label, .section-label,
+.week-idx, .hl-bar-label, .tut-note, .help-top-note, .hero-edit, .hero-meta-dot,
+.card-kicker, .detail-meta, .detail-tag, .choice-key, .result-note, .score-unit,
+.subject-pill-btn i, .tab-badge, .nav-count, .task-check, .tile-badge, .map-legend,
+.outline-count, .side-count, .g-badge, .graph-hint, .mini-tag, .freq-tag,
+.paywall-eyebrow, .trial-tag, .trial-text, .sync-note, .license-note, .form-hint,
+.onb-foot-note, .onb-point, .fc-counter, .rs-note, .due-count, .week-date
+{ font-size: 13px; }
+.framework-list li p { font-size: 14.5px; }
+.me-avatar-sm { font-size: 13px; }
+.related-chip, .subject-pill, .detail-chapter, .inline-ref, .related-chip b, .related-chip span { font-size: 13.5px; }
+.side-target-date { font-size: 13px; }
+.sub-toolbar .subject-pill-btn, .subject-pill-btn { font-size: 13.5px; }
+@media (max-width: 680px) {
+  .brand-sub, .tg-title, .related-chip, .inline-ref, .detail-chapter { font-size: 13px; }
+  .checkin-day small, .checkin-day b { font-size: 12.5px; }
+}
+
+.side-target .side-target-date, #sideTarget .side-target-date, .side-target-date { font-size: 13px !important; }
+.subject-pill .subject-char, .subject-char { font-size: 13px !important; }
+
 
 </style>
   <script>
@@ -2782,6 +3164,7 @@ body { font-size: 16px; }
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/><path d="M12 14.8v2"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.2A1.7 1.7 0 0 0 13.8 4.5H6.2A1.7 1.7 0 0 0 4.5 6.2v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4.4 2.3c-.9.6-1.6 1.2-1.6 2.4"/><path d="M12 17.4h.01"/></symbol>
   </svg>
 
   <div class="app">
@@ -10138,7 +10521,10 @@ body { font-size: 16px; }
     planChecks: {},
     checkins: {},
     customTopics: [],
-    mockRecords: []
+    mockRecords: [],
+    notes: {},
+    highlights: {},
+    tutorialSeen: false
   };
 
   const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
@@ -10327,6 +10713,35 @@ body { font-size: 16px; }
         };
       }).filter(Boolean);
     }
+    // 我的笔记（每个考点一段，可清空）
+    s.notes = {};
+    if (isObj(r.notes)) {
+      Object.keys(r.notes).forEach((id) => {
+        const v = r.notes[id];
+        if (!knownTopic(id) || !isObj(v)) return;
+        const text = clampText(v.text, 6000);
+        if (!text) return;
+        s.notes[id] = { text, updatedAt: Number(v.updatedAt) || Date.now() };
+      });
+    }
+    // 荧光笔 / 下划线：按考点 + 文本块记录字符区间
+    s.highlights = {};
+    const HL_SCOPES = /^(summary|basis|basisNote|examTips|example|mnemonic|keyPoints:\d{1,2}|pitfalls:\d|framework:\d)$/;
+    const HL_COLORS = ['yellow', 'green', 'blue', 'pink', 'ul'];
+    if (isObj(r.highlights)) {
+      Object.keys(r.highlights).forEach((id) => {
+        if (!knownTopic(id) || !Array.isArray(r.highlights[id])) return;
+        const arr = r.highlights[id].slice(0, 300).map((h) => {
+          if (!isObj(h) || !HL_SCOPES.test(String(h.scope || '')) || !HL_COLORS.includes(h.color)) return null;
+          const start = Math.max(0, Math.round(Number(h.start) || 0));
+          const end = Math.max(0, Math.round(Number(h.end) || 0));
+          if (end <= start || end > 4000) return null;
+          return { scope: String(h.scope), start, end, color: h.color };
+        }).filter(Boolean).sort((a, b) => a.start - b.start || a.end - b.end);
+        if (arr.length) s.highlights[id] = arr;
+      });
+    }
+    s.tutorialSeen = !!r.tutorialSeen;
     return s;
   }
 
@@ -10790,7 +11205,7 @@ body { font-size: 16px; }
         title: '完成今日抽背',
         desc: due.length ? `待背 ${due.length} 张 · 约 6 分钟` : '今日抽背已完成，可加练',
         cta: due.length ? '去抽背' : '继续巩固',
-        href: '#/review',
+        href: '#/review?view=cards',
         done: done.includes('review')
       },
       {
@@ -10886,7 +11301,11 @@ body { font-size: 16px; }
       targetSchool: state.targetSchool,
       // 自定义知识点与收藏属于用户内容，清空学习进度时保留
       customTopics: JSON.parse(JSON.stringify(state.customTopics || [])),
-      favorites: (state.favorites || []).slice()
+      favorites: (state.favorites || []).slice(),
+      // 笔记、划线与教程标记属于用户内容，清空学习进度时保留
+      notes: JSON.parse(JSON.stringify(state.notes || {})),
+      highlights: JSON.parse(JSON.stringify(state.highlights || {})),
+      tutorialSeen: !!state.tutorialSeen
     };
     Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)), keep);
     rebuildTopics();
@@ -10895,6 +11314,79 @@ body { font-size: 16px; }
   function setOnboarded() {
     state.onboarded = true;
     save();
+  }
+  function setTutorialSeen() {
+    state.tutorialSeen = true;
+    save();
+  }
+
+  /* ────────── 我的笔记 / 荧光笔 / 下划线 ────────── */
+  function noteFor(id) {
+    const n = state.notes && state.notes[id];
+    return n && typeof n.text === 'string' ? n.text : '';
+  }
+  function setNote(id, text) {
+    if (!topicsById[id]) return false;
+    if (!isObj(state.notes)) state.notes = {};
+    const clean = clampText(text, 6000);
+    if (!clean) { delete state.notes[id]; save(); return true; }
+    state.notes[id] = { text: clean, updatedAt: Date.now() };
+    save();
+    return true;
+  }
+  function deleteNote(id) {
+    if (state.notes && state.notes[id]) { delete state.notes[id]; save(); return true; }
+    return false;
+  }
+  function notesList() {
+    if (!isObj(state.notes)) return [];
+    return Object.keys(state.notes).map((id) => {
+      const n = state.notes[id];
+      return { id, text: n?.text || '', updatedAt: n?.updatedAt || 0, topic: topicsById[id] || null };
+    }).filter((n) => n.topic && n.text).sort((a, b) => b.updatedAt - a.updatedAt);
+  }
+  function highlightsFor(id, scope) {
+    const arr = state.highlights && state.highlights[id];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((h) => h.scope === scope).slice().sort((a, b) => a.start - b.start || a.end - b.end);
+  }
+  function addHighlight(id, scope, start, end, color) {
+    if (!topicsById[id]) return false;
+    if (!['yellow', 'green', 'blue', 'pink', 'ul'].includes(color)) return false;
+    const a = Math.max(0, Math.round(Number(start) || 0));
+    const b = Math.max(0, Math.round(Number(end) || 0));
+    if (b <= a) return false;
+    if (!isObj(state.highlights)) state.highlights = {};
+    const arr = Array.isArray(state.highlights[id]) ? state.highlights[id] : [];
+    // 同一区域重叠时先移除旧标记，再放新标记
+    const kept = arr.filter((h) => !(h.scope === scope && h.start < b && h.end > a));
+    kept.push({ scope, start: a, end: b, color });
+    kept.sort((x, y) => x.start - y.start || x.end - y.end);
+    state.highlights[id] = kept.slice(0, 300);
+    save();
+    return true;
+  }
+  function removeHighlightRange(id, scope, start, end) {
+    const arr = state.highlights && state.highlights[id];
+    if (!Array.isArray(arr)) return false;
+    const a = Math.max(0, Math.round(Number(start) || 0));
+    const b = Math.max(0, Math.round(Number(end) || 0));
+    const kept = arr.filter((h) => !(h.scope === scope && h.start < b && h.end > a));
+    if (kept.length === arr.length) return false;
+    if (kept.length) state.highlights[id] = kept; else delete state.highlights[id];
+    save();
+    return true;
+  }
+  function highlightsList() {
+    if (!isObj(state.highlights)) return [];
+    return Object.keys(state.highlights).map((id) => {
+      const items = Array.isArray(state.highlights[id]) ? state.highlights[id] : [];
+      return { id, items: items.slice(), topic: topicsById[id] || null };
+    }).filter((x) => x.topic && x.items.length).sort((a, b) => b.items.length - a.items.length);
+  }
+  function highlightCount(id) {
+    const arr = state.highlights && state.highlights[id];
+    return Array.isArray(arr) ? arr.length : 0;
   }
 
   F.store = {
@@ -10923,6 +11415,8 @@ body { font-size: 16px; }
     dailyTasks, toggleTask, taskDone, isCheckedIn, checkInToday, dailyProgress,
     // 我的知识点
     addCustomTopic, updateCustomTopic, deleteCustomTopic, getCustomTopic,
+    // 笔记 / 划线 / 教程
+    noteFor, setNote, deleteNote, notesList, highlightsFor, addHighlight, removeHighlightRange, highlightsList, highlightCount, setTutorialSeen,
     // 关联
     lawsForTopic, casesForTopic, topicLabel,
     // 数据管理
@@ -11564,7 +12058,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </script>
   <script>
 /* ── inlined: assets/js/views/home.js ── */
-/* 法研 · 学习总览 */
+/* 法研 · 学习台（模块大卡片首页） */
 (function () {
   const F = (window.FAYAN = window.FAYAN || {});
   const S = F.store;
@@ -11572,16 +12066,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const D = F.DATA;
   F.views = F.views || {};
 
-  function taskRow(t) {
-    return `<div class="task-row ${t.done ? 'is-done' : ''}" data-task-row="${t.id}">
-      <button type="button" class="task-check ${t.done ? 'is-done' : ''}" data-task-toggle="${t.id}" aria-pressed="${t.done}" aria-label="${t.done ? '取消完成' : '标记完成'}：${U.esc(t.title)}">${t.done ? U.icon('check') : ''}</button>
-      <span class="task-ico">${U.icon(t.icon)}</span>
-      <div class="task-copy">
-        <div class="task-title">${U.esc(t.title)}</div>
-        <div class="task-desc">${U.esc(t.desc)}</div>
-      </div>
-      <a class="task-go" href="${U.esc(t.href)}">${U.esc(t.cta)}${U.icon('chevron-right')}</a>
-    </div>`;
+  function tile({ icon, tone = '', title, desc, meta, href, badge = '' }) {
+    return `<a class="hub-tile ${tone ? `tone-${tone}` : ''}" href="${href}">
+      <span class="hub-tile-ico">${U.esc(icon)}</span>
+      <span class="hub-tile-copy">
+        <span class="hub-tile-title">${U.esc(title)}</span>
+        <span class="hub-tile-desc">${U.esc(desc)}</span>
+      </span>
+      <span class="hub-tile-foot">${badge ? `<span class="hub-tile-badge">${U.esc(badge)}</span>` : ''}<span class="hub-tile-meta">${U.esc(meta)}</span><span class="hub-tile-go">${U.icon('arrow-right')}</span></span>
+    </a>`;
   }
 
   function homeHTML() {
@@ -11591,94 +12084,36 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const A = F.access;
     const trial = !!(A && !A.isLicensed());
     const next = trial ? A.nextFreeTopic() : S.nextTopic();
-    const tasks = S.dailyTasks().map((t) => {
-      if (!trial) return t;
-      if (t.id === 'learn') {
-        return Object.assign({}, t, {
-          desc: next ? `${next.subjectName} · ${next.title}（试看）` : '从免费考点开始',
-          href: next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics'
-        });
-      }
-      return Object.assign({}, t, {
-        cta: '解锁',
-        desc: t.id === 'review' ? '抽背与间隔复习 · 完整版功能' : '刷题、模考与错题本 · 完整版功能'
-      });
-    });
+    const tasks = S.dailyTasks();
     const doneCount = tasks.filter((t) => t.done).length;
     const phaseInfo = S.currentPhase();
-    const phase = phaseInfo.phase;
-    const phaseProg = phase ? S.phaseProgress(phase) : null;
-    const remaining = S.remainingQueue('all').length;
-    const stats = S.practiceStats();
-    const streak = S.streak();
-    const week = S.weekActivity();
+    const phase = phaseInfo?.phase;
     const daily = S.dailyProgress();
+    const streak = S.streak();
     const checkedIn = S.isCheckedIn();
     const school = S.state.targetSchool || '目标院校待定';
-
     const dayTitle = info.passed
-      ? `目标日已过，<br>重新定个坐标吧。`
+      ? '目标日已过，<br>重新定个坐标吧。'
       : info.daysLeft === 0
         ? `今天，就是<br><span class="hero-days">${U.esc(info.label)}</span>。`
         : `距离 ${U.esc(info.label)}，<br>还有 <span class="hero-days">${info.daysLeft}</span> 天。`;
     const heroLead = next
-      ? `今天，从「${U.esc(next.title)}」开始。先读懂一个考点，再把它背下来、练对。`
-      : '从考点库挑一个主题，开始今天的学习。';
+      ? `今天从「${U.esc(next.title)}」开始；点下方大卡片进入具体任务与进度。`
+      : '从知识库挑一个主题开始；任务、进度和打卡都在下方大卡片里。';
 
-    const recs = (() => {
-      const pool = trial ? A.freeTopics() : D.topics;
-      let list = pool.filter((t) => S.state.mastery[t.id] !== 'mastered' && t.frequency === '高频').slice(0, 4);
-      if (!list.length) list = pool.filter((t) => S.state.mastery[t.id] !== 'mastered').slice(0, 4);
-      if (!list.length) list = pool.filter((t) => t.frequency === '高频').slice(0, 4);
-      return list;
-    })();
-
-    const subjectRows = D.subjects.map((s) => {
-      const p = S.subjectProgress(s.id);
-      return `<a class="subject-row subj-${U.esc(s.id)}" href="#/topics?subject=${encodeURIComponent(s.id)}">
-        <span class="subject-badge">${U.esc(s.char)}</span>
-        <span class="subject-main">
-          <span class="subject-line"><b>${U.esc(s.name)}</b><span class="subject-count">${p.mastered} / ${p.total} 已掌握</span></span>
-          <span class="progress"><span style="width:${p.percent}%;--c:var(${U.esc(s.colorVar)})"></span></span>
-        </span>
-        <span class="subject-pct">${p.percent}%</span>
-        ${U.icon('chevron-right')}
-      </a>`;
-    }).join('');
-
-    const recRows = recs.map((t) => `<a class="mini-topic" href="#/topics?id=${encodeURIComponent(t.id)}">
-      <span class="mini-char subj-${U.esc(t.subject)}">${U.esc(t.subjectChar)}</span>
-      <span class="mini-main">
-        <span class="mini-title">${U.esc(t.title)}</span>
-        <span class="mini-meta">${U.esc(t.subjectName)} · ${U.esc(t.chapter)} · ${U.esc(t.frequency)}</span>
-      </span>
-      ${U.masteryMark(t.id)}
-      ${U.icon('chevron-right')}
-    </a>`).join('');
-
-    const phaseSteps = D.phases.length ? D.phases.map((p, i) => {
-      const isCurrent = i === phaseInfo.index;
-      const isPast = i < phaseInfo.index;
-      const prog = S.phaseProgress(p);
-      return `<a class="phase-step ${isCurrent ? 'is-current' : ''} ${isPast ? 'is-past' : ''}" href="#/plan?tab=phases">
-        <span class="phase-num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="phase-copy"><b>${U.esc(p.name)}</b><small>${U.esc(p.window)} · ${prog.done}/${prog.total} 项</small></span>
-        ${isCurrent ? '<em class="phase-now">当前</em>' : isPast ? `<span class="phase-done">${U.icon('check')}</span>` : ''}
-      </a>`;
-    }).join('') : '';
-
-    return `<div class="page home-page">
-      <section class="hero">
-        <div class="hero-copy">
+    return `<div class="page home-page hub-page">
+      <section class="hub-hero">
+        <div class="hub-hero-main">
           <div class="hero-eyebrow">
             <span class="hero-chip">${U.icon('target')} ${U.esc(info.label)} · ${U.esc(track.name)}</span>
             ${phase ? `<span class="hero-phase">${U.esc(phase.name)}阶段</span>` : ''}
+            ${trial ? '<span class="hero-phase">试看版</span>' : ''}
           </div>
           <h1 class="hero-title">${dayTitle}</h1>
           <p class="hero-lead">${heroLead}</p>
           <div class="hero-actions">
             <a class="btn btn-lg btn-hero-primary" href="${next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics'}">开始今日学习 ${U.icon('arrow-right', 'icon-right')}</a>
-            <a class="btn btn-lg btn-hero-ghost" href="#/plan?tab=phases">查看备考路线</a>
+            <a class="btn btn-lg btn-hero-ghost" href="#/tasks">今日任务</a>
           </div>
           <div class="hero-meta">
             <span>${U.icon('clock')} 目标日 ${U.esc(info.dateCN)}</span>
@@ -11687,86 +12122,22 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <button type="button" class="hero-edit" data-action="open-settings">调整 ${U.icon('chevron-right')}</button>
           </div>
         </div>
-        <aside class="hero-panel" aria-label="今日任务">
-          <div class="hero-panel-head">
-            <div>
-              <div class="hero-panel-eyebrow">今日学习台</div>
-              <h2 class="hero-panel-title">今日任务</h2>
-            </div>
-            <div class="hero-panel-count"><span data-task-count>${doneCount}</span> / 3</div>
-          </div>
-          <div class="task-list">
-            ${tasks.map(taskRow).join('')}
-          </div>
-          <div class="hero-panel-foot" data-task-foot>${doneCount === 3 ? `${U.icon('check')} 今日任务已完成，记得打卡。` : '完成今日任务后，记得在下方打卡。'}</div>
-        </aside>
-      </section>
-
-      <section class="overview-strip card" aria-label="学习数据概览">
-        <div class="metric">
-          <span class="metric-label">学习总进度</span>
-          <div class="metric-value"><b>${progress.mastered}</b><span class="metric-unit">/ ${progress.total}</span></div>
-          <div class="progress metric-progress"><span style="width:${progress.percent}%"></span></div>
-          <div class="metric-sub">${progress.percent}% 已掌握 · 学习中 ${progress.learning}</div>
-        </div>
-        <div class="metric">
-          <span class="metric-label">今日学习进度</span>
-          <div class="metric-value"><b data-daily-pct>${daily.percent}</b><span class="metric-unit">%</span></div>
-          <div class="metric-sub" data-daily-sub>任务 ${daily.tasksDone}/3 · 抽背 ${daily.reviewsDone}/8 · 刷题 ${daily.quizDone}/10</div>
-        </div>
-        <div class="metric">
-          <span class="metric-label">刷题量与正确率</span>
-          <div class="metric-value">${stats.accuracy === null ? '<b class="is-empty">—</b>' : `<b>${stats.accuracy}</b><span class="metric-unit">%</span>`}</div>
-          <div class="metric-sub">${stats.attempts ? `累计作答 ${stats.attempts} 题 · 错题 ${stats.wrongTotal} 道` : '还没有作答记录，先去模考或刷一组'}</div>
-        </div>
-        <div class="metric metric-checkin">
-          <span class="metric-label">连续打卡</span>
-          <div class="metric-value"><b data-streak>${streak}</b><span class="metric-unit">天</span></div>
-          <div class="metric-sub week-dots" aria-label="最近七天打卡情况">
-            <span class="week-dots-row" data-week-dots>${week.map((d) => `<span class="week-dot ${d.active ? 'is-active' : ''} ${d.isToday ? 'is-today' : ''}" title="${U.esc(d.date)} 周${U.esc(d.weekday)}${d.active ? ' · 已学习' : ' · 未学习'}"></span>`).join('')}</span>
-            <button type="button" class="checkin-btn ${checkedIn ? 'is-on' : ''}" data-checkin ${checkedIn ? 'disabled' : ''}>${checkedIn ? `${U.icon('check')} 今日已打卡` : `${U.icon('flame')} 今日打卡`}</button>
-          </div>
+        <div class="hub-hero-side">
+          <div class="hub-hero-stat"><span>今日进度</span><b>${daily.percent}<i>%</i></b><small>${doneCount}/3 任务 · 抽背 ${daily.reviewsDone}/8 · 刷题 ${daily.quizDone}/10</small></div>
+          <div class="hub-hero-stat"><span>总掌握</span><b>${progress.mastered}<i> / ${progress.total}</i></b><small>${progress.percent}% 已掌握 · 连续 ${streak} 天${checkedIn ? ' · 今日已打卡' : ''}</small></div>
         </div>
       </section>
 
-      <div class="home-grid">
-        <section class="card home-card subject-card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">五科掌握</h2>
-              <p class="card-sub">按学科看进度，点击进入对应考点。</p>
-            </div>
-            <a class="text-link small" href="#/topics">全部考点 ${U.icon('arrow-right')}</a>
-          </div>
-          <div class="subject-list">${subjectRows}</div>
-        </section>
-
-        <section class="card home-card rec-card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">接下来学什么</h2>
-              <p class="card-sub">按章节顺序与考频，为你挑出尚未掌握的考点。</p>
-            </div>
-            <a class="text-link small" href="#/topics?filter=high">高频考点 ${U.icon('arrow-right')}</a>
-          </div>
-          <div class="mini-list">${recRows || U.emptyState({ icon: 'check', title: '五科已全部掌握', desc: '可以回到考点库挑重点复盘，或去刷题保持手感。', action: `<a class="btn btn-sm btn-secondary" href="#/practice">去刷题</a>` })}</div>
-        </section>
-      </div>
-
-      ${D.phases.length ? `<section class="card phase-rail-card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">备考路线</h2>
-            <p class="card-sub">${phase ? `当前在「${U.esc(phase.name)}」阶段 · 已完成 ${phaseProg.done}/${phaseProg.total} 项任务` : '四个阶段，一步步来。'}</p>
-          </div>
-          <a class="text-link small" href="#/plan?tab=phases">阶段计划 ${U.icon('arrow-right')}</a>
-        </div>
-        <div class="phase-rail">${phaseSteps}</div>
-      </section>` : ''}
+      <section class="hub-grid cols-2 hub-grid-study" aria-label="学习台功能">
+        ${tile({ icon: '任', tone: 'accent', title: '今日任务', desc: '系统必做 + 自己添加', meta: `${doneCount} / 3 已完成`, href: '#/tasks' })}
+        ${tile({ icon: '进', tone: 'green', title: '学习进度', desc: '总进度 · 五科 · 正确率', meta: `${progress.mastered} / ${progress.total} 已掌握`, href: '#/progress' })}
+        ${tile({ icon: '卡', tone: 'gold', title: '每日打卡', desc: '连续打卡 · 本周记录', meta: `连续 ${streak} 天${checkedIn ? ' · 已打卡' : ''}`, href: '#/checkin' })}
+        ${tile({ icon: '学', tone: 'blue', title: '继续学习', desc: next ? '接着上次的考点开始' : '去知识库挑一个主题', meta: next ? `${next.subjectName} · ${next.frequency}` : '知识库', href: next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics' })}
+      </section>
 
       <footer class="home-foot">
         <span>${U.icon('scales')} 法研 · 法学考研知识体系</span>
-        <span>内容以法硕联考考试分析口径为主，具体以当年大纲与官方公告为准。</span>
+        <span>五个模块：学习台 / 知识库 / 刷题 / 背诵 / 计划；右上角“我的”放授权、同步码与设置。</span>
         <span>学习进度仅保存在本机浏览器。</span>
       </footer>
     </div>`;
@@ -11774,53 +12145,501 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   function render(container) {
     container.innerHTML = homeHTML();
+    if (F.app && F.app.setPage) F.app.setPage({ group: '学习台', label: '学习台' });
+  }
+
+  F.views.home = { render };
+})(window);
+
+</script>
+  <script>
+/* ── inlined: assets/js/views/study.js ── */
+/* 法研 · 学习台子页：今日任务 / 学习进度 / 每日打卡 */
+(function () {
+  const F = (window.FAYAN = window.FAYAN || {});
+  const S = F.store;
+  const U = F.ui;
+  const D = F.DATA;
+  F.views = F.views || {};
+
+  function backToHome() {
+    return `<a class="btn btn-secondary btn-sm" href="#/home">${U.icon('arrow-left')} 返回学习台</a>`;
+  }
+
+  /* ────────── 今日任务 ────────── */
+  function taskRow(t, trial) {
+    const lockedTask = trial && t.id !== 'learn';
+    return `<div class="task-row ${t.done ? 'is-done' : ''}" data-task-row="${t.id}">
+      <button type="button" class="task-check ${t.done ? 'is-done' : ''}" data-task-toggle="${t.id}" aria-pressed="${t.done}" aria-label="${t.done ? '取消完成' : '标记完成'}：${U.esc(t.title)}">${t.done ? U.icon('check') : ''}</button>
+      <span class="task-ico">${U.icon(t.icon)}</span>
+      <div class="task-copy">
+        <div class="task-title">${U.esc(t.title)}${lockedTask ? '<span class="tr-lock-tag">完整版</span>' : ''}</div>
+        <div class="task-desc">${U.esc(lockedTask ? (t.id === 'review' ? '抽背与间隔复习 · 完整版功能' : '刷题、模考与错题本 · 完整版功能') : t.desc)}</div>
+      </div>
+      <a class="task-go" href="${U.esc(t.href)}">${U.esc(lockedTask ? '解锁' : t.cta)}${U.icon('chevron-right')}</a>
+    </div>`;
+  }
+  function tasksHTML() {
+    const info = S.targetInfo();
+    const A = F.access;
+    const trial = !!(A && !A.isLicensed());
+    const next = trial ? A.nextFreeTopic() : S.nextTopic();
+    const raw = S.dailyTasks();
+    const tasks = raw.map((t) => {
+      if (!trial) return t;
+      if (t.id === 'learn') return Object.assign({}, t, { desc: next ? `${next.subjectName} · ${next.title}（试看）` : '从免费考点开始', href: next ? `#/topics?id=${encodeURIComponent(next.id)}` : '#/topics' });
+      return t;
+    });
+    const doneCount = tasks.filter((t) => t.done).length;
+    const daily = S.dailyProgress();
+    const checkedIn = S.isCheckedIn();
+    return `<div class="page study-page">
+      ${U.pageHead({ eyebrow: '学习台', title: '今日任务', desc: `今天是 ${U.esc(S.todayStr())}。先把系统安排的必做做完；任务可以勾选，完成后记得打卡。`, actions: backToHome() })}
+      <div class="study-grid">
+        <section class="card study-card">
+          <div class="card-head">
+            <div><h2 class="card-title">今日必做 <span class="head-count">${doneCount} / 3</span></h2><p class="card-sub">系统按“精读考点 + 记忆曲线复习 + 刷题”安排；下一批将支持自己添加/删除任务。</p></div>
+            <button type="button" class="btn btn-sm ${checkedIn ? 'btn-secondary' : 'btn-primary'}" data-checkin ${checkedIn ? 'disabled' : ''}>${checkedIn ? `${U.icon('check')} 今日已打卡` : `${U.icon('flame')} 今日打卡`}</button>
+          </div>
+          <div class="task-list">${tasks.map((t) => taskRow(t, trial)).join('')}</div>
+          <div class="task-foot">
+            <div class="task-progress"><span>今日进度</span><b>${daily.percent}%</b><div class="progress"><span style="width:${daily.percent}%"></span></div><small>任务 ${daily.tasksDone}/3 · 抽背 ${daily.reviewsDone}/8 · 刷题 ${daily.quizDone}/10</small></div>
+            <div class="study-quick"><a class="btn btn-secondary btn-sm" href="#/progress">看学习进度 ${U.icon('arrow-right')}</a><a class="btn btn-ghost btn-sm" href="#/plan?tab=phases">看阶段计划</a></div>
+          </div>
+        </section>
+        <aside class="card study-side">
+          <div class="section-label">今日提示</div>
+          <h2 class="card-title">三件事，按顺序做</h2>
+          <ol class="study-steps">
+            <li><b>精读 1 个考点</b><span>先看要点，再合上想一遍；需要时用荧光笔划出关键词。</span></li>
+            <li><b>完成今日抽背</b><span>按记忆曲线复习到期的卡；不认识的回炉。</span></li>
+            <li><b>刷 10 道题</b><span>做完看解析，错题自动进错题本。</span></li>
+          </ol>
+          <div class="data-note">${U.icon('info')} 每日任务自定义、阶段性计划与一周节奏将在下一批开放；现有任务先按系统推荐执行。</div>
+        </aside>
+      </div>
+      <footer class="home-foot"><span>${U.icon('target')} 法研 · 今日任务</span><span>${U.esc(info.label)} · 目标日 ${U.esc(info.dateCN)}</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderTasks(container) {
+    container.innerHTML = tasksHTML();
     container.querySelectorAll('[data-task-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.taskToggle;
-        if (F.access && !F.access.isLicensed() && id !== 'learn') {
-          F.access.openLicenseModal({ buy: true });
-          return;
-        }
+        if (F.access && !F.access.isLicensed() && id !== 'learn') { F.access.openLicenseModal({ buy: true }); return; }
         const done = S.toggleTask(id);
-        const row = btn.closest('.task-row');
-        if (row) row.classList.toggle('is-done', done);
-        btn.classList.toggle('is-done', done);
-        btn.setAttribute('aria-pressed', String(done));
-        btn.setAttribute('aria-label', `${done ? '取消完成' : '标记完成'}：${row?.querySelector('.task-title')?.textContent || ''}`);
-        btn.innerHTML = done ? U.icon('check') : '';
-        const doneCount = S.dailyTasks().filter((t) => t.done).length;
-        const countEl = container.querySelector('[data-task-count]');
-        if (countEl) countEl.textContent = String(doneCount);
-        const foot = container.querySelector('[data-task-foot]');
-        if (foot) foot.innerHTML = doneCount === 3 ? `${U.icon('check')} 今日任务已完成，记得打卡。` : '完成今日任务后，记得在下方打卡。';
-        const streakEl = container.querySelector('[data-streak]');
-        if (streakEl) streakEl.textContent = String(S.streak());
-        const dp = S.dailyProgress();
-        const pctEl = container.querySelector('[data-daily-pct]');
-        if (pctEl) pctEl.textContent = String(dp.percent);
-        const subEl = container.querySelector('[data-daily-sub]');
-        if (subEl) subEl.textContent = `任务 ${dp.tasksDone}/3 · 抽背 ${dp.reviewsDone}/8 · 刷题 ${dp.quizDone}/10`;
-        if (done) U.toast(doneCount === 3 ? '今日任务已全部完成，记得打卡' : '已标记完成，继续按自己的节奏来');
+        // 重绘当前页，保持进度/统计一致
+        renderTasks(container);
+        if (done) U.toast(S.dailyTasks().filter((t) => t.done).length === 3 ? '今日任务已全部完成，记得打卡' : '已标记完成，继续按自己的节奏来');
       });
     });
     const checkBtn = container.querySelector('[data-checkin]');
     checkBtn?.addEventListener('click', () => {
       if (S.isCheckedIn()) { U.toast('今天已经打过卡了', 'info'); return; }
       S.checkInToday();
-      const weekNow = S.weekActivity();
-      checkBtn.classList.add('is-on');
-      checkBtn.disabled = true;
-      checkBtn.innerHTML = `${U.icon('check')} 今日已打卡`;
-      const streakEl = container.querySelector('[data-streak]');
-      if (streakEl) streakEl.textContent = String(S.streak());
-      const dotsEl = container.querySelector('[data-week-dots]');
-      if (dotsEl) dotsEl.innerHTML = weekNow.map((d) => `<span class="week-dot ${d.active ? 'is-active' : ''} ${d.isToday ? 'is-today' : ''}" title="${U.esc(d.date)} 周${U.esc(d.weekday)}${d.active ? ' · 已学习' : ' · 未学习'}"></span>`).join('');
+      renderTasks(container);
       U.toast(`打卡成功 · 连续学习 ${S.streak()} 天`);
     });
-    if (F.app && F.app.setPage) F.app.setPage({ group: '学习', label: '学习总览' });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '学习台', label: '今日任务' });
   }
 
-  F.views.home = { render };
+  /* ────────── 学习进度 ────────── */
+  function progressHTML() {
+    const info = S.targetInfo();
+    const A = F.access;
+    const trial = !!(A && !A.isLicensed());
+    const progress = S.overallProgress();
+    const daily = S.dailyProgress();
+    const stats = S.practiceStats();
+    const streak = S.streak();
+    const subjectRows = D.subjects.map((s) => {
+      const p = S.subjectProgress(s.id);
+      const sm = S.subjectMastery ? S.subjectMastery(s.id) : null;
+      return `<a class="subject-row subj-${U.esc(s.id)}" href="#/topics?subject=${encodeURIComponent(s.id)}">
+        <span class="subject-badge">${U.esc(s.char)}</span>
+        <span class="subject-main"><span class="subject-line"><b>${U.esc(s.name)}</b><span class="subject-count">${p.mastered} / ${p.total} 已掌握${sm && sm.score !== undefined ? ` · 掌握度 ${sm.score}` : ''}</span></span><span class="progress"><span style="width:${p.percent}%;--c:var(${U.esc(s.colorVar)})"></span></span></span>
+        <span class="subject-pct">${p.percent}%</span>${U.icon('chevron-right')}
+      </a>`;
+    }).join('');
+    const pool = trial ? A.freeTopics() : D.topics;
+    let recs = pool.filter((t) => S.state.mastery[t.id] !== 'mastered' && t.frequency === '高频').slice(0, 4);
+    if (!recs.length) recs = pool.filter((t) => S.state.mastery[t.id] !== 'mastered').slice(0, 4);
+    if (!recs.length) recs = pool.slice(0, 4);
+    const recRows = recs.map((t) => `<a class="mini-topic" href="#/topics?id=${encodeURIComponent(t.id)}"><span class="mini-char subj-${U.esc(t.subject)}">${U.esc(t.subjectChar)}</span><span class="mini-main"><span class="mini-title">${U.esc(t.title)}</span><span class="mini-meta">${U.esc(t.subjectName)} · ${U.esc(t.chapter)} · ${U.esc(t.frequency)}</span></span>${U.masteryMark(t.id)}${U.icon('chevron-right')}</a>`).join('');
+    return `<div class="page study-page">
+      ${U.pageHead({ eyebrow: '学习台', title: '学习进度', desc: '只看数据：总进度、今日进度、五科掌握、刷题与背诵。具体内容回到对应模块。', actions: backToHome() })}
+      <section class="overview-strip card" aria-label="学习数据概览">
+        <div class="metric"><span class="metric-label">学习总进度</span><div class="metric-value"><b>${progress.mastered}</b><span class="metric-unit">/ ${progress.total}</span></div><div class="progress metric-progress"><span style="width:${progress.percent}%"></span></div><div class="metric-sub">${progress.percent}% 已掌握 · 学习中 ${progress.learning}</div></div>
+        <div class="metric"><span class="metric-label">今日学习进度</span><div class="metric-value"><b>${daily.percent}</b><span class="metric-unit">%</span></div><div class="metric-sub" data-daily-sub>任务 ${daily.tasksDone}/3 · 抽背 ${daily.reviewsDone}/8 · 刷题 ${daily.quizDone}/10</div></div>
+        <div class="metric"><span class="metric-label">刷题量与正确率</span><div class="metric-value">${stats.accuracy === null ? '<b class="is-empty">—</b>' : `<b>${stats.accuracy}</b><span class="metric-unit">%</span>`}</div><div class="metric-sub">累计作答 ${stats.attempts} 题${stats.attempts ? ` · 答对 ${stats.correct} 题次` : ' · 还没有作答记录'}</div></div>
+        <div class="metric"><span class="metric-label">连续打卡</span><div class="metric-value"><b>${streak}</b><span class="metric-unit">天</span></div><div class="metric-sub">${S.isCheckedIn() ? '今日已打卡' : '今天还没打卡'}${trial ? ' · 试看版' : ''}</div></div>
+      </section>
+      <div class="study-two-col">
+        <section class="card">
+          <div class="card-head"><div><h2 class="card-title">五科掌握</h2><p class="card-sub">按学科看已掌握数量与百分比，点击进入对应考点。</p></div><a class="text-link small" href="#/topics">全部考点 ${U.icon('arrow-right')}</a></div>
+          <div class="subject-list">${subjectRows}</div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2 class="card-title">接下来学什么</h2><p class="card-sub">按章节顺序与考频，挑出尚未掌握的考点。</p></div><a class="text-link small" href="#/topics?filter=high">高频考点 ${U.icon('arrow-right')}</a></div>
+          <div class="mini-list">${recRows}</div>
+        </section>
+      </div>
+      <footer class="home-foot"><span>${U.icon('scales')} 法研 · 学习进度</span><span>${U.esc(info.label)} · 目标日 ${U.esc(info.dateCN)}</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderProgress(container) {
+    container.innerHTML = progressHTML();
+    if (F.app && F.app.setPage) F.app.setPage({ group: '学习台', label: '学习进度' });
+  }
+
+  /* ────────── 每日打卡 ────────── */
+  function checkinHTML() {
+    const info = S.targetInfo();
+    const week = S.weekActivity();
+    const checkedIn = S.isCheckedIn();
+    const streak = S.streak();
+    const daily = S.dailyProgress();
+    const stats = S.practiceStats();
+    return `<div class="page study-page">
+      ${U.pageHead({ eyebrow: '学习台', title: '每日打卡', desc: '连续记录每天的学习；打卡与学习活动都会计入。', actions: backToHome() })}
+      <div class="study-two-col">
+        <section class="card checkin-card">
+          <div class="checkin-head">
+            <div><div class="section-label">连续打卡</div><div class="checkin-days"><b>${streak}</b><span>天</span></div><p class="card-sub">${streak ? '保持节奏，比一次学很久更重要。' : '今天开始，先打第一个卡。'}</p></div>
+            <button type="button" class="btn ${checkedIn ? 'btn-secondary' : 'btn-primary'} btn-lg" data-checkin ${checkedIn ? 'disabled' : ''}>${checkedIn ? `${U.icon('check')} 今日已打卡` : `${U.icon('flame')} 今日打卡`}</button>
+          </div>
+          <div class="checkin-week">
+            <div class="mini-label">本周 7 天</div>
+            <div class="checkin-dots" data-week-dots>${week.map((d) => `<span class="checkin-day ${d.active ? 'is-active' : ''} ${d.isToday ? 'is-today' : ''}"><span class="week-dot ${d.active ? 'is-active' : ''}"></span><small>${U.esc(d.weekday)}</small><b>${U.esc(String(d.date).slice(5))}</b></span>`).join('')}</div>
+          </div>
+          <div class="data-note">${U.icon('info')} 打卡不是目的：当天有学习活动（任务/抽背/刷题/读考点）后打卡，才会让连续天数更有意义。</div>
+        </section>
+        <section class="card">
+          <div class="card-head"><div><h2 class="card-title">今日完成情况</h2><p class="card-sub">任务、抽背、刷题三项完成得越多，今日进度越高。</p></div></div>
+          <div class="checkin-metrics">
+            <div><span>今日进度</span><b>${daily.percent}%</b><small>任务 ${daily.tasksDone}/3 · 抽背 ${daily.reviewsDone}/8 · 刷题 ${daily.quizDone}/10</small></div>
+            <div><span>累计作答</span><b>${stats.attempts}<i> 题</i></b><small>正确率 ${stats.accuracy === null ? '—' : `${stats.accuracy}%`} · 错题 ${stats.wrongTotal} 道</small></div>
+            <div><span>学习总进度</span><b>${S.masteredCount()}<i> / ${D.topics.length}</i></b><small>${S.overallProgress().percent}% 已掌握</small></div>
+          </div>
+          <div class="study-quick"><a class="btn btn-secondary btn-sm" href="#/tasks">去完成今日任务 ${U.icon('arrow-right')}</a><a class="btn btn-ghost btn-sm" href="#/progress">看学习进度</a></div>
+        </section>
+      </div>
+      <footer class="home-foot"><span>${U.icon('flame')} 法研 · 每日打卡</span><span>${U.esc(info.label)} · 目标日 ${U.esc(info.dateCN)}</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderCheckin(container) {
+    container.innerHTML = checkinHTML();
+    const btn = container.querySelector('[data-checkin]');
+    btn?.addEventListener('click', () => {
+      if (S.isCheckedIn()) { U.toast('今天已经打过卡了', 'info'); return; }
+      S.checkInToday();
+      renderCheckin(container);
+      U.toast(`打卡成功 · 连续学习 ${S.streak()} 天`);
+    });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '学习台', label: '每日打卡' });
+  }
+
+  F.views.tasks = { render: renderTasks };
+  F.views.progress = { render: renderProgress };
+  F.views.checkin = { render: renderCheckin };
+})(window);
+
+</script>
+  <script>
+/* ── inlined: assets/js/views/library.js ── */
+/* 法研 · 知识库：模块首页 / 收藏夹 / 笔记与划线 / 资料库 / 添加知识点 */
+(function () {
+  const F = (window.FAYAN = window.FAYAN || {});
+  const S = F.store;
+  const U = F.ui;
+  const D = F.DATA;
+  F.views = F.views || {};
+
+  function backLibrary() {
+    return `<a class="btn btn-secondary btn-sm" href="#/library">${U.icon('arrow-left')} 返回知识库</a>`;
+  }
+  function tile({ icon, tone = '', title, desc, meta, href, badge = '', soon = false }) {
+    return `<a class="hub-tile ${tone ? `tone-${tone}` : ''} ${soon ? 'is-soon' : ''}" href="${href}">
+      ${badge ? `<span class="hub-tile-badge">${U.esc(badge)}</span>` : ''}
+      <span class="hub-tile-ico">${U.esc(icon)}</span>
+      <span class="hub-tile-copy">
+        <span class="hub-tile-title">${U.esc(title)}</span>
+        <span class="hub-tile-desc">${U.esc(desc)}</span>
+      </span>
+      <span class="hub-tile-foot"><span class="hub-tile-meta">${U.esc(meta)}</span><span class="hub-tile-go">${U.icon('arrow-right')}</span></span>
+    </a>`;
+  }
+
+  /* ────────── 知识库首页 ────────── */
+  function libraryHTML() {
+    const favCount = S.state.favorites.length;
+    const notes = S.notesList();
+    const marks = S.highlightsList();
+    const markCount = marks.reduce((n, m) => n + m.items.length, 0);
+    const customCount = S.state.customTopics.length;
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '学习', title: '知识库', desc: '点大卡片进入；这里只放功能入口，不铺正文。' })}
+      <section class="hub-grid cols-3" aria-label="知识库功能">
+        ${tile({ icon: '讲', tone: 'accent', title: '考点精讲', desc: '要点 · 口诀 · 易混 · 框架', meta: `${D.topics.length} 个考点`, href: '#/topics' })}
+        ${tile({ icon: '图', tone: 'blue', title: '知识图谱', desc: '五科结构 · 章节关联', meta: '5 科 · 21 章', href: '#/graph' })}
+        ${tile({ icon: '藏', tone: 'gold', title: '收藏夹', desc: '按学科筛选，直接打开', meta: `${favCount} 个已收藏`, href: '#/favorites' })}
+        ${tile({ icon: '笔', tone: 'plum', title: '笔记与划线', desc: '荧光笔 · 下划线 · 批注', meta: `${notes.length} 笔记 · ${markCount} 划线`, href: '#/notes' })}
+        ${tile({ icon: '资', tone: 'green', title: '资料库', desc: '法条 · 案例 · 模板', meta: `${D.laws.length} / ${D.cases.length} / ${D.templates.length}`, href: '#/materials' })}
+        ${tile({ icon: '上', title: '上传笔记', desc: '添加知识点；上传后续开放', meta: customCount ? `${customCount} 个我的知识点` : '我的知识点', href: '#/add', badge: '后续' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 收藏夹、笔记与划线、资料库、添加知识点都是独立页面；知识库首页只放功能入口。</div>
+      <footer class="home-foot"><span>${U.icon('book')} 法研 · 知识库</span><span>学知识、找收藏、看笔记都在这里；练习去“刷题”，记忆去“背诵”。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderLibrary(container) {
+    container.innerHTML = libraryHTML();
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '知识库' });
+  }
+
+  /* ────────── 收藏夹 ────────── */
+  let favSubject = 'all';
+  function favoritesHTML() {
+    const favIds = S.state.favorites || [];
+    const list = favIds.map((id) => D.topicsById[id]).filter(Boolean);
+    const filtered = favSubject === 'all' ? list : list.filter((t) => t.subject === favSubject);
+    const subjects = D.subjects.filter((s) => list.some((t) => t.subject === s.id));
+    const rows = filtered.map((t) => {
+      const locked = F.access && !F.access.canReadTopic(t.id);
+      const note = S.noteFor(t.id);
+      const marks = S.highlightCount(t.id);
+      return `<article class="fav-card subj-${U.esc(t.subject)} ${locked ? 'is-locked' : ''}">
+        <div class="fav-main">
+          <div class="fav-kicker">${U.subjectPill(t.subject)} ${U.freqTag(t)}${locked ? `<span class="tag is-gold">${U.icon('lock')} 完整版</span>` : ''}</div>
+          <a class="fav-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)}</a>
+          <p class="fav-summary">${U.esc(t.summary)}</p>
+          <div class="fav-meta"><span>${U.esc(t.chapter)}</span><span>${U.masteryMark(t.id)}</span>${note ? `<span class="fav-flag">${U.icon('edit')} 有笔记</span>` : ''}${marks ? `<span class="fav-flag">${U.icon('sparkle')} ${marks} 处划线</span>` : ''}</div>
+        </div>
+        <div class="fav-actions">
+          <a class="btn btn-primary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">打开 ${U.icon('arrow-right')}</a>
+          <button type="button" class="btn btn-ghost btn-sm" data-unfav="${U.esc(t.id)}">${U.icon('star')} 取消收藏</button>
+        </div>
+      </article>`;
+    }).join('');
+    return `<div class="page library-subpage">
+      ${U.pageHead({ eyebrow: '知识库 · 收藏夹', title: '收藏夹', desc: '收藏的知识点单独放在这里；按学科筛选，点开直接进入考点。', actions: backLibrary() })}
+      <div class="sub-toolbar">
+        <div class="subject-pills">
+          <button type="button" class="subject-pill-btn ${favSubject === 'all' ? 'is-active' : ''}" data-fav-subject="all">全部 <i>${list.length}</i></button>
+          ${subjects.map((s) => `<button type="button" class="subject-pill-btn subj-${U.esc(s.id)} ${favSubject === s.id ? 'is-active' : ''}" data-fav-subject="${U.esc(s.id)}">${U.esc(s.name.replace('学', ''))} <i>${list.filter((t) => t.subject === s.id).length}</i></button>`).join('')}
+        </div>
+        <a class="text-link small" href="#/topics">去考点库添加收藏 ${U.icon('arrow-right')}</a>
+      </div>
+      ${filtered.length ? `<div class="fav-list">${rows}</div>` : U.emptyState({ icon: 'star', title: list.length ? '这个学科还没有收藏' : '收藏夹还是空的', desc: '在考点精讲里点“收藏”，内容会独立出现在这里，方便直接回看。', action: `<a class="btn btn-primary btn-sm" href="#/topics">去考点精讲</a>` })}
+      <footer class="home-foot"><span>${U.icon('star')} 法研 · 收藏夹</span><span>共 ${list.length} 个收藏；取消收藏不会删除笔记与划线。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderFavorites(container) {
+    container.innerHTML = favoritesHTML();
+    container.querySelectorAll('[data-fav-subject]').forEach((b) => b.addEventListener('click', () => { favSubject = b.dataset.favSubject; renderFavorites(container); }));
+    container.querySelectorAll('[data-unfav]').forEach((b) => b.addEventListener('click', () => {
+      S.toggleFavorite(b.dataset.unfav);
+      renderFavorites(container);
+      U.toast('已取消收藏', 'info');
+    }));
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '收藏夹' });
+  }
+
+  /* ────────── 笔记与划线 ────────── */
+  function scopeText(t, scope) {
+    if (!t) return '';
+    const [key, idx] = String(scope).split(':');
+    if (key === 'summary') return t.summary || '';
+    if (key === 'basis') return t.basis || '';
+    if (key === 'basisNote') return t.basisNote || '';
+    if (key === 'examTips') return t.examTips || '';
+    if (key === 'example') return t.example || '';
+    if (key === 'mnemonic') return t.mnemonic || '';
+    if (key === 'keyPoints') return (t.keyPoints || [])[Number(idx)] || '';
+    if (key === 'pitfalls') return (t.pitfalls || [])[Number(idx)]?.detail || '';
+    if (key === 'framework') return (t.framework || [])[Number(idx)] || '';
+    return '';
+  }
+  const HL_LABEL = { yellow: '黄色荧光', green: '绿色荧光', blue: '蓝色荧光', pink: '粉色荧光', ul: '下划线' };
+  function notesHTML() {
+    const notes = S.notesList();
+    const marks = S.highlightsList();
+    const noteCards = notes.map((n) => {
+      const t = n.topic;
+      return `<article class="note-card subj-${U.esc(t.subject)}">
+        <div class="note-head">
+          <div class="note-kicker">${U.subjectPill(t.subject)}<span class="note-date">${U.esc(S.formatDateDot ? '' : '')}${new Date(n.updatedAt || Date.now()).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</span></div>
+          <a class="note-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)} <span class="note-open">打开考点 ${U.icon('arrow-right')}</span></a>
+          <p class="note-text">${U.esc(n.text)}</p>
+        </div>
+        <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 编辑笔记</a><button type="button" class="btn btn-ghost btn-sm" data-del-note="${U.esc(t.id)}">${U.icon('trash')} 删除笔记</button></div>
+      </article>`;
+    }).join('');
+    const markCards = marks.map((m) => {
+      const t = m.topic;
+      const items = m.items.map((h) => {
+        const text = scopeText(t, h.scope);
+        const snippet = text ? text.slice(h.start, h.end) : '';
+        if (!snippet) return '';
+        return `<span class="mark-chip hl-${h.color}" title="${U.esc(HL_LABEL[h.color] || '划线')}">${U.esc(snippet)}</span>`;
+      }).filter(Boolean);
+      if (!items.length) return '';
+      return `<article class="mark-card">
+        <div class="note-kicker">${U.subjectPill(t.subject)}<span class="note-date">${m.items.length} 处标记</span></div>
+        <a class="note-title" href="#/topics?id=${encodeURIComponent(t.id)}">${U.esc(t.title)} <span class="note-open">打开考点 ${U.icon('arrow-right')}</span></a>
+        <div class="mark-chips">${items.slice(0, 12).join('')}${items.length > 12 ? `<span class="mark-more">等 ${items.length} 处</span>` : ''}</div>
+        <div class="note-actions"><a class="btn btn-secondary btn-sm" href="#/topics?id=${encodeURIComponent(t.id)}">${U.icon('edit')} 去考点里改</a><button type="button" class="btn btn-ghost btn-sm" data-clear-marks="${U.esc(t.id)}">${U.icon('trash')} 清除该考点划线</button></div>
+      </article>`;
+    }).join('');
+    const empty = !noteCards && !markCards;
+    return `<div class="page library-subpage">
+      ${U.pageHead({ eyebrow: '知识库 · 笔记与划线', title: '笔记与划线', desc: '所有考点的批注、荧光笔与下划线汇总在这里；点开回到原文修改。', actions: backLibrary() })}
+      <div class="notes-summary"><span>${U.icon('edit')} 笔记 <b>${notes.length}</b> 条</span><span>${U.icon('sparkle')} 划线/荧光笔 <b>${marks.reduce((n, m) => n + m.items.length, 0)}</b> 处</span><span class="notes-summary-tip">在考点详情中选中文字即可上色；每段可写一条笔记。</span></div>
+      ${empty ? U.emptyState({ icon: 'edit', title: '还没有笔记和划线', desc: '打开任意考点，在“我的笔记”里写批注；选中文字可加荧光笔或下划线。', action: `<a class="btn btn-primary btn-sm" href="#/topics">去考点精讲</a>` }) : `
+        ${noteCards ? `<section class="notes-section"><div class="section-label">我的笔记</div><div class="note-list">${noteCards}</div></section>` : ''}
+        ${markCards ? `<section class="notes-section"><div class="section-label">荧光笔与下划线</div><div class="note-list">${markCards}</div></section>` : ''}
+      `}
+      <footer class="home-foot"><span>${U.icon('edit')} 法研 · 笔记与划线</span><span>笔记与划线属于你的内容；清空学习进度时保留。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderNotes(container) {
+    container.innerHTML = notesHTML();
+    container.querySelectorAll('[data-del-note]').forEach((b) => b.addEventListener('click', () => {
+      U.confirm({
+        title: '删除这条笔记？', message: '只删除该考点的笔记，不影响划线、掌握度与收藏。此操作不可撤销。', confirmText: '删除笔记', danger: true,
+        onConfirm() { S.deleteNote(b.dataset.delNote); renderNotes(container); U.toast('笔记已删除', 'info'); }
+      });
+    }));
+    container.querySelectorAll('[data-clear-marks]').forEach((b) => b.addEventListener('click', () => {
+      U.confirm({
+        title: '清除该考点的所有划线？', message: '会删除这个考点上的荧光笔和下划线，不影响笔记与掌握度。此操作不可撤销。', confirmText: '清除划线', danger: true,
+        onConfirm() {
+          const id = b.dataset.clearMarks;
+          const arr = (S.state.highlights && S.state.highlights[id]) || [];
+          arr.slice().forEach((h) => S.removeHighlightRange(id, h.scope, h.start, h.end));
+          renderNotes(container);
+          U.toast('该考点的划线已清除', 'info');
+        }
+      });
+    }));
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '笔记与划线' });
+  }
+
+  /* ────────── 资料库 ────────── */
+  function materialsHTML() {
+    return `<div class="page hub-page library-subpage">
+      ${U.pageHead({ eyebrow: '知识库 · 资料库', title: '资料库', desc: '法条原文、典型案例与主观题模板；三类资料各用一张大卡。', actions: backLibrary() })}
+      <section class="hub-grid cols-3" aria-label="资料库">
+        ${tile({ icon: '法', tone: 'gold', title: '法条库', desc: '高频法条原文、适用提示与关联考点，点击展开', meta: `${D.laws.length} 条 · 宪法/刑法/民法等`, href: '#/topics?tab=laws' })}
+        ${tile({ icon: '案', tone: 'green', title: '案例库', desc: '事实、争点、裁判要点与法理分析，先想再看', meta: `${D.cases.length} 个 · 刑事/民事/宪法行政`, href: '#/topics?tab=cases' })}
+        ${tile({ icon: '模', tone: 'plum', title: '答题模板', desc: '简答、论述、案例分析、法条分析、材料与综合题', meta: `${D.templates.length} 套 · 含通用原则`, href: '#/topics?tab=templates' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 资料是考点的补充：先有考点框架，再用资料查原文、看案例、套模板。 </div>
+      <footer class="home-foot"><span>${U.icon('scales')} 法研 · 资料库</span><span>法条以现行有效文本为准；案例用于理解规则，不替代考试分析。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderMaterials(container) {
+    container.innerHTML = materialsHTML();
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '资料库' });
+  }
+
+  /* ────────── 上传笔记 / 添加知识点（当前批：手动添加 + 后续入口） ────────── */
+  function addHTML() {
+    const custom = S.state.customTopics || [];
+    const licensed = !F.access || F.access.isLicensed();
+    return `<div class="page hub-page library-subpage">
+      ${U.pageHead({ eyebrow: '知识库 · 我的知识点', title: '上传笔记 · 添加知识点', desc: '当前支持手动添加和管理自己的知识点；上传笔记并自动整理为后续批次。', actions: backLibrary() })}
+      <section class="hub-grid cols-2">
+        ${tile({ icon: '加', tone: 'accent', title: '添加一个知识点', desc: '自己写标题、要点、口诀与法条依据；保存后进入考点库、收藏、搜索与背诵', meta: '手动添加 · 立即可用', href: '#/topics?add=1' })}
+        ${tile({ icon: '管', tone: 'blue', title: '管理我的知识点', desc: '查看自己添加的知识点，进入考点后可编辑或删除', meta: custom.length ? `${custom.length} 个我的知识点` : '还没有自定义知识点', href: '#/topics?status=mine' })}
+        ${tile({ icon: '上', tone: 'gold', title: '上传笔记 / 课件', desc: '拍/传笔记后整理成考点；按你的顺序放在第三批实现', meta: '后续开放 · 先手动添加', href: '#/add?tab=upload', soon: true, badge: '后续' })}
+        ${tile({ icon: '改', tone: 'green', title: '内置考点编辑 / 删除', desc: '内置知识点也支持改要点、删考点、恢复默认；按你的顺序放在第三批实现', meta: '后续开放 · 先用自己的知识点', href: '#/add?tab=builtin', soon: true, badge: '后续' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 自定义知识点不会改变内置图谱骨架与章节编号；删除内置考点会保留原始数据，可恢复默认。</div>
+      <footer class="home-foot"><span>${U.icon('edit')} 法研 · 我的知识点</span><span>${licensed ? '当前为完整版，可添加自定义知识点。' : '试看版可先查看；添加自己的知识点需激活完整版。'}</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderAdd(container, ctx) {
+    container.innerHTML = addHTML();
+    if (ctx?.query?.tab === 'upload' || ctx?.query?.tab === 'builtin') {
+      const upload = ctx.query.tab === 'upload';
+      U.toast(upload ? '上传笔记将在第三批开放；现在可先手动添加知识点' : '内置考点编辑将在第三批开放；现在可用“添加知识点”', 'info');
+    }
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '添加知识点' });
+  }
+
+  F.views.library = { render: renderLibrary };
+  F.views.favorites = { render: renderFavorites };
+  F.views.notes = { render: renderNotes };
+  F.views.materials = { render: renderMaterials };
+  F.views.add = { render: renderAdd };
+})(window);
+
+</script>
+  <script>
+/* ── inlined: assets/js/views/me.js ── */
+/* 法研 · 我的：授权 / 同步码 / 数据备份 / 教程帮助 / 偏好设置 */
+(function () {
+  const F = (window.FAYAN = window.FAYAN || {});
+  const S = F.store;
+  const U = F.ui;
+  F.views = F.views || {};
+
+  function meHTML() {
+    const A = F.access;
+    const info = A ? A.licenseInfo() : null;
+    const licensed = !!(A && A.isLicensed());
+    const target = S.targetInfo();
+    const track = U.trackInfo(S.state.track);
+    const items = [
+      {
+        icon: '授', tone: 'gold', title: '完整版授权', desc: licensed ? `已授权给 ${info.n} · 单机买断版` : '当前为试看版；输入激活码解锁全部 113 个考点、题库、模考与抽背', meta: licensed ? '已激活 · 长期使用' : '试看版', action: 'open-license', buy: !licensed
+      },
+      { icon: '同', tone: 'blue', title: '跨设备同步码', desc: '手机 ↔ 电脑手动搬家：复制一段同步码，在另一台设备粘贴导入；不包含激活码', meta: '复制 / 粘贴', action: 'open-sync' },
+      { icon: '备', tone: 'green', title: '学习数据与备份', desc: '导出 JSON 备份、导入备份、清空学习进度；清空不会解除授权或删除笔记', meta: '导出 / 导入 / 清空', action: 'open-settings', focus: 'data' },
+      { icon: '教', tone: 'plum', title: '教程与帮助', desc: '重新看新手教程；查看五大模块地图、笔记划线、任务计划、背诵与数据说明', meta: '教程 / 常见问题', action: 'open-help' },
+      { icon: '设', tone: 'accent', title: '偏好设置', desc: '备考方向、目标届别与日期、目标院校、配色；随时可改', meta: `${target.label} · ${track.name}`, action: 'open-settings' }
+    ];
+    return `<div class="page hub-page me-page">
+      ${U.pageHead({ eyebrow: '我的', title: '我的', desc: '个人数据与设置；学习功能都在底部的五个模块里。' })}
+      <section class="me-profile card">
+        <div class="me-profile-main">
+          <span class="me-avatar">${licensed ? U.esc(info.n.slice(0, 1)) : '我'}</span>
+          <div>
+            <div class="me-name">${licensed ? U.esc(info.n) : '试看用户'}</div>
+            <div class="me-sub">${target.label} · ${U.esc(track.name)}${S.state.targetSchool ? ` · ${U.esc(S.state.targetSchool)}` : ''}</div>
+          </div>
+        </div>
+        <div class="me-profile-side">
+          <span class="me-status ${licensed ? 'is-on' : ''}">${licensed ? `${U.icon('check')} 完整版已激活` : `${U.icon('lock')} 试看版`}</span>
+          <span class="me-sub">${S.state.favorites.length} 收藏 · ${S.notesList().length} 笔记 · ${S.highlightsList().reduce((n, m) => n + m.items.length, 0)} 处划线</span>
+        </div>
+      </section>
+      <div class="me-grid">
+        ${items.map((it) => `<button type="button" class="me-tile" data-me-action="${it.action}" ${it.buy ? 'data-buy="1"' : ''} ${it.focus ? `data-focus="${it.focus}"` : ''}>
+          <span class="me-tile-ico tone-${it.tone}">${U.esc(it.icon)}</span>
+          <span class="me-tile-copy"><span class="me-tile-title">${U.esc(it.title)}</span><span class="me-tile-desc">${U.esc(it.desc)}</span></span>
+          <span class="me-tile-foot"><span class="me-tile-meta">${U.esc(it.meta)}</span>${U.icon('chevron-right')}</span>
+        </button>`).join('')}
+      </div>
+      <div class="hub-tip">${U.icon('info')} 收藏夹与笔记、划线在“知识库”里；题库、背诵与计划分别在底部对应模块；“我的”只放授权、同步、备份与设置。</div>
+      <footer class="home-foot"><span>${U.icon('info')} 法研 · 我的</span><span>学习数据与授权均保存在本机浏览器；清理浏览器前请先备份。</span><span>法理昭昭，行则将至。</span></footer>
+    </div>`;
+  }
+  function renderMe(container) {
+    container.innerHTML = meHTML();
+    container.querySelectorAll('[data-me-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.meAction;
+        if (act === 'open-license') { F.access?.openLicenseModal({ buy: btn.dataset.buy === '1' }); return; }
+        if (act === 'open-sync') { F.app?.openSyncModal('copy'); return; }
+        if (act === 'open-help') { F.help?.openHelp(); return; }
+        if (act === 'open-settings') { F.app?.openSettings({ focus: btn.dataset.focus || '' }); return; }
+      });
+    });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '我的', label: '我的' });
+  }
+
+  F.views.me = { render: renderMe };
 })(window);
 
 </script>
@@ -12456,9 +13275,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const totalChapters = D.subjects.reduce((n, s) => n + (s.chapters?.length || 0), 0);
     container.innerHTML = `<div class="page graph-page">
       ${U.pageHead({
-        eyebrow: '知识图谱',
+        eyebrow: '知识库 · 知识图谱',
         title: '五科知识地图',
-        desc: `按“学科—章节—考点”查看五大学科、${totalChapters} 个章节、${D.topics.length} 个考点的结构与关联。选中考点后再展开要点，不必一次看完所有信息。`
+        desc: `按“学科—章节—考点”查看五大学科、${totalChapters} 个章节、${D.topics.length} 个考点的结构与关联。选中考点后再展开要点，不必一次看完所有信息。`,
+        actions: `<a class="btn btn-secondary btn-sm" href="#/library">${U.icon('arrow-left')} 知识库</a>`
       })}
       <div id="graphRoot"></div>
       <footer class="home-foot">
@@ -12468,7 +13288,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     </div>`;
     rootEl = container.querySelector('#graphRoot');
     draw();
-    if (F.app && F.app.setPage) F.app.setPage({ group: '学习', label: '知识图谱' });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: '知识图谱' });
   }
 
   F.views.graph = { render };
@@ -12477,7 +13297,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 </script>
   <script>
 /* ── inlined: assets/js/views/topics.js ── */
-/* 法研 · 考点精讲 / 法条库 / 案例库 / 答题模板 */
+﻿/* 法研 · 考点精讲 / 法条库 / 案例库 / 答题模板 */
 (function () {
   const F = (window.FAYAN = window.FAYAN || {});
   const S = F.store;
@@ -12494,8 +13314,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   ];
   const TAB_META = {
     topics: {
-      label: '考点精讲', eyebrow: '考点精讲', title: '五科核心考点精讲',
-      desc: `五科 ${D.topics.length} 个核心考点，按学科—章节排列。可按学科、考频、掌握状态与收藏筛选；先看要点，再看口诀、易混与答题框架。`
+      label: '考点精讲', eyebrow: '知识库 · 考点精讲', title: '考点精讲',
+      desc: `五科 ${D.topics.length} 个考点，按学科—章节排列。可按学科、考频、掌握状态与收藏筛选；选中文字可做荧光笔/下划线，底部可写自己的笔记。`
     },
     laws: {
       label: '法条库', eyebrow: '法条库', title: '法条原文与适用提示',
@@ -12558,13 +13378,14 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function pageHTML(content) {
     const meta = TAB_META[tv.tab];
     const actions = tv.tab === 'topics'
-      ? `<button type="button" class="btn btn-primary btn-sm" data-add-topic>${U.icon('plus')} 添加知识点</button>`
-      : '';
-    return `<div class="page topics-page ${tv.tab === 'topics' && tv.showDetail ? 'has-detail' : ''}" data-tab="${esc(tv.tab)}">
+      ? `<a class="btn btn-secondary btn-sm" href="#/library">${U.icon('arrow-left')} 知识库</a><a class="btn btn-secondary btn-sm" href="#/materials">资料库</a><button type="button" class="btn btn-primary btn-sm" data-add-topic>${U.icon('plus')} 添加知识点</button>`
+      : `<a class="btn btn-secondary btn-sm" href="#/materials">${U.icon('arrow-left')} 资料库</a>`;
+    const tabBar = tv.tab === 'topics' ? '' : `<div class="tabs" role="tablist" aria-label="资料库">
+        ${TABS.filter((t) => t.id !== 'topics').map((t) => `<button type="button" class="tab ${t.id === tv.tab ? 'is-active' : ''}" data-tab-link="${t.id}" role="tab" aria-selected="${t.id === tv.tab}">${U.icon(t.icon)}${esc(t.label)}<span class="tab-badge">${tabCount(t.id)}</span></button>`).join('')}
+      </div>`;
+    return `<div class="page topics-page ${tv.tab === 'topics' ? '' : 'is-library-tab'} ${tv.tab === 'topics' && tv.showDetail ? 'has-detail' : ''}" data-tab="${esc(tv.tab)}">
       ${U.pageHead({ eyebrow: meta.eyebrow, title: meta.title, desc: meta.desc, actions })}
-      <div class="tabs" role="tablist" aria-label="学习资料">
-        ${TABS.map((t) => `<button type="button" class="tab ${t.id === tv.tab ? 'is-active' : ''}" data-tab-link="${t.id}" role="tab" aria-selected="${t.id === tv.tab}">${U.icon(t.icon)}${esc(t.label)}<span class="tab-badge">${tabCount(t.id)}</span></button>`).join('')}
-      </div>
+      ${tabBar}
       <div id="tabContent">${content}</div>
       <footer class="home-foot">
         <span>${U.icon('scales')} 法研 · 考点精讲</span>
@@ -12604,7 +13425,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     U.replaceHash(tabHash(tab));
     draw();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (F.app && F.app.setPage) F.app.setPage({ group: '学习', label: TAB_META[tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: TAB_META[tab].label });
   }
 
   /* ═══════════════════════════════════════════════════════════════════════
@@ -12764,6 +13585,27 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       </nav>
     </article>`;
   }
+  /* 把已保存的荧光笔/下划线区间渲染进纯文本（偏移按纯文本字符计算） */
+  function hlHTML(text, topicId, scope) {
+    const raw = String(text || '');
+    const list = S.highlightsFor ? S.highlightsFor(topicId, scope) : [];
+    if (!list.length) return esc(raw);
+    let out = '';
+    let pos = 0;
+    list.forEach((h) => {
+      const a = Math.max(0, Math.min(raw.length, h.start));
+      const b = Math.max(a, Math.min(raw.length, h.end));
+      if (b <= pos) return;
+      const start = Math.max(a, pos);
+      if (start > pos) out += esc(raw.slice(pos, start));
+      const seg = raw.slice(start, b);
+      out += h.color === 'ul' ? `<span class="hl hl-ul">${esc(seg)}</span>` : `<mark class="hl hl-${esc(h.color)}">${esc(seg)}</mark>`;
+      pos = b;
+    });
+    if (pos < raw.length) out += esc(raw.slice(pos));
+    return out;
+  }
+
   function detailHTML(t) {
     if (F.access && !F.access.canReadTopic(t.id)) return lockedDetailHTML(t);
     const fav = S.isFavorite(t.id);
@@ -12778,29 +13620,37 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
     let n = 1;
     const sections = [];
-    sections.push(detailSection(n++, '核心要点', `<ul class="key-points">${t.keyPoints.map((p) => `<li><span class="kp-dot"></span><p>${esc(p)}</p></li>`).join('')}</ul>`));
+    sections.push(detailSection(n++, '核心要点', `<ul class="key-points">${t.keyPoints.map((p, i) => `<li><span class="kp-dot"></span><p data-hl="keyPoints:${i}">${hlHTML(p, t.id, `keyPoints:${i}`)}</p></li>`).join('')}</ul>`));
 
     const basisBody = `<div class="basis-box">
         <div class="basis-label">${U.icon('scales')} 依据</div>
-        <p class="basis-line">${esc(t.basis)}</p>
-        ${t.basisNote ? `<p class="basis-note">${esc(t.basisNote)}</p>` : ''}
+        <p class="basis-line" data-hl="basis">${hlHTML(t.basis, t.id, 'basis')}</p>
+        ${t.basisNote ? `<p class="basis-note" data-hl="basisNote">${hlHTML(t.basisNote, t.id, 'basisNote')}</p>` : ''}
       </div>
       ${laws.length ? `<div class="ref-block"><div class="mini-label">关联法条</div><div class="ref-list">${laws.slice(0, 3).map((l) => `<a class="inline-ref" href="#/topics?tab=laws&id=${encodeURIComponent(l.id)}"><b>${esc(l.code)} · ${esc(l.article)}</b><span>${esc(l.title)}</span>${U.icon('chevron-right')}</a>`).join('')}</div></div>` : ''}`;
     sections.push(detailSection(n++, '法条与依据', basisBody));
 
     if (t.mnemonic || t.pitfalls?.length) {
-      const mnemonic = t.mnemonic ? `<div class="mnemonic-box"><div class="mnemonic-label">${U.icon('sparkle')} 记忆口诀</div><p class="mnemonic-text">${esc(t.mnemonic)}</p></div>` : '';
-      const pitfalls = t.pitfalls?.length ? `<div class="pitfall-list">${t.pitfalls.map((p, i) => `<div class="pitfall"><div class="pitfall-head"><span class="pitfall-idx">易混 ${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b></div><p>${esc(p.detail)}</p></div>`).join('')}</div>` : '';
+      const mnemonic = t.mnemonic ? `<div class="mnemonic-box"><div class="mnemonic-label">${U.icon('sparkle')} 记忆口诀</div><p class="mnemonic-text" data-hl="mnemonic">${hlHTML(t.mnemonic, t.id, 'mnemonic')}</p></div>` : '';
+      const pitfalls = t.pitfalls?.length ? `<div class="pitfall-list">${t.pitfalls.map((p, i) => `<div class="pitfall"><div class="pitfall-head"><span class="pitfall-idx">易混 ${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b></div><p data-hl="pitfalls:${i}">${hlHTML(p.detail, t.id, `pitfalls:${i}`)}</p></div>`).join('')}</div>` : '';
       sections.push(detailSection(n++, t.mnemonic && t.pitfalls?.length ? '口诀与易混' : t.mnemonic ? '记忆口诀' : '易混辨析', mnemonic + pitfalls));
     }
 
     if (Array.isArray(t.framework) && t.framework.length) {
-      sections.push(detailSection(n++, '答题框架', `<ol class="framework-list">${t.framework.map((s, i) => `<li><span class="fw-num">${String(i + 1).padStart(2, '0')}</span><p>${esc(s)}</p></li>`).join('')}</ol>`));
+      sections.push(detailSection(n++, '答题框架', `<ol class="framework-list">${t.framework.map((s, i) => `<li><span class="fw-num">${String(i + 1).padStart(2, '0')}</span><p data-hl="framework:${i}">${hlHTML(s, t.id, `framework:${i}`)}</p></li>`).join('')}</ol>`));
     }
 
     if (t.examTips || t.example) {
-      sections.push(detailSection(n++, '考法与案例', `${t.examTips ? `<p class="exam-tips">${esc(t.examTips)}</p>` : ''}${t.example ? `<div class="example-box"><div class="example-label">${U.icon('book')} 小案例 / 场景</div><p>${esc(t.example)}</p></div>` : ''}`));
+      sections.push(detailSection(n++, '考法与案例', `${t.examTips ? `<p class="exam-tips" data-hl="examTips">${hlHTML(t.examTips, t.id, 'examTips')}</p>` : ''}${t.example ? `<div class="example-box"><div class="example-label">${U.icon('book')} 小案例 / 场景</div><p data-hl="example">${hlHTML(t.example, t.id, 'example')}</p></div>` : ''}`));
     }
+
+    // 我的笔记（每个考点一段；自动保存，不参与学习进度清空）
+    const noteText = S.noteFor ? S.noteFor(t.id) : '';
+    sections.push(detailSection(n++, '我的笔记', `<div class="my-note-box">
+      <div class="my-note-head"><span>${U.icon('edit')} 写给自己看的批注，只保存在本机</span><span class="note-status" data-note-status>${noteText ? '已保存' : '自动保存'}</span></div>
+      <textarea class="textarea my-note-input" data-note-input data-note-topic="${esc(t.id)}" rows="4" placeholder="例如：这个考点和哪个易混点容易考？老师举了什么例子？一句话记下你的理解…">${esc(noteText)}</textarea>
+      <div class="my-note-foot"><span class="note-tip">${U.icon('sparkle')} 选中正文文字，可加荧光笔或下划线</span><button type="button" class="link-btn note-clear" data-note-clear>清空笔记</button></div>
+    </div>`));
 
     if (related.length || cases.length) {
       const ext = `${related.length ? `<div class="ref-block"><div class="mini-label">关联考点</div><div class="related-chips">${related.map((r) => `<button type="button" class="related-chip subj-${esc(r.subject)}" data-related-topic="${esc(r.id)}"><span class="rc-char">${esc(r.subjectChar)}</span><span>${esc(r.title)}</span></button>`).join('')}</div></div>` : ''}
@@ -12822,10 +13672,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           ${st === 'learning' ? '<span class="tag is-gold">学习中</span>' : ''}
         </div>
         <h2 class="detail-title">${esc(t.title)}</h2>
-        <p class="detail-summary">${esc(t.summary)}</p>
+        <p class="detail-summary" data-hl="summary">${hlHTML(t.summary, t.id, 'summary')}</p>
+        <div class="detail-hint">${U.icon('sparkle')} 选中文字可加荧光笔 / 下划线；底部“我的笔记”可写批注；收藏后在“知识库 → 收藏夹”集中查看。</div>
         <div class="detail-actions">
           <button type="button" class="btn btn-sm ${st === 'mastered' ? 'btn-secondary is-mastered' : 'btn-primary'}" data-mastery-toggle="${esc(t.id)}">${st === 'mastered' ? `${U.icon('check')} 已掌握` : '标记为已掌握'}</button>
           <button type="button" class="btn btn-sm btn-secondary favorite-btn ${fav ? 'is-on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${fav}">${U.icon('star')} ${fav ? '已收藏' : '收藏'}</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-jump-note>${U.icon('edit')} 写笔记</button>
           ${t.custom
             ? `<button type="button" class="btn btn-sm btn-ghost" data-edit-custom="${esc(t.id)}">${U.icon('edit')} 编辑</button><button type="button" class="btn btn-sm btn-ghost" data-delete-custom="${esc(t.id)}">${U.icon('trash')} 删除</button>`
             : `<a class="btn btn-sm btn-ghost" href="#/graph?topic=${encodeURIComponent(t.id)}">${U.icon('graph')} 在图谱中查看</a>`}
@@ -12856,6 +13708,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function renderTopicDetail(scrollToTop = false) {
     const panel = rootEl.querySelector('#topicDetailPanel');
     if (!panel) return;
+    if (typeof hideHlBar === 'function') hideHlBar();
     const t = tv.selectedId ? D.topicsById[tv.selectedId] : null;
     panel.innerHTML = t ? detailHTML(t) : '';
     bindDetailEvents();
@@ -12963,9 +13816,146 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
   function stateRefreshLayout() {}
+  /* ────────── 选中文字：荧光笔 / 下划线工具条 ────────── */
+  let hlBar = null;
+  let hlPending = null;
+  let hlBound = false;
+  const HL_OPTIONS = [
+    ['yellow', '黄', '黄色荧光笔'],
+    ['green', '绿', '绿色荧光笔'],
+    ['blue', '蓝', '蓝色荧光笔'],
+    ['pink', '粉', '粉色荧光笔'],
+    ['ul', '下', '下划线'],
+    ['clear', '清', '清除选中范围']
+  ];
+  function ensureHlBar() {
+    if (hlBar) return hlBar;
+    hlBar = document.createElement('div');
+    hlBar.className = 'hl-bar';
+    hlBar.hidden = true;
+    hlBar.setAttribute('role', 'toolbar');
+    hlBar.setAttribute('aria-label', '划重点');
+    hlBar.innerHTML = `<span class="hl-bar-label">划重点</span>${HL_OPTIONS.map(([id, short, title]) => `<button type="button" class="${id === 'clear' ? 'hl-clear' : ''}" data-hl-color="${id}" title="${title}" aria-label="${title}"><i class="hl-dot hl-dot-${id}">${short}</i></button>`).join('')}`;
+    document.body.appendChild(hlBar);
+    hlBar.addEventListener('mousedown', (e) => e.preventDefault());
+    hlBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hl-color]');
+      if (!btn || !hlPending) return;
+      const p = hlPending;
+      const color = btn.dataset.hlColor;
+      // 先把当前笔记落盘，避免重绘丢失未保存内容
+      const ni = rootEl?.querySelector('[data-note-input]');
+      if (ni && ni.dataset.noteTopic) S.setNote(ni.dataset.noteTopic, ni.value);
+      if (color === 'clear') S.removeHighlightRange(p.topicId, p.scope, p.start, p.end);
+      else S.addHighlight(p.topicId, p.scope, p.start, p.end, color);
+      hideHlBar();
+      try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+      if (tv.tab === 'topics' && tv.selectedId === p.topicId) renderTopicDetail(false);
+      U.toast(color === 'clear' ? '已清除选中范围的标记' : '已标记；可在“知识库 → 笔记与划线”汇总查看', 'info');
+    });
+    return hlBar;
+  }
+  function hideHlBar() {
+    if (hlBar) hlBar.hidden = true;
+    hlPending = null;
+  }
+  function selectionHl() {
+    if (!rootEl || tv.tab !== 'topics' || !tv.selectedId) return null;
+    const panel = rootEl.querySelector('#topicDetailPanel');
+    if (!panel || panel.querySelector('.topic-detail.is-locked')) return null;
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+    const range = sel.getRangeAt(0);
+    const startEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    const endEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+    const box = startEl?.closest?.('[data-hl]');
+    if (!box || !panel.contains(box)) return null;
+    if (endEl?.closest?.('[data-hl]') !== box) return null;
+    const scope = box.getAttribute('data-hl');
+    if (!scope) return null;
+    const pre = document.createRange();
+    pre.selectNodeContents(box);
+    pre.setEnd(range.startContainer, range.startOffset);
+    const start = pre.toString().length;
+    const upto = document.createRange();
+    upto.selectNodeContents(box);
+    upto.setEnd(range.endContainer, range.endOffset);
+    const end = upto.toString().length;
+    if (end <= start) return null;
+    const text = box.textContent.slice(start, end);
+    if (!text.trim()) return null;
+    const rect = range.getBoundingClientRect();
+    if (!rect || (!rect.width && !rect.height)) return null;
+    return { topicId: tv.selectedId, scope, start, end, text, rect };
+  }
+  function showHlBar() {
+    const found = selectionHl();
+    if (!found) { hideHlBar(); return; }
+    hlPending = found;
+    const bar = ensureHlBar();
+    bar.hidden = false;
+    // 先显示再量宽度，随后定位到选区上方（放不下则放下方）
+    const bw = bar.offsetWidth || 330;
+    const bh = bar.offsetHeight || 44;
+    let left = found.rect.left + found.rect.width / 2 - bw / 2;
+    left = Math.max(8, Math.min(window.innerWidth - bw - 8, left));
+    let top = found.rect.top - bh - 10;
+    if (top < 8) top = Math.min(window.innerHeight - bh - 8, found.rect.bottom + 10);
+    bar.style.left = `${Math.round(left)}px`;
+    bar.style.top = `${Math.round(top)}px`;
+  }
+  function bindHighlightEvents() {
+    if (hlBound) return;
+    hlBound = true;
+    document.addEventListener('mouseup', (e) => {
+      if (e.target.closest && e.target.closest('.hl-bar')) return;
+      setTimeout(() => { if (!document.querySelector('.modal')) showHlBar(); }, 10);
+    });
+    document.addEventListener('touchend', (e) => {
+      if (e.target.closest && e.target.closest('.hl-bar')) return;
+      setTimeout(() => { if (!document.querySelector('.modal')) showHlBar(); }, 260);
+    });
+    document.addEventListener('keyup', (e) => { if (e.shiftKey || e.key === 'Shift') setTimeout(showHlBar, 20); });
+    document.addEventListener('mousedown', (e) => { if (hlBar && !e.target.closest('.hl-bar')) hideHlBar(); });
+    window.addEventListener('scroll', () => { if (hlBar && !hlBar.hidden) hideHlBar(); }, { passive: true });
+    window.addEventListener('hashchange', () => hideHlBar());
+  }
+
   function bindDetailEvents() {
+    bindHighlightEvents();
     const panel = rootEl.querySelector('#topicDetailPanel');
     if (!panel) return;
+    // 笔记自动保存
+    const noteInput = panel.querySelector('[data-note-input]');
+    if (noteInput) {
+      const statusEl = panel.querySelector('[data-note-status]');
+      const noteTopic = noteInput.dataset.noteTopic;
+      let noteTimer = null;
+      const saveNoteNow = () => {
+        if (!noteTopic) return;
+        S.setNote(noteTopic, noteInput.value);
+        if (statusEl) statusEl.textContent = noteInput.value.trim() ? '已保存' : '自动保存';
+      };
+      noteInput.addEventListener('input', () => {
+        if (statusEl) statusEl.textContent = '保存中…';
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(saveNoteNow, 420);
+      });
+      noteInput.addEventListener('blur', () => { clearTimeout(noteTimer); saveNoteNow(); });
+      panel.querySelector('[data-note-clear]')?.addEventListener('click', () => {
+        if (!noteInput.value.trim()) { U.toast('还没有笔记可清空', 'info'); return; }
+        noteInput.value = '';
+        clearTimeout(noteTimer);
+        saveNoteNow();
+        U.toast('笔记已清空', 'info');
+      });
+    }
+    panel.querySelector('[data-jump-note]')?.addEventListener('click', () => {
+      const ni = panel.querySelector('[data-note-input]');
+      if (!ni) return;
+      ni.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => ni.focus(), 320);
+    });
     panel.querySelectorAll('[data-detail-back]').forEach((btn) => {
       btn.addEventListener('click', () => {
         tv.showDetail = false;
@@ -13504,7 +14494,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (tab === 'topics') {
       tv.subject = D.subjectById[query.subject] ? query.subject : 'all';
       tv.highOnly = query.filter === 'high';
-      tv.status = 'all';
+      tv.status = query.status === 'mine' ? 'mine' : 'all';
       tv.sort = 'chapter';
       tv.query = '';
       tv.selectedId = D.topicsById[query.id] ? query.id : null;
@@ -13543,13 +14533,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     else if (tv.tab === 'laws') bindLaws();
     else if (tv.tab === 'cases') bindCases();
     else bindTemplates();
-    if (F.app && F.app.setPage) F.app.setPage({ group: '学习', label: TAB_META[tv.tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '知识库', label: TAB_META[tv.tab].label });
   }
 
   function render(container, ctx) {
     rootEl = container;
-    initFromQuery(ctx.query || {});
+    const q = ctx.query || {};
+    initFromQuery(q);
     draw();
+    if (q.add === '1') {
+      U.replaceHash('#/topics');
+      setTimeout(() => {
+        if (F.access && !F.access.isLicensed()) { F.access.openLicenseModal({ buy: true }); return; }
+        openTopicForm('new');
+      }, 280);
+    }
   }
 
   F.views.topics = { render };
@@ -13762,7 +14760,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     pv.session = session;
     pv.current = blankCurrent();
     pv.tab = session.mode === 'mock' ? 'mock' : 'practice';
-    U.replaceHash('#/practice');
+    U.replaceHash(pv.tab === 'mock' ? '#/practice?tab=mock' : '#/practice?tab=practice');
     renderBody();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
@@ -13780,8 +14778,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       ['practice', '自由刷题', 'quiz'],
       ['wrong', '错题本', 'bookmark']
     ];
-    return `<div class="tabs" role="tablist" aria-label="模考、刷题与错题">
-      ${items.map(([id, label, icon]) => `<button type="button" class="tab ${pv.tab === id ? 'is-active' : ''}" data-practice-tab="${id}" role="tab" aria-selected="${pv.tab === id}">${U.icon(icon)}${label}${id === 'wrong' && n ? `<span class="tab-badge is-warn">${n}</span>` : ''}</button>`).join('')}
+    return `<div class="practice-subnav">
+      <a class="back-link" href="#/practice">${U.icon('arrow-left')} 刷题</a>
+      <div class="tabs" role="tablist" aria-label="模考、刷题与错题">
+        ${items.map(([id, label, icon]) => `<button type="button" class="tab ${pv.tab === id ? 'is-active' : ''}" data-practice-tab="${id}" role="tab" aria-selected="${pv.tab === id}">${U.icon(icon)}${label}${id === 'wrong' && n ? `<span class="tab-badge is-warn">${n}</span>` : ''}</button>`).join('')}
+      </div>
     </div>`;
   }
   function bindTabs() {
@@ -13795,7 +14796,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function tabHash(tab) {
     if (tab === 'wrong') return '#/practice?tab=wrong';
     if (tab === 'practice') return '#/practice?tab=practice';
-    return '#/practice';
+    return '#/practice?tab=mock';
   }
   function switchTab(tab) {
     pv.tab = tab === 'wrong' ? 'wrong' : tab === 'practice' ? 'practice' : 'mock';
@@ -13803,6 +14804,68 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     U.replaceHash(tabHash(pv.tab));
     renderBody();
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ────────── 刷题模块首页（大卡片） ────────── */
+  function hubTile({ icon, tone = '', title, desc, meta, href, badge = '' }) {
+    return `<a class="hub-tile ${tone ? `tone-${tone}` : ''}" href="${href}">
+      ${badge ? `<span class="hub-tile-badge">${U.esc(badge)}</span>` : ''}
+      <span class="hub-tile-ico">${U.esc(icon)}</span>
+      <span class="hub-tile-copy"><span class="hub-tile-title">${U.esc(title)}</span><span class="hub-tile-desc">${U.esc(desc)}</span></span>
+      <span class="hub-tile-foot"><span class="hub-tile-meta">${U.esc(meta)}</span><span class="hub-tile-go">${U.icon('arrow-right')}</span></span>
+    </a>`;
+  }
+  function hubHTML() {
+    const stats = S.practiceStats();
+    const trial = !!(F.access && !F.access.isLicensed());
+    const badge = trial ? '完整版' : '';
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '训练', title: '刷题', desc: '练习、模考、错题与题库；点大卡片进入，具体题目不铺在首页。' })}
+      <section class="hub-grid cols-3" aria-label="刷题功能">
+        ${hubTile({ icon: '练', tone: 'accent', title: '刷题练习', desc: '今日 10 题 / 自选范围', meta: `作答 ${stats.attempts} · 正确率 ${stats.accuracy === null ? '—' : `${stats.accuracy}%`}`, href: '#/practice?tab=practice', badge })}
+        ${hubTile({ icon: '模', tone: 'gold', title: '模考套卷', desc: '3 套仿真卷 · 交卷出分', meta: S.state.mockRecords.length ? `已做 ${S.state.mockRecords.length} 次` : '3 套 · 72 题', href: '#/practice?tab=mock', badge })}
+        ${hubTile({ icon: '错', tone: 'green', title: '错题本', desc: '答错自动收录 · 掌握后移出', meta: `${stats.wrongTotal} 道待巩固`, href: '#/practice?tab=wrong', badge })}
+        ${hubTile({ icon: '库', tone: 'blue', title: '我的题库', desc: '自己上传 / 导入的题目', meta: '上传后在这里', href: '#/practice?tab=mine', badge: '后续' })}
+        ${hubTile({ icon: '上', tone: 'plum', title: '上传题目', desc: '拍照 + 手动编辑', meta: '第三批开放', href: '#/practice?tab=upload', badge: '后续' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 错题本与模考记录都在本机；交卷后立即统计正确率、分科表现与掌握程度。</div>
+      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 刷题</span><span>题目为法硕联考风格仿真题，非官方真题；正确率按客观题作答统计。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function mineHTML() {
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '刷题 · 我的题库', title: '我的题库', desc: '自己上传/导入的题目会集中在这里；当前先保留入口，第三批实现上传与编辑。', actions: `<a class="btn btn-secondary btn-sm" href="#/practice">${U.icon('arrow-left')} 返回刷题</a>` })}
+      <div class="study-placeholder card">
+        <span class="placeholder-ico">库</span>
+        <h2 class="card-title">我的题库还是空的</h2>
+        <p class="card-sub">后续批次会把“拍照上传 + 手动编辑”的题目放进这里，并支持在刷题练习中按学科、题型抽题。</p>
+        <div class="placeholder-actions">
+          <a class="btn btn-primary" href="#/practice?tab=upload">了解上传题目 ${U.icon('arrow-right')}</a>
+          <a class="btn btn-secondary" href="#/practice?tab=practice">先去刷题练习</a>
+        </div>
+      </div>
+      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 我的题库</span><span>上传题目的识别与编辑在第三批开放。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function uploadHTML() {
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '刷题 · 上传题目', title: '上传题目', desc: '计划：拍照/选图 → 手动核对与编辑 → 存入我的题库；按你的顺序放在第三批实现。', actions: `<a class="btn btn-secondary btn-sm" href="#/practice">${U.icon('arrow-left')} 返回刷题</a>` })}
+      <div class="study-placeholder card">
+        <span class="placeholder-ico">上</span>
+        <h2 class="card-title">上传题目 · 第三批开放</h2>
+        <p class="card-sub">当前批次先把模块入口和“我的题库”位置留好。第三批会提供：拍照/相册选图、题干与选项手动编辑、答案与解析、学科/章节标注、保存后进入“我的题库”，并可在刷题练习中抽取。</p>
+        <div class="upload-steps">
+          <div><b>01</b> 拍照或选图（原图仅保存在本机）</div>
+          <div><b>02</b> 手动填写/核对题干、选项、答案与解析</div>
+          <div><b>03</b> 存进“我的题库”，按学科章节管理</div>
+        </div>
+        <div class="placeholder-actions">
+          <a class="btn btn-secondary" href="#/practice?tab=practice">先去刷题练习</a>
+          <a class="btn btn-ghost" href="#/practice?tab=mine">看我的题库</a>
+        </div>
+      </div>
+      <footer class="home-foot"><span>${U.icon('quiz')} 法研 · 上传题目</span><span>先手动编辑，OCR/AI 自动识别后续再加。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
   }
 
   /* ────────── 模考题库（默认页） ────────── */
@@ -14227,7 +15290,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         timeSec: s.timeSec
       });
     }
-    U.replaceHash('#/practice');
+    U.replaceHash(s.mode === 'mock' ? '#/practice?tab=mock' : '#/practice?tab=practice');
     renderBody();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
@@ -14238,7 +15301,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       pv.session = null;
       pv.current = null;
       pv.tab = mode === 'mock' ? 'mock' : 'practice';
-      U.replaceHash(mode === 'mock' ? '#/practice' : '#/practice?tab=practice');
+      U.replaceHash(mode === 'mock' ? '#/practice?tab=mock' : '#/practice?tab=practice');
       renderBody();
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
@@ -14382,7 +15445,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       pv.session = null;
       pv.current = null;
       pv.tab = isMock ? 'mock' : 'practice';
-      U.replaceHash(isMock ? '#/practice' : '#/practice?tab=practice');
+      U.replaceHash(isMock ? '#/practice?tab=mock' : '#/practice?tab=practice');
       renderBody();
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
@@ -14515,8 +15578,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function setPageLabel() {
     let label;
     if (pv.session) label = pv.session.mode === 'mock' ? (pv.session.finished ? '模考结果' : '模考进行中') : (pv.session.finished ? '练习结果' : '自由刷题');
-    else label = pv.tab === 'wrong' ? '错题本' : pv.tab === 'practice' ? '自由刷题' : '模考题库';
-    if (F.app && F.app.setPage) F.app.setPage({ group: '训练', label });
+    else label = pv.tab === 'wrong' ? '错题本' : pv.tab === 'practice' ? '自由刷题' : '模考套卷';
+    if (F.app && F.app.setPage) F.app.setPage({ group: '刷题', label });
   }
   function renderBody() {
     const body = rootEl?.querySelector('#practiceBody');
@@ -14557,9 +15620,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       if (s) {
         pv.session = s;
         pv.current = blankCurrent();
-        U.replaceHash('#/practice');
+        U.replaceHash('#/practice?tab=practice');
       }
       draw();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (q.tab === 'mine' || q.tab === 'upload') {
+      pv.session = null;
+      pv.current = null;
+      rootEl.innerHTML = q.tab === 'mine' ? mineHTML() : uploadHTML();
+      if (F.app && F.app.setPage) F.app.setPage({ group: '刷题', label: q.tab === 'mine' ? '我的题库' : '上传题目' });
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
@@ -14570,6 +15641,15 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       pv.wrongFilter = 'all';
       pv.expandedWrong = null;
       draw();
+      return;
+    }
+    if (!q.tab) {
+      // 刷题模块首页（大卡片）
+      pv.session = null;
+      pv.current = null;
+      rootEl.innerHTML = hubHTML();
+      if (F.app && F.app.setPage) F.app.setPage({ group: '刷题', label: '刷题' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
     if (!pv.session) {
@@ -14783,8 +15863,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const subjectChips = [['all', '全部'], ...D.subjects.map((s) => [s.id, s.short])];
     return `<div class="review-page-inner">
       ${U.pageHead({
-        eyebrow: '背诵计划', title: '抽背与复习节奏',
-        desc: '每天 8 张抽背卡，按“生疏—模糊—掌握”动态安排复习间隔。先翻看要点、再自评掌握程度；也可以按学科筛选待背卡。'
+        eyebrow: '背诵 · 抽背卡', title: '抽背卡',
+        desc: '大知识点翻背：每天 8 张，按“生疏—模糊—记住”动态安排复习间隔。先合上想一遍，再翻看要点自评。',
+        actions: `<a class="btn btn-secondary btn-sm" href="#/review">${U.icon('arrow-left')} 返回背诵</a>`
       })}
       <div class="review-toolbar">
         <div class="subject-pills">
@@ -14888,13 +15969,92 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function draw() {
     rootEl.innerHTML = `<div class="page review-page"><div id="reviewBody"></div></div>`;
     renderBody();
-    if (F.app && F.app.setPage) F.app.setPage({ group: '训练', label: '背诵计划' });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: '抽背卡' });
+  }
+
+  /* ────────── 背诵模块首页 / 口诀页 / 后续占位 ────────── */
+  function hubTile({ icon, tone = '', title, desc, meta, href, badge = '', soon = false }) {
+    return `<a class="hub-tile ${tone ? `tone-${tone}` : ''} ${soon ? 'is-soon' : ''}" href="${href}">
+      ${badge ? `<span class="hub-tile-badge">${U.esc(badge)}</span>` : ''}
+      <span class="hub-tile-ico">${U.esc(icon)}</span>
+      <span class="hub-tile-copy"><span class="hub-tile-title">${U.esc(title)}</span><span class="hub-tile-desc">${U.esc(desc)}</span></span>
+      <span class="hub-tile-foot"><span class="hub-tile-meta">${U.esc(meta)}</span><span class="hub-tile-go">${U.icon('arrow-right')}</span></span>
+    </a>`;
+  }
+  function hubHTML() {
+    const ctx = currentContext();
+    const trial = !!(F.access && !F.access.isLicensed());
+    const badge = trial ? '完整版' : '';
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '训练', title: '背诵', desc: '大知识点抽背 + 短句背诵；点大卡片进入。短句背诵与记忆曲线复习在后续批次开放。' })}
+      <section class="hub-grid cols-3" aria-label="背诵功能">
+        ${hubTile({ icon: '背', tone: 'accent', title: '今日背诵', desc: '短句新学 · 像不背单词', meta: '后续批次', href: '#/review?view=learn', badge: '后续' })}
+        ${hubTile({ icon: '复', tone: 'blue', title: '复习', desc: '按记忆曲线到期复习', meta: '后续批次', href: '#/review?view=reviewbook', badge: '后续' })}
+        ${hubTile({ icon: '本', tone: 'green', title: '背诵本', desc: '全部短句 + 自己添加', meta: '后续批次', href: '#/review?view=book', badge: '后续' })}
+        ${hubTile({ icon: '卡', tone: 'gold', title: '抽背卡', desc: '大知识点翻背 · 自评掌握', meta: `今日已背 ${ctx.doneRaw} / ${ctx.goal} 张`, href: '#/review?view=cards', badge })}
+        ${hubTile({ icon: '诀', tone: 'plum', title: '口诀', desc: '高频口诀速记', meta: '点击进考点', href: '#/review?view=mnemonic', badge })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 抽背卡适合“大知识点整块回忆”；短句背诵适合“细碎考点反复记”。两者分开，不混在一起。</div>
+      <footer class="home-foot"><span>${U.icon('cards')} 法研 · 背诵</span><span>复习间隔按真实感受动态调整；不要求一次背完。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function placeholderHTML(kind) {
+    const map = {
+      learn: ['今日背诵', '背', '第三批开放', '像不背单词一样：每次 10–20 个短句，先看问题和提示，再翻面确认；认会就进入复习队列，不熟就回炉。'],
+      reviewbook: ['复习', '复', '第三批开放', '按记忆曲线（1 / 3 / 7 / 14 / 30 / 60 天）到期推送；答对拉长间隔，答错缩短；连续答对到“完全记熟”。'],
+      book: ['背诵本', '本', '第三批开放', '所有短句都在背诵本里；可以自己添加短句，也可以把某条移出复习；背会的自动进入复习，不再出现在“今日背诵”。']
+    };
+    const [title, ico, tag, desc] = map[kind] || map.learn;
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '背诵 · 短句', title, desc: `短句背诵系统：${desc}`, actions: `<a class="btn btn-secondary btn-sm" href="#/review">${U.icon('arrow-left')} 返回背诵</a>` })}
+      <div class="study-placeholder card">
+        <span class="placeholder-ico">${U.esc(ico)}</span>
+        <span class="tag is-gold">${U.esc(tag)}</span>
+        <h2 class="card-title" style="margin-top:10px">${U.esc(title)} · 短句背诵</h2>
+        <p class="card-sub">${U.esc(desc)}</p>
+        <p class="card-sub">当前先用“抽背卡”按大知识点翻背；短句库与记忆曲线会在第三批实现，届时背诵本支持自己添加短句，背会的自动进入复习。</p>
+        <div class="placeholder-actions">
+          <a class="btn btn-primary" href="#/review?view=cards">先用抽背卡 ${U.icon('arrow-right')}</a>
+          <a class="btn btn-secondary" href="#/review?view=mnemonic">看口诀</a>
+        </div>
+      </div>
+      <footer class="home-foot"><span>${U.icon('cards')} 法研 · 背诵</span><span>第三批：短句背诵、复习队列、背诵本与记忆曲线。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
+  function renderMnemonic(container) {
+    rootEl = container;
+    rv.subject = 'all';
+    rv.showAllMnemonics = true;
+    container.innerHTML = `<div class="page review-page"><div class="review-page-inner">
+      ${U.pageHead({ eyebrow: '背诵 · 口诀', title: '口诀', desc: '高频考点口诀速记；点击口诀卡片进入完整考点。', actions: `<a class="btn btn-secondary btn-sm" href="#/review">${U.icon('arrow-left')} 返回背诵</a>` })}
+      <div class="review-toolbar"><div class="subject-pills">${[['all', '全部学科'], ...D.subjects.map((s) => [s.id, s.name])].map(([id, name]) => `<button type="button" class="subject-pill-btn ${rv.subject === id ? 'is-active' : ''}" data-review-subject="${id}">${esc(name)}</button>`).join('')}</div></div>
+      ${mnemonicHTML()}
+      <footer class="home-foot"><span>${U.icon('sparkle')} 法研 · 口诀</span><span>口诀帮助记忆，完整要点仍在考点精讲。</span><span>所有记录仅保存在本机浏览器。</span></footer>
+    </div></div>`;
+    bindMnemonics();
+    container.querySelectorAll('[data-review-subject]').forEach((btn) => {
+      btn.addEventListener('click', () => { rv.subject = btn.dataset.reviewSubject; renderMnemonic(container); });
+    });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: '口诀' });
   }
   function render(container, ctx) {
     rootEl = container;
     rv = { subject: 'all', revealed: false, overrideId: null, extraId: null, showAllMnemonics: false };
     const q = ctx.query || {};
     if (q.subject && D.subjectById[q.subject]) rv.subject = q.subject;
+    if (!q.view) {
+      container.innerHTML = hubHTML();
+      if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: '背诵' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (q.view === 'mnemonic') { renderMnemonic(container); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (q.view === 'learn' || q.view === 'reviewbook' || q.view === 'book') {
+      container.innerHTML = placeholderHTML(q.view);
+      if (F.app && F.app.setPage) F.app.setPage({ group: '背诵', label: q.view === 'learn' ? '今日背诵' : q.view === 'book' ? '背诵本' : '复习' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     draw();
   }
 
@@ -14916,6 +16076,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const TABS = [
     { id: 'exam', label: '考情档案', icon: 'target' },
     { id: 'phases', label: '阶段计划', icon: 'plan' },
+    { id: 'week', label: '一周节奏', icon: 'clock' },
     { id: 'schools', label: '择校参考', icon: 'map-pin' }
   ];
   const TAB_META = {
@@ -14926,6 +16087,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     phases: {
       label: '阶段计划', eyebrow: '阶段计划', title: '四阶段备考计划',
       desc: '基础构建、强化突破、真题演练、冲刺模考。当前阶段按目标日自动定位，任务可逐项勾选；也可展开查看其他阶段。'
+    },
+    week: {
+      label: '一周节奏', eyebrow: '一周节奏', title: '一周学习节奏',
+      desc: '每天的主攻方向与任务建议；当前为系统推荐，下一批支持自己选择每天的主题/休息日，并联动每日任务。'
     },
     schools: {
       label: '择校参考', eyebrow: '择校参考', title: '法学考研院校参考',
@@ -14946,10 +16111,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function switchTab(tab) {
     if (!TABS.some((t) => t.id === tab)) return;
     pv.tab = tab;
-    U.replaceHash(tab === 'exam' ? '#/plan' : `#/plan?tab=${tab}`);
+    U.replaceHash(`#/plan?tab=${tab}`);
     draw();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (F.app && F.app.setPage) F.app.setPage({ group: '规划', label: TAB_META[tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: TAB_META[tab].label });
   }
   function bindTabs() {
     rootEl.querySelectorAll('[data-plan-tab]').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.planTab)));
@@ -14957,7 +16122,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function pageHTML(content) {
     const meta = TAB_META[pv.tab];
     return `<div class="page plan-page">
-      ${U.pageHead({ eyebrow: meta.eyebrow, title: meta.title, desc: meta.desc })}
+      ${U.pageHead({ eyebrow: meta.eyebrow, title: meta.title, desc: meta.desc, actions: `<a class="btn btn-secondary btn-sm" href="#/plan">${U.icon('arrow-left')} 返回计划</a>` })}
       ${tabsHTML()}
       <div id="planContent">${content}</div>
       <footer class="home-foot">
@@ -15246,32 +16411,269 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     });
   }
 
+  function weekHTML() {
+    const list = D.weeklyRhythm || [];
+    return `<div class="week-page">
+      <div class="card week-intro">
+        <div class="card-head"><div><h2 class="card-title">一周怎么安排</h2><p class="card-sub">当前是系统推荐的一周节奏；下一批你可以自己选择每天主攻什么、哪天休息，并联动每日任务。</p></div><span class="tag is-gold">下一批：可编辑</span></div>
+        <div class="week-grid">
+          ${list.map((w, i) => `<div class="week-card ${i === 6 ? 'is-rest' : ''}">
+            <div class="week-card-top"><span class="week-day">${esc(w.day)}</span><span class="week-idx">0${i + 1}</span></div>
+            <b>${esc(w.focus)}</b><p>${esc(w.detail)}</p>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card week-tips">
+        <div class="section-label">安排原则</div>
+        <ul class="help-list">
+          <li><b>每天只抓 1–2 个主攻方向</b>：避免五科平均用力导致每科都停在开头。</li>
+          <li><b>周末留复盘与休息</b>：周六模考/整块复盘，周日整理错题与下周计划。</li>
+          <li><b>任务量按可用时长调</b>：下一批首次打开会让你填每天可用时间、每周学习天数和休息日，系统再自动排。</li>
+        </ul>
+      </div>
+    </div>`;
+  }
+  function bindWeek() {
+    bindTabs();
+  }
+  function hubTile({ icon, tone = '', title, desc, meta, href }) {
+    return `<a class="hub-tile ${tone ? `tone-${tone}` : ''}" href="${href}">
+      <span class="hub-tile-ico">${esc(icon)}</span>
+      <span class="hub-tile-copy"><span class="hub-tile-title">${esc(title)}</span><span class="hub-tile-desc">${esc(desc)}</span></span>
+      <span class="hub-tile-foot"><span class="hub-tile-meta">${esc(meta)}</span><span class="hub-tile-go">${U.icon('arrow-right')}</span></span>
+    </a>`;
+  }
+  function hubHTML() {
+    const info = S.targetInfo();
+    const phaseInfo = S.currentPhase();
+    return `<div class="page hub-page">
+      ${U.pageHead({ eyebrow: '规划', title: '计划', desc: '考情、阶段、一周节奏与择校；点大卡片进入，具体表格和任务不铺在首页。' })}
+      <section class="hub-grid cols-2" aria-label="计划功能">
+        ${hubTile({ icon: '情', tone: 'gold', title: '考情档案', desc: '三方向 · 科目/题型/分值', meta: '3 个方向', href: '#/plan?tab=exam' })}
+        ${hubTile({ icon: '阶', tone: 'accent', title: '阶段计划', desc: '四阶段 · 任务可勾选', meta: phaseInfo?.phase ? `当前：${phaseInfo.phase.name}` : '四阶段', href: '#/plan?tab=phases' })}
+        ${hubTile({ icon: '周', tone: 'blue', title: '一周节奏', desc: '每天主攻什么、哪天休息', meta: '下一批可编辑', href: '#/plan?tab=week' })}
+        ${hubTile({ icon: '校', tone: 'green', title: '择校参考', desc: '五院四系 · 20 所院校', meta: '20 所院校', href: '#/plan?tab=schools' })}
+      </section>
+      <div class="hub-tip">${U.icon('info')} 阶段任务、一周节奏与每日任务会在下一批打通：你设好学习时长、休息日和主攻方向，系统自动排每日必做，也可以自己加减。</div>
+      <footer class="home-foot"><span>${U.icon('plan')} 法研 · 计划</span><span>考情、阶段与院校信息仅作备考参考；具体政策、科目与时间以官方最新公告为准。</span><span>学习数据仅保存在本机浏览器。</span></footer>
+    </div>`;
+  }
   function currentContent() {
     if (pv.tab === 'exam') return examHTML();
     if (pv.tab === 'phases') return phasesHTML();
+    if (pv.tab === 'week') return weekHTML();
     return schoolsHTML();
   }
   function bindCurrent() {
     bindTabs();
     if (pv.tab === 'exam') bindExam();
     else if (pv.tab === 'phases') bindPhases();
+    else if (pv.tab === 'week') bindWeek();
     else bindSchools();
   }
   function draw() {
     rootEl.innerHTML = pageHTML(currentContent());
     bindCurrent();
-    if (F.app && F.app.setPage) F.app.setPage({ group: '规划', label: TAB_META[pv.tab].label });
+    if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: TAB_META[pv.tab].label });
   }
   function render(container, ctx) {
     rootEl = container;
     const q = ctx.query || {};
-    pv.tab = ['exam', 'phases', 'schools'].includes(q.tab) ? q.tab : 'exam';
+    if (!q.tab) {
+      container.innerHTML = hubHTML();
+      if (F.app && F.app.setPage) F.app.setPage({ group: '计划', label: '计划' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    pv.tab = ['exam', 'phases', 'week', 'schools'].includes(q.tab) ? q.tab : 'exam';
     pv.openPhase = null;
     pv.region = 'all';
     draw();
   }
 
   F.views.plan = { render };
+})(window);
+
+</script>
+  <script>
+/* ── inlined: assets/js/help.js ── */
+/* 法研 · 新手教程与帮助 */
+(function () {
+  const F = (window.FAYAN = window.FAYAN || {});
+  const U = F.ui || {};
+  const S = F.store;
+
+  const STEPS = [
+    { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、计划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
+    { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
+    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。在考点详情里选中文字，会弹出荧光笔/下划线工具；每段还可以写自己的笔记。' },
+    { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目。背诵：抽背卡保留大知识点翻背；短句背诵与记忆曲线复习在后续批次加入。' },
+    { icon: '数', eyebrow: '05 / 05', title: '数据在你手里', text: '学习记录保存在本机浏览器，关闭重开不清零，每个买家互不影响。换设备用“我的 → 跨设备同步码”手动搬家；右上角“?”随时再看这份帮助。' }
+  ];
+
+  function openTutorial() {
+    if (!U.openModal) return null;
+    let idx = 0;
+    let finished = false;
+    const render = (el) => {
+      const step = STEPS[idx];
+      const body = el.querySelector('[data-tut-body]');
+      if (!body) return;
+      body.innerHTML = `<div class="tut-step">
+        <span class="tut-ico">${U.esc(step.icon)}</span>
+        <div class="tut-eyebrow">${U.esc(step.eyebrow)} · 新手教程</div>
+        <h2 class="tut-title">${U.esc(step.title)}</h2>
+        <p class="tut-text">${U.esc(step.text)}</p>
+        <div class="tut-dots">${STEPS.map((_, i) => `<span class="${i === idx ? 'is-on' : ''}"></span>`).join('')}</div>
+      </div>`;
+      el.querySelector('[data-tut-prev]').disabled = idx === 0;
+      el.querySelector('[data-tut-next]').textContent = idx === STEPS.length - 1 ? '开始使用' : '下一步';
+      el.querySelector('[data-tut-next]').innerHTML += ' ' + U.icon('arrow-right', 'icon-right');
+    };
+    const modal = U.openModal({
+      label: '新手教程',
+      className: 'modal-tutorial',
+      html: `<div class="modal-head">
+          <div><h2>欢迎使用法研</h2><p>五步看懂新界面；随时可在右上角“?”或“我的 → 教程与帮助”重看。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body tut-body">
+          <div class="tut-visual">
+            <div class="tut-nav-demo"><span class="on">学习台</span><span>知识库</span><span>刷题</span><span>背诵</span><span>计划</span></div>
+            <div class="tut-tiles-demo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tut-note">大功能方块 = 入口；点进去再看具体内容</div>
+          </div>
+          <div data-tut-body></div>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('info')} 教程只展示一次；之后点右上角“?”可再看</span>
+          <div class="onb-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-tut-skip>跳过</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-tut-prev>上一步</button>
+            <button type="button" class="btn btn-primary btn-sm" data-tut-next>下一步</button>
+          </div>
+        </div>`,
+      initialFocus: '[data-tut-next]',
+      onMount(el, close) {
+        render(el);
+        const finish = () => { finished = true; if (S?.setTutorialSeen) S.setTutorialSeen(); close(); };
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { if (S?.setTutorialSeen) S.setTutorialSeen(); close(); }));
+        el.querySelector('[data-tut-skip]')?.addEventListener('click', finish);
+        el.querySelector('[data-tut-prev]')?.addEventListener('click', () => { if (idx > 0) { idx -= 1; render(el); } });
+        el.querySelector('[data-tut-next]')?.addEventListener('click', () => {
+          if (idx < STEPS.length - 1) { idx += 1; render(el); } else finish();
+        });
+      },
+      onClose() {
+        if (!finished && S?.setTutorialSeen) S.setTutorialSeen();
+      }
+    });
+    return modal;
+  }
+
+  function openHelp() {
+    if (!U.openModal) return null;
+    return U.openModal({
+      label: '使用帮助',
+      className: 'modal-help',
+      html: `<div class="modal-head">
+          <div><h2>使用帮助</h2><p>功能地图、学习流程、笔记划线、任务计划、数据与授权：一次说清。</p></div>
+          <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
+        </div>
+        <div class="modal-body help-body">
+          <div class="help-top">
+            <button type="button" class="btn btn-secondary btn-sm" data-replay-tutorial>${U.icon('play')} 重新看新手教程</button>
+            <span class="help-top-note">右上角“?”随时打开本页</span>
+          </div>
+          <nav class="help-toc" aria-label="帮助目录">
+            <a href="#help-map">功能地图</a><a href="#help-flow">学习流程</a><a href="#help-notes">笔记与划线</a><a href="#help-plans">任务与计划</a><a href="#help-memory">背诵与刷题</a><a href="#help-data">数据与授权</a><a href="#help-faq">常见问题</a>
+          </nav>
+          <section class="help-section" id="help-map">
+            <h3>${U.icon('grid')} 功能地图</h3>
+            <div class="help-table">
+              <div><b>学习台</b><span>今日任务、学习进度、每日打卡、继续学习；顶部是倒计时与阶段</span></div>
+              <div><b>知识库</b><span>考点精讲、知识图谱、收藏夹、笔记与划线、资料库（法条/案例/模板）、添加知识点</span></div>
+              <div><b>刷题</b><span>刷题练习、模考套卷、错题本、我的题库、上传题目</span></div>
+              <div><b>背诵</b><span>抽背卡（大知识点翻背）、背诵/复习/背诵本（短句记忆曲线，后续批次）、口诀</span></div>
+              <div><b>计划</b><span>考情档案、阶段计划、一周节奏、择校参考</span></div>
+              <div><b>我的</b><span>完整版授权、跨设备同步码、学习数据与备份、教程与帮助、偏好设置</span></div>
+            </div>
+            <p class="help-tip">每个模块首页只放大方块；点方块进入具体页面，具体内容不堆在首页。</p>
+          </section>
+          <section class="help-section" id="help-flow">
+            <h3>${U.icon('target')} 推荐学习流程</h3>
+            <ol class="help-steps">
+              <li><b>学习台 → 今日任务</b>：先看今天要做什么；一般 1 个考点精读 + 8 张抽背 + 10 道题。</li>
+              <li><b>知识库 → 考点精讲</b>：读要点，选中关键词做荧光笔/下划线；在“我的笔记”写一句自己的总结。</li>
+              <li><b>刷题 → 刷题练习 / 模考</b>：做完看解析，错题自动进错题本；错题掌握后可移出。</li>
+              <li><b>背诵 → 抽背卡</b>：翻看要点后按“生疏 / 模糊 / 记住了”自评，系统安排下次复习。</li>
+              <li><b>计划 → 阶段计划</b>：看当前阶段目标；完成后回学习台打卡。</li>
+            </ol>
+          </section>
+          <section class="help-section" id="help-notes">
+            <h3>${U.icon('edit')} 笔记与划线</h3>
+            <ul>
+              <li><b>荧光笔 / 下划线</b>：在考点详情里用鼠标或手机长按选中文字，会弹出工具条：黄/绿/蓝/粉荧光笔、下划线、清除。一次只能选同一段内的文字。</li>
+              <li><b>我的笔记</b>：在考点详情底部的“我的笔记”里写批注，自动保存；每段考点一段笔记。</li>
+              <li><b>汇总页</b>：知识库 → 笔记与划线，能看到所有笔记和划线片段，点开可回到考点修改。</li>
+              <li><b>收藏夹</b>：知识库 → 收藏夹，独立页面按学科筛选；取消收藏不会删笔记和划线。</li>
+            </ul>
+          </section>
+          <section class="help-section" id="help-plans">
+            <h3>${U.icon('plan')} 任务与计划</h3>
+            <ul>
+              <li><b>今日任务</b>：当前由系统按“精读 + 抽背 + 刷题”自动安排；每天 0 点重置。下一批将支持自己添加/删除任务、设置学习时长与休息日。</li>
+              <li><b>阶段计划</b>：四阶段任务当前可勾选；下一批支持增删改任务与阶段、自己安排一周节奏。</li>
+              <li><b>打卡</b>：学习台 → 每日打卡；连续天数与本周记录都会保留。</li>
+            </ul>
+          </section>
+          <section class="help-section" id="help-memory">
+            <h3>${U.icon('cards')} 背诵与刷题</h3>
+            <ul>
+              <li><b>抽背卡</b>：保留大知识点翻背；先自己复述，再翻看要点；生疏 1 天、模糊 3 天、记住 7 天起，逐步拉长。</li>
+              <li><b>短句背诵</b>：下一批加入“今日背诵 / 复习 / 背诵本”，像不背单词一样：背会进入复习，按记忆曲线直到完全记熟；背诵本可自己加短句。</li>
+              <li><b>刷题</b>：刷题练习可自选学科/题型/题量；模考 A/B/C；错题本可重练、可“已掌握移出”。</li>
+              <li><b>拍照上传题目</b>：当前批次先做入口，后续批次提供“拍照 + 手动编辑”入库；OCR/AI 再后面。</li>
+            </ul>
+          </section>
+          <section class="help-section" id="help-data">
+            <h3>${U.icon('info')} 数据、同步与授权</h3>
+            <ul>
+              <li><b>数据存在哪</b>：全部存在当前浏览器；关闭重开不清零；每个买家的数据互不影响；清缓存/换设备需备份或同步码。</li>
+              <li><b>同步码</b>：我的 → 跨设备同步码；手机和电脑各存各的，用同步码手动搬家；不含激活码。</li>
+              <li><b>授权</b>：我的 → 完整版授权；单机买断版可重复激活；试看版开放 6 个考点、图谱、法条/案例/模板、计划与学习台。</li>
+              <li><b>自动云同步 / 一码一机</b>：需联网激活后端，后续可选升级。</li>
+            </ul>
+          </section>
+          <section class="help-section" id="help-faq">
+            <h3>${U.icon('search')} 常见问题</h3>
+            <div class="help-faq">
+              <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
+              <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
+              <div><b>为什么今天任务只有三项？</b><span>当前版本是系统固定推荐；下一批会按你的时长、阶段和休息日自动排，也可以自己加减。</span></div>
+              <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
+              <div><b>激活码能换设备吗？</b><span>可以，同一激活码可重新输入；手机和电脑都可激活，各自数据独立。</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="modal-foot is-split">
+          <span class="onb-foot-note">${U.icon('info')} 法研单机买断版 · 使用帮助</span>
+          <div class="onb-actions"><button type="button" class="btn btn-secondary" data-close>关闭</button></div>
+        </div>`,
+      initialFocus: '[data-close]',
+      onMount(el, close) {
+        el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => close()));
+        el.querySelector('[data-replay-tutorial]')?.addEventListener('click', () => { close(); setTimeout(() => openTutorial(), 180); });
+        el.querySelectorAll('.help-toc a').forEach((a) => a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = el.querySelector(a.getAttribute('href'));
+          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+      }
+    });
+  }
+
+  F.help = { openTutorial, openHelp };
 })(window);
 
 </script>
@@ -15285,20 +16687,28 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const D = F.DATA;
 
   const NAV = [
-    { id: 'home', label: '学习总览', short: '总览', group: '学习', icon: 'home', href: '#/home' },
-    { id: 'graph', label: '知识图谱', short: '图谱', group: '学习', icon: 'graph', href: '#/graph' },
-    { id: 'topics', label: '考点精讲', short: '考点', group: '学习', icon: 'book', href: '#/topics' },
-    { id: 'practice', label: '刷题演练', short: '刷题', group: '训练', icon: 'quiz', href: '#/practice' },
-    { id: 'review', label: '背诵计划', short: '背诵', group: '训练', icon: 'cards', href: '#/review' },
-    { id: 'plan', label: '备考规划', short: '规划', group: '规划', icon: 'plan', href: '#/plan' }
+    { id: 'home', label: '学习台', short: '学习台', group: '学习', icon: 'home', href: '#/home' },
+    { id: 'library', label: '知识库', short: '知识库', group: '学习', icon: 'book', href: '#/library' },
+    { id: 'practice', label: '刷题', short: '刷题', group: '训练', icon: 'quiz', href: '#/practice' },
+    { id: 'review', label: '背诵', short: '背诵', group: '训练', icon: 'cards', href: '#/review' },
+    { id: 'plan', label: '计划', short: '计划', group: '规划', icon: 'plan', href: '#/plan' }
   ];
   const PAGE_META = {
-    home: { group: '学习', label: '学习总览' },
-    graph: { group: '学习', label: '知识图谱' },
-    topics: { group: '学习', label: '考点精讲' },
-    practice: { group: '训练', label: '刷题演练' },
-    review: { group: '训练', label: '背诵计划' },
-    plan: { group: '规划', label: '备考规划' }
+    home: { group: '学习台', label: '学习台', module: 'home' },
+    tasks: { group: '学习台', label: '今日任务', module: 'home' },
+    progress: { group: '学习台', label: '学习进度', module: 'home' },
+    checkin: { group: '学习台', label: '每日打卡', module: 'home' },
+    library: { group: '知识库', label: '知识库', module: 'library' },
+    topics: { group: '知识库', label: '考点精讲', module: 'library' },
+    graph: { group: '知识库', label: '知识图谱', module: 'library' },
+    favorites: { group: '知识库', label: '收藏夹', module: 'library' },
+    notes: { group: '知识库', label: '笔记与划线', module: 'library' },
+    materials: { group: '知识库', label: '资料库', module: 'library' },
+    add: { group: '知识库', label: '添加知识点', module: 'library' },
+    practice: { group: '刷题', label: '刷题', module: 'practice' },
+    review: { group: '背诵', label: '背诵', module: 'review' },
+    plan: { group: '计划', label: '计划', module: 'plan' },
+    me: { group: '我的', label: '我的', module: '' }
   };
   const ROUTES = Object.keys(PAGE_META);
 
@@ -15491,8 +16901,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <button type="button" class="search-trigger" data-action="open-search" aria-label="搜索考点、法条、口诀">
             ${U.icon('search')}<span class="search-label">搜索考点、法条、口诀</span><kbd>Ctrl K</kbd>
           </button>
-          <button type="button" class="icon-btn" data-action="toggle-palette" aria-label="切换配色" title="切换配色" aria-expanded="false">${U.icon('palette')}</button>
-          <button type="button" class="icon-btn" data-action="open-settings" aria-label="备考设置" title="备考设置">${U.icon('settings')}</button>
+          <button type="button" class="icon-btn help-btn" data-action="open-help" aria-label="使用帮助与教程" title="使用帮助与教程">${U.icon('help')}</button>
+          <a class="me-link" href="#/me" data-me-link aria-label="我的：授权、同步码与设置"><span class="me-avatar-sm">我</span><span class="me-link-text">我的</span></a>
         </div>
       `,
       bottom: NAV.map((n) => `<a class="bottom-link" data-nav="${n.id}" href="${n.href}">${U.icon(n.icon)}<span>${n.short}</span></a>`).join('')
@@ -15500,7 +16910,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
 
   function navLink(n) {
-    const badge = n.id === 'topics' ? `<span class="nav-count">${D.topics.length}</span>` : '';
+    const badge = n.id === 'library' ? `<span class="nav-count">${D.topics.length}</span>` : '';
     return `<a class="nav-link" data-nav="${n.id}" href="${n.href}">${U.icon(n.icon)}<span>${n.label}</span>${badge}</a>`;
   }
 
@@ -15562,18 +16972,29 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   function setPage({ group, label }) {
     const g = document.getElementById('topGroup');
     const p = document.getElementById('topPage');
-    if (g) g.textContent = group || '学习';
-    if (p) p.textContent = label || '学习总览';
+    const same = !!group && group === label;
+    if (g) {
+      g.textContent = same ? '' : (group || '学习');
+      g.style.display = same ? 'none' : '';
+      const sep = g.nextElementSibling;
+      if (sep && sep.classList.contains('topbar-sep')) sep.style.display = same ? 'none' : '';
+    }
+    if (p) p.textContent = label || '学习台';
     document.title = `${label || '法研'} · 法研`;
   }
 
   function setActiveNav(route) {
-    const active = ROUTES.includes(route) ? route : 'home';
+    const meta = PAGE_META[route] || PAGE_META.home;
+    const active = meta.module || '';
     document.querySelectorAll('[data-nav]').forEach((el) => {
       const on = el.dataset.nav === active;
       el.classList.toggle('is-active', on);
       if (on) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('[data-me-link]').forEach((el) => {
+      el.classList.toggle('is-active', route === 'me');
+      if (route === 'me') el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
     });
   }
 
@@ -15592,11 +17013,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const { route: r, query } = parseHash();
     currentRoute = r;
     setActiveNav(r);
-    setPage(PAGE_META[r] || PAGE_META.home);
+    const meta = PAGE_META[r] || PAGE_META.home;
+    setPage({ group: meta.group, label: meta.label });
     const view = document.getElementById('view');
     if (!view) return;
-    // 试看版：刷题与背诵为完整版功能，先进入授权说明页
-    if (F.access && !F.access.isLicensed() && (r === 'practice' || r === 'review')) {
+    // 试看版：刷题/背诵的“模块首页”可看；点进具体功能（带参数）才进入授权说明页
+    const hasQuery = Object.keys(query).length > 0;
+    if (F.access && !F.access.isLicensed() && (r === 'practice' || r === 'review') && hasQuery) {
       view.innerHTML = F.access.lockedPageHTML(r);
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       updateLicenseUI();
@@ -16040,8 +17463,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           </div>
           <div class="onb-points">
             <div class="onb-point">${U.icon('book')} ${D.topics.length} 个核心考点 · ${totalChapters} 个章节</div>
-            <div class="onb-point">${U.icon('graph')} 分层知识图谱，不再是一团毛线</div>
-            <div class="onb-point">${U.icon('target')} 先定坐标，再开始每一天</div>
+            <div class="onb-point">${U.icon('grid')} 五大模块 · 大卡片直达，不再眼花</div>
+            <div class="onb-point">${U.icon('edit')} 笔记、荧光笔、收藏夹与学习进度都在本机</div>
           </div>
         </div>
         <div class="onb-main">
@@ -16064,6 +17487,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             close();
             updateSideTarget();
             U.toast('已进入法研，可随时在右上角设置目标与配色', 'info');
+            maybeShowTutorial();
             return;
           }
           const res = collectSetup(el, temp);
@@ -16074,6 +17498,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           updateSideTarget();
           route();
           U.toast('备考坐标已设定，今天就从第一步开始');
+          maybeShowTutorial();
         };
         el.querySelector('[data-onb-skip]')?.addEventListener('click', () => finish(true));
         el.querySelector('[data-onb-save]')?.addEventListener('click', () => finish(false));
@@ -16088,7 +17513,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     return onb;
   }
 
-  function openSettings() {
+  function openSettings(opts = {}) {
     closePalette();
     if (document.querySelector('.modal-onboarding')) return;
     const presets = presetDateList();
@@ -16119,7 +17544,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             </div>
             <div class="data-note">授权信息与学习进度分开保存；清空学习进度不会解除授权。单机买断版的数据只保存在当前浏览器。</div>
           </div>
-          <div class="settings-section">
+          <div class="settings-section" data-settings-section="data">
             <div class="settings-section-title">${U.icon('download')} 学习数据</div>
             <div class="settings-actions-row">
               <button type="button" class="btn btn-secondary btn-sm" data-export>${U.icon('download')} 导出备份</button>
@@ -16153,6 +17578,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       },
       onMount(el, close) {
         bindSetupForm(el, temp, { mode: 'settings' });
+        if (opts.focus === 'data') {
+          setTimeout(() => {
+            const sec = el.querySelector('[data-settings-section="data"]');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 180);
+        }
         el.querySelector('[data-close]')?.addEventListener('click', () => close());
         el.querySelector('[data-cancel]')?.addEventListener('click', () => close());
         el.querySelector('[data-license-open]')?.addEventListener('click', () => {
@@ -16251,6 +17682,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         if (action === 'open-search') { e.preventDefault(); openSearch(); return; }
         if (action === 'open-settings') { e.preventDefault(); openSettings(); return; }
         if (action === 'open-license') { e.preventDefault(); F.access?.openLicenseModal({ buy: actionEl.dataset.buy === '1' }); return; }
+        if (action === 'open-help') { e.preventDefault(); F.help?.openHelp(); return; }
+        if (action === 'open-sync') { e.preventDefault(); openSyncModal('copy'); return; }
         if (action === 'toggle-palette') { e.preventDefault(); togglePalette(); return; }
       }
       if (paletteOpen && !e.target.closest('.palette-pop') && !e.target.closest('[data-action="toggle-palette"]')) closePalette();
@@ -16282,7 +17715,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     refreshChrome: () => {
       updateSideTarget();
       updateLicenseUI();
-      const navCount = document.querySelector('.nav-link[data-nav="topics"] .nav-count');
+      const navCount = document.querySelector('.nav-link[data-nav="library"] .nav-count');
       if (navCount) navCount.textContent = String(D.topics.length);
     },
     updateLicenseUI,
@@ -16293,6 +17726,16 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   };
   F.sync = { encode: encodeSyncCode, decode: decodeSyncCode, prefix: SYNC_PREFIX };
 
+  function maybeShowTutorial() {
+    if (!F.help || !F.help.openTutorial) return;
+    if (S.state.tutorialSeen) return;
+    setTimeout(() => {
+      if (S.state.tutorialSeen) return;
+      if (document.querySelector('.modal-onboarding') || document.querySelector('.modal-tutorial')) return;
+      F.help.openTutorial();
+    }, 520);
+  }
+
   function boot() {
     S.applyTheme(S.state.theme);
     renderShell();
@@ -16300,6 +17743,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!S.state.onboarded && !onboardingScheduled) {
       onboardingScheduled = true;
       setTimeout(() => { if (!S.state.onboarded) openOnboarding(); }, 360);
+    } else {
+      maybeShowTutorial();
     }
   }
 
