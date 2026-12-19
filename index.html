@@ -3671,6 +3671,10 @@ body { font-size: 17px; }
   .recite-rate-row { margin-top: 10px; }
 }
 
+/* ── 考点详情：直接告诉用户“长按选中知识点复制即可做笔记” ── */
+.longpress-tip { margin: 6px 0 10px; padding: 8px 11px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); color: var(--accent); font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+@media (max-width: 680px) { .longpress-tip { font-size: 15px; padding: 9px 11px; } }
+
 </style>
   <script>
     /* 首屏前应用配色，避免闪烁 */
@@ -15289,7 +15293,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     filterOpen: false,
     selectedId: null,
     showDetail: false,
-    annotateMode: false,
     // 法条
     lawQuery: '',
     lawCode: 'all',
@@ -15348,7 +15351,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!TABS.some((t) => t.id === tab)) return;
     tv.tab = tab;
     tv.showDetail = false;
-    tv.annotateMode = false;
     tv.filterOpen = false;
     tv.lawOpenId = null;
     tv.caseOpenId = null;
@@ -15583,15 +15585,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const raw = String(text || '');
     const hs = S.highlightsFor ? S.highlightsFor(topicId, scope) : [];
     const as = S.annotationsFor ? S.annotationsFor(topicId, scope) : [];
-    const annotate = !!tv.annotateMode;
     if (!raw) return '';
-    if (!hs.length && !as.length && !annotate) return esc(raw);
+    if (!hs.length && !as.length) return esc(raw);
     const clampN = (n) => Math.max(0, Math.min(raw.length, Math.round(Number(n) || 0)));
-    const chunks = annotate ? splitChunks(raw) : [];
     const bounds = new Set([0, raw.length]);
     hs.forEach((h) => { const a = clampN(h.start); const b = clampN(h.end); if (b > a) { bounds.add(a); bounds.add(b); } });
     as.forEach((x) => { const a = clampN(x.start); const b = clampN(x.end); if (b > a) { bounds.add(a); bounds.add(b); } });
-    chunks.forEach((c) => { bounds.add(c.start); bounds.add(c.end); });
     const pts = [...bounds].sort((a, b) => a - b);
     let out = '';
     for (let i = 0; i < pts.length - 1; i += 1) {
@@ -15607,11 +15606,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         piece = hl.color === 'ul' && !anno ? `<span class="${cls}">${piece}</span>` : `<mark class="${cls}">${piece}</mark>`;
       } else if (anno) {
         piece = `<span class="anno-text">${piece}</span>`;
-      }
-      // 批注模式：把每个句子/短语包成可轻点的块（不弹系统选字菜单）
-      if (annotate) {
-        const chunk = chunks.find((c) => c.start <= s && c.end >= e);
-        if (chunk) piece = `<span class="anno-chunk" data-anno-chunk="1" data-chunk-scope="${esc(scope)}" data-chunk-start="${chunk.start}" data-chunk-end="${chunk.end}" role="button" tabindex="0">${piece}</span>`;
       }
       out += piece;
       // 行内笔记结束处：在选中字右上角放一个小标记；点它看完整笔记
@@ -15674,7 +15668,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       sections.push(detailSection(n++, '关联拓展', ext));
     }
 
-    return `<article class="topic-detail ${tv.annotateMode ? 'is-annotating' : ''}">
+    return `<article class="topic-detail">
       <div class="detail-topbar">
         <button type="button" class="detail-back" data-detail-back>${U.icon('arrow-left')} 返回列表</button>
         <span class="detail-progress">${idx >= 0 ? `第 ${idx + 1} / ${list.length} 个考点` : '关联考点'}</span>
@@ -15690,18 +15684,16 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
         </div>
         <h2 class="detail-title">${esc(t.title)}</h2>
         <p class="detail-summary" data-hl="summary">${hlHTML(t.summary, t.id, 'summary')}</p>
-        <div class="detail-hint">${U.icon('sparkle')} <b>手机：</b>长按选字 → 点系统菜单“复制/拷贝”，会弹出划重点/笔记面板（系统菜单无法被网页盖住，只能借它触发）；也可点“划重点 / 笔记”轻点句子。<b>电脑：</b>选中文字直接操作。行内笔记右上角小标记点开看完整笔记。</div>
+        <div class="longpress-tip">长按选中知识点复制即可做笔记</div>
         <div class="detail-actions">
           <button type="button" class="btn btn-sm ${st === 'mastered' ? 'btn-secondary is-mastered' : 'btn-primary'}" data-mastery-toggle="${esc(t.id)}">${st === 'mastered' ? `${U.icon('check')} 已掌握` : '标记为已掌握'}</button>
           <button type="button" class="btn btn-sm btn-secondary favorite-btn ${fav ? 'is-on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${fav}">${U.icon('star')} ${fav ? '已收藏' : '收藏'}</button>
-          <button type="button" class="btn btn-sm ${tv.annotateMode ? 'btn-primary is-on' : 'btn-secondary'} annotate-toggle" data-annotate-toggle aria-pressed="${tv.annotateMode}">${tv.annotateMode ? `${U.icon('x')} 退出批注` : `${U.icon('edit')} 划重点 / 笔记`}</button>
           <button type="button" class="btn btn-sm btn-ghost" data-jump-note>${U.icon('edit')} 整段笔记</button>
           <button type="button" class="btn btn-sm btn-ghost" data-edit-custom="${esc(t.id)}">${U.icon('edit')} 编辑</button>
           <button type="button" class="btn btn-sm btn-ghost" data-delete-custom="${esc(t.id)}">${U.icon('trash')} 删除</button>
           ${t.edited ? `<button type="button" class="btn btn-sm btn-ghost" data-restore-topic="${esc(t.id)}">${U.icon('refresh')} 恢复默认</button>` : ''}
           ${t.custom ? '' : `<a class="btn btn-sm btn-ghost" href="#/graph?topic=${encodeURIComponent(t.id)}">${U.icon('graph')} 在图谱中查看</a>`}
         </div>
-        ${tv.annotateMode ? `<div class="annotate-banner">${U.icon('edit')} <span><b>批注模式</b>：轻点任意句子 / 短语，选荧光笔、下划线或写笔记；行内笔记保存后，右上角出现小标记。不依赖系统选字，微信里也能用。</span><button type="button" class="btn btn-sm btn-secondary" data-annotate-exit>退出批注</button></div>` : ''}
         <div class="detail-metas">
           <span class="dm-label">常考题型</span><span>${esc(t.questionTypes.join(' / '))}</span>
           <span class="meta-dot">·</span>
@@ -15805,7 +15797,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     if (!t) return;
     tv.selectedId = id;
     tv.showDetail = true;
-    tv.annotateMode = false;
     U.replaceHash(tabHash('topics', `id=${encodeURIComponent(id)}`));
     rootEl.querySelector('.topics-layout')?.classList.add('is-detail-open');
     rootEl.querySelector('.topics-page')?.classList.add('has-detail');
@@ -15831,7 +15822,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     tv.filterOpen = false;
     tv.selectedId = id;
     tv.showDetail = true;
-    tv.annotateMode = false;
     stateRefreshLayout();
     U.replaceHash(tabHash('topics', `id=${encodeURIComponent(id)}`));
     draw();
@@ -15920,8 +15910,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   function selectionHl() {
     // 手机端不显示系统选中工具条（会被微信/浏览器自带选字菜单盖住）；
-    // 手机改用：长按选字后点系统菜单“复制/拷贝”触发（copy 事件），或“划重点 / 笔记”轻点句子。
-    if (tv.annotateMode) return null;
+    // 手机改用：长按选字后点系统菜单“复制/拷贝”触发（copy 事件）；电脑用鼠标划选工具条。
     if ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680) return null;
     return selectionHlRaw();
   }
@@ -15989,7 +15978,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <div class="anno-quote"><span class="anno-quote-label">选中文字</span><span class="anno-quote-text">“${esc(quote)}”</span></div>
           <label class="anno-label" for="annoNoteInput">写下你的理解、例子或易混提醒</label>
           <textarea id="annoNoteInput" class="textarea anno-textarea" data-anno-note rows="5" placeholder="例如：老师举例——对方只是口头威胁，一般不能直接动手；假想防卫不成立正当防卫。">${esc(existing?.note || '')}</textarea>
-          <div class="anno-hint">${U.icon('info')} 手机：长按选字后点系统菜单“复制/拷贝”，或点“划重点 / 笔记”轻点句子；电脑：选中文字 → 工具条点“笔记”。保存后点右上角小标记看完整笔记；每段文字保存一条行内笔记。</div>
+          <div class="anno-hint">${U.icon('info')} 手机：长按选中文字 → 点系统菜单“复制/拷贝” → 在这里写笔记；电脑：选中文字 → 工具条点“笔记”。保存后点右上角小标记看完整笔记；每段文字保存一条行内笔记。</div>
         </div>
         <div class="modal-foot is-split">
           <span class="onb-foot-note">${U.icon('edit')} 行内笔记与整段笔记分开保存</span>
@@ -16082,33 +16071,29 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     // 手机长按选字：系统选字菜单是系统级浮层，网页盖不住；
     // 借系统菜单的“复制/拷贝”触发——copy 事件里取当前选区，弹出我们的划重点/笔记面板（文字已顺手复制）。
     document.addEventListener('copy', () => {
-      if (!rootEl || tv.tab !== 'topics' || !tv.selectedId || tv.annotateMode) return;
-      if (!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 680)) return;
+      if (!rootEl || tv.tab !== 'topics' || !tv.selectedId) return;
       const ae = document.activeElement;
       if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT' || ae.isContentEditable)) return;
       const p = selectionHlRaw();
       if (!p || !p.text.trim()) return;
       setTimeout(() => {
         try { window.getSelection()?.removeAllRanges(); } catch (err) {}
-        if (tv.tab === 'topics' && tv.selectedId === p.topicId) openChunkAction({ topicId: p.topicId, scope: p.scope, start: p.start, end: p.end, text: p.text }, 'copy');
+        if (tv.tab === 'topics' && tv.selectedId === p.topicId) openChunkAction({ topicId: p.topicId, scope: p.scope, start: p.start, end: p.end, text: p.text });
       }, 90);
     });
   }
 
-  /* 手机：轻点句子/短语，或长按选字后点系统菜单“复制/拷贝” → 操作面板 */
-  function openChunkAction(p, source = 'tap') {
+  /* 长按选字后点系统菜单“复制/拷贝” → 操作面板 */
+  function openChunkAction(p) {
     const t = D.topicsById[p.topicId];
     if (!t) return;
     const existing = (S.annotationsFor ? S.annotationsFor(p.topicId, p.scope) : []).find((a) => a.start < p.end && a.end > p.start) || null;
     const quote = clipText(p.text, 120);
-    const headNote = source === 'copy'
-      ? '已选中这段文字（也复制到了剪贴板）；选荧光笔、下划线或写行内笔记。'
-      : '轻点句子或短语即可操作，不用长按选字；完成后再点其他句子继续。';
     U.openModal({
       label: '划重点 / 笔记',
       className: 'modal-chunk-action',
       html: `<div class="modal-head">
-          <div><h2>${U.icon('edit')} 划重点 / 笔记</h2><p>${headNote}</p></div>
+          <div><h2>${U.icon('edit')} 划重点 / 笔记</h2><p>已复制这段文字（也复制到了剪贴板）；选荧光笔、下划线或写行内笔记。</p></div>
           <button type="button" class="modal-close" data-close aria-label="关闭">${U.icon('x')}</button>
         </div>
         <div class="modal-body">
@@ -16139,7 +16124,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           close();
           if (tv.tab === 'topics' && tv.selectedId === p.topicId) renderTopicDetail(false);
           if (color === 'clear') U.toast('已清除这段的荧光笔/下划线；行内笔记请点小标记删除', 'info');
-          else U.toast('已标记；继续轻点其他句子，或点上方“退出批注”', 'info');
+          else U.toast('已标记', 'info');
         };
         el.querySelectorAll('[data-chunk-color]').forEach((b) => b.addEventListener('click', () => applyColor(b.dataset.chunkColor)));
         el.querySelector('[data-chunk-clear]')?.addEventListener('click', () => applyColor('clear'));
@@ -16164,33 +16149,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       e.stopPropagation();
       openAnnotationView(tv.selectedId, btn.dataset.annoOpen);
     }));
-    // 批注模式：轻点句子/短语，打开操作面板（手机主路径，不依赖系统选字）
-    const setAnnotate = (on) => {
-      syncGeneralNote();
-      tv.annotateMode = !!on;
-      hideHlBar();
-      const y = window.scrollY;
-      renderTopicDetail(false);
-      window.scrollTo({ top: y, behavior: 'instant' });
-      if (on) U.toast('批注模式：轻点任意句子或短语，选荧光笔、下划线或写笔记', 'info');
-    };
-    panel.querySelector('[data-annotate-toggle]')?.addEventListener('click', () => setAnnotate(!tv.annotateMode));
-    panel.querySelector('[data-annotate-exit]')?.addEventListener('click', () => setAnnotate(false));
-    panel.querySelectorAll('[data-anno-chunk]').forEach((el) => {
-      const open = (e) => {
-        if (e.target.closest && e.target.closest('.anno-mark')) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const scope = el.dataset.chunkScope;
-        const start = Number(el.dataset.chunkStart) || 0;
-        const end = Number(el.dataset.chunkEnd) || 0;
-        const raw = scopeRaw(D.topicsById[tv.selectedId], scope);
-        if (!raw || end <= start) return;
-        openChunkAction({ topicId: tv.selectedId, scope, start, end, text: raw.slice(start, end) });
-      };
-      el.addEventListener('click', open);
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
-    });
     // 笔记自动保存
     const noteInput = panel.querySelector('[data-note-input]');
     if (noteInput) {
@@ -16781,7 +16739,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     const tab = ['topics', 'laws', 'cases', 'templates'].includes(query.tab) ? query.tab : 'topics';
     tv.tab = tab;
     tv.showDetail = false;
-    tv.annotateMode = false;
     tv.filterOpen = false;
     tv.lawOpenId = null;
     tv.caseOpenId = null;
@@ -19717,7 +19674,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const STEPS = [
     { icon: '台', eyebrow: '01 / 05', title: '五个模块，底部直达', text: '底部只留五个模块：学习台、知识库、刷题、背诵、规划。每个模块首页只放大功能方块，点方块才进入具体内容；右上角“我的”放授权、同步码、备份与设置。' },
     { icon: '任', eyebrow: '02 / 05', title: '学习台看“今天做什么”', text: '学习台顶部是倒计时和阶段；下面四块：今日任务、学习进度、每日打卡、继续学习。点“今日任务”再勾选或查看任务。' },
-    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。电脑选中文字直接划重点；手机可长按选字，再点系统菜单的“复制/拷贝”，就会弹出划重点/笔记面板（系统菜单盖不住，只能借它触发）；也可点“划重点 / 笔记”后轻点句子。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
+    { icon: '讲', eyebrow: '03 / 05', title: '知识库：考点 + 收藏 + 笔记划线', text: '知识库里有考点精讲、知识图谱、收藏夹、笔记与划线、资料库、添加知识点。考点详情会直接提示“长按选中知识点复制即可做笔记”：手机长按选中文字后点系统菜单的“复制/拷贝”，就会弹出划重点/笔记面板；电脑选中文字直接操作。行内笔记在文字右上角出现小标记，点它看完整笔记。' },
     { icon: '练', eyebrow: '04 / 05', title: '刷题和背诵分开', text: '刷题：刷题练习、模考套卷、错题本、我的题库、上传题目（拍照 + 手动编辑）。背诵：抽背卡保留大知识点翻背；短句背诵按记忆曲线安排今日背诵 / 复习 / 背诵本。' },
     { icon: '数', eyebrow: '05 / 05', title: '数据在你手里', text: '学习记录保存在本机浏览器，关闭重开不清零，每个买家互不影响。换设备用“我的 → 跨设备同步码”手动搬家；右上角“?”随时再看这份帮助。' }
   ];
@@ -19815,7 +19772,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <h3>${U.icon('target')} 推荐学习流程</h3>
             <ol class="help-steps">
               <li><b>学习台 → 今日任务</b>：先看今天要做什么；一般 1 个考点精读 + 8 张抽背 + 10 道题。</li>
-              <li><b>知识库 → 考点精讲</b>：读要点；电脑选中关键词，手机点“划重点 / 笔记”后轻点句子，做荧光笔/下划线或写行内笔记；底部“整段笔记”写总结。</li>
+              <li><b>知识库 → 考点精讲</b>：读要点；手机长按选中文字 → 点系统菜单“复制/拷贝” → 弹出面板做荧光笔/下划线或写行内笔记；电脑选中文字直接操作；底部“整段笔记”写总结。</li>
               <li><b>刷题 → 刷题练习 / 模考</b>：做完看解析，错题自动进错题本；错题掌握后可移出。</li>
               <li><b>背诵 → 抽背卡</b>：翻看要点后按“生疏 / 模糊 / 记住了”自评，系统安排下次复习。</li>
               <li><b>规划 → 阶段计划</b>：看当前阶段目标、增删改阶段任务；完成后回学习台打卡。</li>
@@ -19824,8 +19781,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
           <section class="help-section" id="help-notes">
             <h3>${U.icon('edit')} 笔记与划线</h3>
             <ul>
-              <li><b>手机 · 长按选字（保留原生手感）：</b>长按并拖动选中文字 → 点系统菜单里的“<b>复制 / 拷贝</b>” → 自动弹出划重点/笔记面板（文字也会复制一份）。系统选字菜单是系统级浮层，网页无法盖住或替换它，所以用“复制”做触发入口。</li>
-              <li><b>手机 · 轻点句子（不弹系统菜单）：</b>点考点详情里的“<b>划重点 / 笔记</b>”进入批注模式 → 轻点任意句子或短语 → 底部操作面板选荧光笔、下划线或“写行内笔记”。</li>
+              <li><b>手机 · 长按选中复制：</b>考点详情会直接提示“<b>长按选中知识点复制即可做笔记</b>”；长按并拖动选中文字 → 点系统菜单里的“<b>复制 / 拷贝</b>” → 自动弹出划重点/笔记面板（文字也会复制一份）→ 选荧光笔、下划线或“写行内笔记”。系统选字菜单是系统级浮层，网页无法盖住或替换它，所以用“复制”做触发入口。</li>
+              <li><b>电脑：</b>鼠标划选文字后，直接在弹出的工具条里选荧光笔、下划线或点“笔记”；本页不再有“批注模式”。</li>
               <li><b>电脑：</b>直接选中文字，弹出工具条（荧光笔、下划线、笔记、清除）；一次选同一段内的文字。</li>
               <li><b>行内笔记：</b>保存后，选中文字的右上角出现金色小圆标（①②③）；点小标记可以看完整笔记，并可编辑、删除。小标记不遮挡正文。</li>
               <li><b>整段笔记：</b>在考点详情底部“我的笔记”里写整段总结，自动保存；“整段笔记”和“行内笔记”分开保存。</li>
@@ -19867,7 +19824,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
             <div class="help-faq">
               <div><b>为什么有的方块点进去是“完整版”？</b><span>试看版只开放部分内容；激活后全部解锁。</span></div>
               <div><b>笔记和划线会丢吗？</b><span>保存在本机浏览器；清缓存/换设备前用同步码或导出备份；清空学习进度不会删笔记、划线与收藏。</span></div>
-              <div><b>微信/手机里长按选字做不了笔记？</b><span>系统选字菜单是系统级浮层，网页盖不住，也去不掉。两种办法：① 长按选好字后，点系统菜单的“复制/拷贝”，就会弹出我们的划重点/笔记面板（文字也会复制）；② 点“划重点 / 笔记”轻点句子，不弹系统菜单。</span></div>
+              <div><b>怎么做笔记？</b><span>考点详情顶部会直接提示“长按选中知识点复制即可做笔记”。手机：长按选中文字 → 点系统菜单的“复制/拷贝” → 弹出面板选荧光笔/下划线或写行内笔记；电脑：选中文字后直接用工具条。页面已去掉“批注模式”。</span></div>
               <div><b>为什么今天任务几项 / 题量不一样？</b><span>系统按你在“调整安排”里输入的小时数、休息日、侧重点与自选模考日自动排：30 分钟（0.5 小时）只排抽背 + 少量刷题，1 小时加精读，1.5 小时起加错题，2 小时起加笔记，2.5 小时起精读 2 个考点；题量按分钟估算并取整到 5 的倍数。也可以自己删改或添加任务。</span></div>
               <div><b>本周计划和今日任务有什么区别？</b><span>今日任务是每天要做的（按每日安排生成），在“学习台 → 今日任务”；本周计划是“本周要完成的任务”，按自然周保存，不固定每天科目，可自由添加/勾选/编辑，放在“规划 → 本周计划”。</span></div>
               <div><b>手机和电脑怎么共用进度？</b><span>“我的 → 跨设备同步码”，复制后到另一台粘贴导入；手动搬家，不自动同步。</span></div>
