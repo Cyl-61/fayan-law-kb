@@ -19113,8 +19113,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   const TABS = [
     { id: 'exam', label: '考情档案', icon: 'target' },
     { id: 'phases', label: '阶段计划', icon: 'plan' },
-    { id: 'week', label: '本周计划', icon: 'clock' },
-    { id: 'schools', label: '择校参考', icon: 'map-pin' }
+    { id: 'schools', label: '择校参考', icon: 'map-pin' },
+    { id: 'week', label: '本周计划', icon: 'clock' }
   ];
   const TAB_META = {
     exam: {
@@ -19741,8 +19741,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       <section class="hub-grid cols-2" aria-label="规划功能">
         ${hubTile({ icon: '情', tone: 'gold', title: '考情档案', desc: '三方向 · 科目/题型/分值', meta: '3 个方向', href: '#/plan?tab=exam' })}
         ${hubTile({ icon: '阶', tone: 'accent', title: '阶段计划', desc: '阶段 / 任务可增删改，逐项勾选', meta: phaseInfo?.phase ? `当前：${phaseInfo.phase.name}` : '四阶段', href: '#/plan?tab=phases' })}
-        ${hubTile({ icon: '周', tone: 'blue', title: '本周计划', desc: '本周要完成的任务，不固定每天科目', meta: weekDoneMeta(), href: '#/plan?tab=week' })}
         ${hubTile({ icon: '校', tone: 'green', title: '择校参考', desc: '五院四系 · 20 所院校', meta: '20 所院校', href: '#/plan?tab=schools' })}
+        ${hubTile({ icon: '周', tone: 'blue', title: '本周计划', desc: '本周要完成的任务，不固定每天科目', meta: weekDoneMeta(), href: '#/plan?tab=week' })}
       </section>
       <div class="hub-tip">${U.icon('info')} 本周计划放在“规划 → 本周计划”：按自然周保存，不固定每天科目。今日任务在“学习台 → 今日任务”，每天时长、休息日与模考日可在那里调整。</div>
       <footer class="home-foot"><span>${U.icon('plan')} 法研 · 规划</span><span>考情、阶段与院校信息仅作备考参考；具体政策、科目与时间以官方最新公告为准。</span><span>学习数据仅保存在本机浏览器。</span></footer>
@@ -19885,7 +19885,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
               <div><b>知识库</b><span>考点精讲、知识图谱、收藏夹、笔记与划线、资料库（法条/案例/模板）、添加知识点</span></div>
               <div><b>刷题</b><span>刷题练习、模考套卷、错题本、我的题库、上传题目</span></div>
               <div><b>背诵</b><span>抽背卡（大知识点翻背）、今日背诵 / 复习 / 背诵本（短句记忆曲线）、口诀</span></div>
-              <div><b>规划</b><span>考情档案、阶段计划、本周计划、择校参考</span></div>
+              <div><b>规划</b><span>考情档案、阶段计划、择校参考、本周计划</span></div>
               <div><b>我的</b><span>完整版授权、跨设备同步码、学习数据与备份、教程与帮助、偏好设置</span></div>
             </div>
             <p class="help-tip">每个模块首页只放大方块；点方块进入具体页面，具体内容不堆在首页。</p>
